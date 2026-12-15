@@ -13,7 +13,9 @@ from verify_monorepo import (  # noqa: E402
     CF_SRC,
     PM_SRC,
     PROJECTS,
+    ROOT as SCRIPT_ROOT,
     check_no_bare_sibling_imports,
+    result_files,
     verify_all,
 )
 
@@ -24,7 +26,11 @@ class TestMonorepoContracts(unittest.TestCase):
         self.assertEqual(summary["status"], "ok")
         self.assertEqual(summary["projects_verified"], 8)
         for proj in PROJECTS:
-            self.assertEqual(summary["manifest_files_per_project"][proj], 6)
+            # The manifest covers each project's data/result artifacts, and every project
+            # publishes at least one.
+            count = summary["manifest_files_per_project"][proj]
+            self.assertEqual(count, len(result_files(SCRIPT_ROOT / proj)))
+            self.assertGreater(count, 0)
 
     def test_zero_bare_sibling_imports(self) -> None:
         self.assertEqual(check_no_bare_sibling_imports(PM_SRC / "polymarket_factors"), [])

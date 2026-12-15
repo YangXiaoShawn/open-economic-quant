@@ -4,289 +4,959 @@
   "projects": {
     "CasualLab": {
       "project": "casuallab",
-      "file_count": 6,
+      "file_count": 7,
       "files": [
         {
-          "path": "AGENTS.md",
-          "size_bytes": 1869,
-          "sha256": "6cbec34cf29d5ef4d4a1093eb2d197485407b75334ecffaace798e174f3aabf6"
+          "path": "data/fixtures/chicago_tnp_2022-01-01_300.csv",
+          "size_bytes": 70621,
+          "sha256": "84177e5a72548cc4346df99f0a6b671adb50d7762e23abe041f01b2958b85ad7"
         },
         {
-          "path": "Makefile",
-          "size_bytes": 2146,
-          "sha256": "284fefb414849d6fd54a8ce84ecca416c4b7f8c5036f5cbd7154175a5c804043"
+          "path": "data/fixtures/manifest.json",
+          "size_bytes": 919,
+          "sha256": "2c9e8380ee1cc4bea231bacbd9fb2fede8404e59d0fbb40a6a00e7fac1ee9dcb"
         },
         {
-          "path": "README.md",
-          "size_bytes": 13745,
-          "sha256": "45735c0faf1f7e932c2d4e40a90d6ef5f2b1e580f02c55ae590d94656c7aeeaf"
+          "path": "data/nyc_sample/clean/trips/source=nyc_hvfhv/service_year=2024/service_month=1/part-00000.parquet",
+          "size_bytes": 585723,
+          "sha256": "814f91d674ba2e9a0480f4c5cd6fe4f79ff9458931fb04f3b1568184291f5e9d"
         },
         {
-          "path": "STATUS.md",
-          "size_bytes": 18185,
-          "sha256": "9f820ee87563a16363d61d0e2176c8cfaa750872ec1c28cf3f7f49250ba8e5cb"
+          "path": "data/nyc_sample/diagnostics.json",
+          "size_bytes": 4750,
+          "sha256": "829d5fd7a57ad69ee99821d8f7330d46cfc82e6e8ae79cc08869a4fdc3baeba9"
         },
         {
-          "path": "project.yaml",
-          "size_bytes": 2005,
-          "sha256": "1e7b64bf471d54c08bcbbdd2fcc127b593c97e1f8a231badb8a936c5ac8fd55f"
+          "path": "data/nyc_sample/manifest.json",
+          "size_bytes": 3665,
+          "sha256": "42c3ae092e826ad918b02a3c6a06331c39144df1d730459426c1fc04513cf3b4"
         },
         {
-          "path": "pyproject.toml",
-          "size_bytes": 1416,
-          "sha256": "92aaf6551d3a913f98ab795ad304fbb8ccf6b0d034f064ecfdf1a768a48d2963"
+          "path": "data/nyc_sample/panel/od_flow/source=nyc_hvfhv/year=2024/month=1/part-00000.parquet",
+          "size_bytes": 79641,
+          "sha256": "94640b5734d26dc3e53c78b1263daccfe9c5ec39cbdaf8d9c45b73e1a16dc21c"
+        },
+        {
+          "path": "data/nyc_sample/panel/zone_time/source=nyc_hvfhv/year=2024/month=1/part-00000.parquet",
+          "size_bytes": 158627,
+          "sha256": "d22dd86463d95966ed33ee8ac8505f751bf5598131fd65566924b2d00b2fa9cc"
         }
       ]
     },
     "Macroeconomics": {
       "project": "macroeconomics",
-      "file_count": 6,
+      "file_count": 4,
       "files": [
         {
-          "path": "AGENTS.md",
-          "size_bytes": 3685,
-          "sha256": "2824394d3f2da61c4290c5e7fcc79bd42b8264bcdb9e52a8b6b54f711c10826c"
+          "path": "data/fixtures/synthetic_payroll/manifest.json",
+          "size_bytes": 625,
+          "sha256": "577503ed6238537ed1dee0c9063dbee62138bb44e6ff8b83158ab68327f093f2"
         },
         {
-          "path": "Makefile",
-          "size_bytes": 3191,
-          "sha256": "3cb51c1423f418fc6712361cbd23d0be22398dde15a9939069b1bfbedd9c3882"
+          "path": "data/fixtures/synthetic_payroll/observation_vintages.parquet",
+          "size_bytes": 120059,
+          "sha256": "1fe94118b13a22794993c04be0e6c85c4296966f97f5ff5213cd4fc7d827d11d"
         },
         {
-          "path": "README.md",
-          "size_bytes": 18186,
-          "sha256": "1c7a71529a906932a57e3d22d850662b35bc78642947eda5dd24c22139830c67"
+          "path": "data/fixtures/synthetic_payroll/series_catalog.parquet",
+          "size_bytes": 3751,
+          "sha256": "36f2e28b9e3bd5b96881309bd10a7ef4068180aeb4b844819b1f8b219ea7bc64"
         },
         {
-          "path": "STATUS.md",
-          "size_bytes": 24295,
-          "sha256": "686f746e641ceb8a3c8d18bb22bdd87504107860f3bf83e1ae961de7b0a164c9"
-        },
-        {
-          "path": "project.yaml",
-          "size_bytes": 2092,
-          "sha256": "35955763e50837fff75aafc4ddd45a4d96479a6c6cbbe8e5af6911e01176c503"
-        },
-        {
-          "path": "pyproject.toml",
-          "size_bytes": 1483,
-          "sha256": "0eaada5b0f844d4930fd941a88175e2bfb81d01a70d341af00b0953bec5960ae"
+          "path": "data/fixtures/synthetic_payroll/target_release_calendar.parquet",
+          "size_bytes": 4982,
+          "sha256": "37c9ebf202f1d81f291db53339fcaac1a2c14280d2ab2653102e65ee3001b681"
         }
       ]
     },
     "RealEstate": {
       "project": "realestate",
-      "file_count": 6,
+      "file_count": 2,
       "files": [
         {
-          "path": "AGENTS.md",
-          "size_bytes": 6639,
-          "sha256": "09bfa011ee9779f626872c2b94b41bc35d8d9fab09a20e7281001c7703934cd9"
+          "path": "data/fixtures/freddie/_dataset.manifest.json",
+          "size_bytes": 3920,
+          "sha256": "ca061269a4090f4da09b8dc0308a4f28d27b6505c8bd7ab24cfc5b3dd2137f5f"
         },
         {
-          "path": "Makefile",
-          "size_bytes": 3961,
-          "sha256": "6e775c606d105b921105c2f62316d87f0a0208ca0111165b99497a763639ee51"
-        },
-        {
-          "path": "README.md",
-          "size_bytes": 7693,
-          "sha256": "ed40044b8cf93772d11887a3741402187ab9db40f1be134526fafc179ab4e3a0"
-        },
-        {
-          "path": "STATUS.md",
-          "size_bytes": 16430,
-          "sha256": "45edfa07a1b6e1c90048fcc63bfb05a69fb7e9e0f18826cbcce93754a0aa5a6f"
-        },
-        {
-          "path": "project.yaml",
-          "size_bytes": 2951,
-          "sha256": "d472a4ba8e8a2a140f58f041ab1a27818adc6a3155839e8c81fbc07f263aaeb3"
-        },
-        {
-          "path": "pyproject.toml",
-          "size_bytes": 3843,
-          "sha256": "834d8dd2b6b76fae7a00274e9fd35a8fb8883558b0f709425cb82269e7ca9529"
+          "path": "reports/.lockin_profile.json",
+          "size_bytes": 775,
+          "sha256": "9580433498d75bc3d76df516709ff7d86d5d1d707ac45838268e96befdaedf7a"
         }
       ]
     },
     "TariffIncidence": {
       "project": "tariff-incidence",
-      "file_count": 6,
+      "file_count": 28,
       "files": [
         {
-          "path": "AGENTS.md",
-          "size_bytes": 4987,
-          "sha256": "202b7c2dcf5432b7f2ccfa981cd725f03906f8fdbe586b6f319fe16704dc42b3"
+          "path": "data/manifests/industry_tariff_exposure.manifest.json",
+          "size_bytes": 2094,
+          "sha256": "fce2459550485708418cdfdb675de087367fbaa0f35b0a2af86fe05deeed34df"
         },
         {
-          "path": "Makefile",
-          "size_bytes": 3514,
-          "sha256": "fd31162850eaaa6e43b6269ab9b8e732ca6fdd8f12c4665fcc6e716340182715"
+          "path": "data/manifests/industry_tariff_exposure_detail.manifest.json",
+          "size_bytes": 2100,
+          "sha256": "f428b26b1c7d63de462d78acaf89cda1cecec7411e18377efb92c98148b20073"
         },
         {
-          "path": "README.md",
-          "size_bytes": 14214,
-          "sha256": "9178dd50a57ef85e319c7b60cf553f49d426d5b1991c8a60b410f589ff76afb4"
+          "path": "data/manifests/propagation_ppi_estimates.manifest.json",
+          "size_bytes": 1695,
+          "sha256": "847d4e8e1b792ca89d17f1d75eb3ff812521548cd4aab11ec79a6c04a6063501"
         },
         {
-          "path": "STATUS.md",
-          "size_bytes": 35260,
-          "sha256": "6d750fafd57758f7ec3f389d9d76dcef7d2f8c4fef9eea4ff660a502599b36cf"
+          "path": "data/manifests/propagation_ppi_estimates_detail.manifest.json",
+          "size_bytes": 1703,
+          "sha256": "e2a08ab7770bf9bdfc48a886b4e29341ec23876452aa345fd1c4a734c50521d6"
         },
         {
-          "path": "project.yaml",
-          "size_bytes": 2827,
-          "sha256": "f80a32c808eab2fe2e553e1e73597c6597e6c5d15f1c5789ada1706d67fe9ff3"
+          "path": "data/manifests/structural_sourcing_counterfactual.manifest.json",
+          "size_bytes": 1742,
+          "sha256": "4b592b6c723057ba7b092c95af0a563ce7d32bda9f3df8b59474f643d8a96d34"
         },
         {
-          "path": "pyproject.toml",
-          "size_bytes": 2473,
-          "sha256": "fbac50a01cb7e1a8a235dab2de44fcb6f3045e1be2cc83ad29d73addad3e66e4"
+          "path": "data/manifests/tariff_schedule_section301_china.manifest.json",
+          "size_bytes": 10124,
+          "sha256": "dece8e20fbd3a65b35fb9d1c59394da1f6fd4de654a0127a870f191715f2aafd"
+        },
+        {
+          "path": "data/manifests/trade_panel_hs10_country_month.manifest.json",
+          "size_bytes": 4203,
+          "sha256": "ce8fbe871a311f2e1a21955b6fc750c924edd06a622bbcf8348fdd904621cb1a"
+        },
+        {
+          "path": "data/manifests/ustr_exclusion_notice_coverage.manifest.json",
+          "size_bytes": 3094,
+          "sha256": "4929a618a8f9c36a9064ce61e88a76a71dec028f66b56cc2cea37628074e9ffb"
+        },
+        {
+          "path": "data/results/consistency_summary.json",
+          "size_bytes": 672,
+          "sha256": "edc04392266f8135d63071e954bbcbc5800b9e7b36fdade141f369b975e31f6d"
+        },
+        {
+          "path": "data/results/data_quality_summary.json",
+          "size_bytes": 626,
+          "sha256": "8ebaf39d2af8ffda52854837ed29bcae224d7c1263880adb8edb356056996c05"
+        },
+        {
+          "path": "data/results/descriptive.runstamp.json",
+          "size_bytes": 446,
+          "sha256": "d248c2a42e95d239cf26b438b763e1ae6c188d4f1644354347d95b6c2abb4c27"
+        },
+        {
+          "path": "data/results/diversion.runstamp.json",
+          "size_bytes": 446,
+          "sha256": "a18710c767d4177ac9e1c59ec92250a1ba259e744256c32c3b63990268c6bcff"
+        },
+        {
+          "path": "data/results/diversion_interpretation.json",
+          "size_bytes": 2354,
+          "sha256": "de1a6ab9b15eae163379ec7f91ca59a5a8ca81a1537b0a786c312a348bb1916a"
+        },
+        {
+          "path": "data/results/exclusion_coverage_summary.json",
+          "size_bytes": 1580,
+          "sha256": "8e190ace47e1d2b74c571257b667f6611421424f9350315dc1e00a371ea11e02"
+        },
+        {
+          "path": "data/results/exclusions.runstamp.json",
+          "size_bytes": 507,
+          "sha256": "7c865fd1b9de3ab8d278fee2e30c35fe5522fafeaacd10bdc628cf8c1c7b1d7f"
+        },
+        {
+          "path": "data/results/identification_checks.json",
+          "size_bytes": 32989,
+          "sha256": "5df633ea8f43f0432b4796242652700919084667b721d91c22c1352de24d83ec"
+        },
+        {
+          "path": "data/results/incidence.runstamp.json",
+          "size_bytes": 446,
+          "sha256": "f9e91e8f9d11f3208f3c0bdff1b9d5c2de5e59541c4fba1673939ef9b83b2679"
+        },
+        {
+          "path": "data/results/io_exposure.runstamp.json",
+          "size_bytes": 500,
+          "sha256": "2d9da6d3f4e44e68183f925eeef964f35a1b83e5d0303e82c6cd4543fbd1d5c0"
+        },
+        {
+          "path": "data/results/io_exposure_detail.runstamp.json",
+          "size_bytes": 499,
+          "sha256": "b785fbec69e05df88ec443d5356fb8522093ea6e1ce061e9c46072f9e76d7f1d"
+        },
+        {
+          "path": "data/results/io_exposure_quality.json",
+          "size_bytes": 3483,
+          "sha256": "74b10cac9ce33b566f1a85bdb793dbc44508912d35d44c50a76f7e7d2fd1a2c3"
+        },
+        {
+          "path": "data/results/io_exposure_quality_detail.json",
+          "size_bytes": 4559,
+          "sha256": "ee4edfe8e2c5e9f16bf773d868a2116c048e455b4f9f049f31661af7b260a162"
+        },
+        {
+          "path": "data/results/propagation.runstamp.json",
+          "size_bytes": 509,
+          "sha256": "40e036d39f29163e131e5f885c69b22407a2452ddd25ffbbacc5017e488e3307"
+        },
+        {
+          "path": "data/results/propagation_detail.runstamp.json",
+          "size_bytes": 503,
+          "sha256": "81c061caae24416a25435b1aafb16e667b715e8acd249908d480241e10a8210e"
+        },
+        {
+          "path": "data/results/propagation_quality.json",
+          "size_bytes": 1617,
+          "sha256": "deef2717fa335b6106e12865bc48bf2a23b79623d3016eb3719545d83eb04729"
+        },
+        {
+          "path": "data/results/propagation_quality_detail.json",
+          "size_bytes": 19958,
+          "sha256": "2db1e5d237643d9c8a02f545e9630e423a1615918afc4200e5f8e84bdb2739fd"
+        },
+        {
+          "path": "data/results/structural.runstamp.json",
+          "size_bytes": 518,
+          "sha256": "568c34c68af274d1042f3a809ed88f5a32597441e0a038eaf1f97b77cc910d3f"
+        },
+        {
+          "path": "data/results/structural_summary.json",
+          "size_bytes": 1696,
+          "sha256": "2f4e79d96037fdeb342e6c652059bacb06f5af728edd62424cf09751d51893a4"
+        },
+        {
+          "path": "data/results/window_sensitivity.json",
+          "size_bytes": 1352,
+          "sha256": "1a4732ed7cc556f21fcf920a03b47604c1ca1477eff7c68553b0de5ef06d8d8c"
         }
       ]
     },
     "Microstructure": {
       "project": "microstructure",
-      "file_count": 6,
+      "file_count": 2,
       "files": [
         {
-          "path": "AGENTS.md",
-          "size_bytes": 3084,
-          "sha256": "fd18902987f8366cef9842e6297d7ef0e14df9c8eb6576209da4adf6784fa976"
+          "path": "reports/maker_queue_fee_sensitivity.csv",
+          "size_bytes": 604,
+          "sha256": "cc79b7e9885200da2199a76ca618e716e8ab52386843049221f66cf258c33d3e"
         },
         {
-          "path": "Makefile",
-          "size_bytes": 16917,
-          "sha256": "04b8ae841897291ff690d344abb6e1c0e967b298629f26212f16dd8378437caf"
-        },
-        {
-          "path": "README.md",
-          "size_bytes": 29291,
-          "sha256": "9035cc45597c5f587c60761242fab6ce25fbe41702e305d6b895484cdb8b32aa"
-        },
-        {
-          "path": "STATUS.md",
-          "size_bytes": 10852,
-          "sha256": "9ef57bedf42b80a732c11515ef35937091c2a12776333b9848934c8e1c3d3374"
-        },
-        {
-          "path": "project.yaml",
-          "size_bytes": 3603,
-          "sha256": "2744c6045c8868817bfa9d6b9b3cfa449a5613c10f2a9dfddec896faafd41a42"
-        },
-        {
-          "path": "pyproject.toml",
-          "size_bytes": 1709,
-          "sha256": "6dd801d3f2f02be862d5cf2697541109419ca3bf9219a9781edc364e6b39994a"
+          "path": "reports/microstructure_144_scenarios.json",
+          "size_bytes": 111788,
+          "sha256": "f1ff1f79c6bb355f92d4143f8c6e58c4225b70cc1b64d0072225c22c4c8ef493"
         }
       ]
     },
     "EMFactorTiming": {
       "project": "em-factor-timing",
-      "file_count": 6,
+      "file_count": 98,
       "files": [
         {
-          "path": "AGENTS.md",
-          "size_bytes": 2507,
-          "sha256": "13f6ca2994ce01b850b0bfc8443643aa5618d181c90bf12efc7901ee876d711b"
+          "path": "data/fixtures/sample_em_factors.csv",
+          "size_bytes": 239,
+          "sha256": "a2c114f966db3a9defc1922b4dbf06c3d0f6b2313e3e921b0e534dd93f4bc696"
         },
         {
-          "path": "Makefile",
-          "size_bytes": 2293,
-          "sha256": "556f37ae76f8a87ba1e57b327ec32e80cd7ada37fbadfcf13cb370fe2be76d1c"
+          "path": "paper/tables/breakeven.tex",
+          "size_bytes": 1027,
+          "sha256": "3fce006823f22420e4841ed0ebd705b2e933b068a534fc10d146ee0d341e465b"
         },
         {
-          "path": "README.md",
-          "size_bytes": 12756,
-          "sha256": "7bfefe231766e8154a6eedc8bead800193ab59a4c8a77d10eeff1f4f01154d06"
+          "path": "paper/tables/coverage.tex",
+          "size_bytes": 3045,
+          "sha256": "14c6d54779e1409cfce9e50b694355c40b2eecb1ca3c5374633ad67d95bf3d4f"
         },
         {
-          "path": "STATUS.md",
-          "size_bytes": 2486,
-          "sha256": "6c5b874db76fb73324dfb1abd72f6a3b238327707123b51098abd670667b2035"
+          "path": "paper/tables/extensions.tex",
+          "size_bytes": 3390,
+          "sha256": "6d9bc00fd207a5cd301005ce2851481bdc80f2515544477f166a667386453e49"
         },
         {
-          "path": "project.yaml",
-          "size_bytes": 3194,
-          "sha256": "4c963fec13a8334396926257fb404ee4273d95448b6a0cbc9eda7c7c79aaa4cb"
+          "path": "paper/tables/market_history.tex",
+          "size_bytes": 2204,
+          "sha256": "406ec32f0f9482f8186378f1335b09fb12f33f502802813e20824cd932c28b8e"
         },
         {
-          "path": "pyproject.toml",
-          "size_bytes": 1073,
-          "sha256": "89d89665cc4e8ddf9c62ac85d7be71952d9b31c4f20156ca92e0e21f29ccaaeb"
+          "path": "paper/tables/portfolios.tex",
+          "size_bytes": 1883,
+          "sha256": "d6cc145b00ef88f90d4d3082fc9b047de5203315925949843af49c4791c190bb"
+        },
+        {
+          "path": "paper/tables/r2_oos.tex",
+          "size_bytes": 2358,
+          "sha256": "2aa4253bbd79805cdab7e41a8fa02497eef074d6ec56c77144b30d1b95071d04"
+        },
+        {
+          "path": "paper/tables/robustness.tex",
+          "size_bytes": 3111,
+          "sha256": "e402fe231db0e7863c83d9f12197d03034297671095b4f2bf2363dad7679e9cd"
+        },
+        {
+          "path": "paper/tables/size_power.tex",
+          "size_bytes": 1077,
+          "sha256": "b9960cdb06d5ff4a825dafbc568c2a226c75ad1323168dd2aa90d13245214ad8"
+        },
+        {
+          "path": "paper/tables/transfer_by_country.tex",
+          "size_bytes": 2107,
+          "sha256": "f6ad225f41ea948ab219c7c06a1e407e080d85365d9f85c257f2f316e7ec9a6f"
+        },
+        {
+          "path": "reports/jkp_em/coverage.csv",
+          "size_bytes": 2671,
+          "sha256": "9d1432c4d009e7e54f738c8d549c4ea953b0c3ab8e7d64ccfbccf328fe868714"
+        },
+        {
+          "path": "reports/jkp_em/eb_and_long_only_summary.csv",
+          "size_bytes": 1447,
+          "sha256": "de6fa5b85fdfeee50365e2e3487938f51bb872e353057d8e9fe1092ce1a71f42"
+        },
+        {
+          "path": "reports/jkp_em/forecast_slopes.csv",
+          "size_bytes": 629,
+          "sha256": "9a3a8ffe6300d3f11b2a1b6b04061de79f733aae11b25f32fe7dae7b96e10c5b"
+        },
+        {
+          "path": "reports/jkp_em/portfolio_monthly.csv",
+          "size_bytes": 408669,
+          "sha256": "b13c172bb17aaac06c461bd7256750e6731927404f57f7f23e65b37e675818fc"
+        },
+        {
+          "path": "reports/jkp_em/portfolios.csv",
+          "size_bytes": 1827,
+          "sha256": "41ad8785a7276ffdd6863f6e67224bd4f369c6708b4ff2cb32e63805cfd31840"
+        },
+        {
+          "path": "reports/jkp_em/r2_oos.csv",
+          "size_bytes": 1482,
+          "sha256": "3a450fe3775f3e02cf5c73d90fb7ca18c3668cfd0d59a2fe83559cb6fe0b3608"
+        },
+        {
+          "path": "reports/jkp_em/r2_oos_by_country.csv",
+          "size_bytes": 1131,
+          "sha256": "7a32f1d1d5ac032a3c064b966493684546bac5a469667a4961d2b6d05340668f"
+        },
+        {
+          "path": "reports/jkp_em/run_manifest.json",
+          "size_bytes": 344,
+          "sha256": "e51bd34119afb38aeab9c5be4f9a88292987c7f423c1727f8238d1aab02852c5"
+        },
+        {
+          "path": "reports/jkp_em/transfer_by_country_enet.csv",
+          "size_bytes": 2194,
+          "sha256": "36fe22c02039fcfb631a6a17b9620a4d3b2b527c3bbed47f4a06fb38b57eddbb"
+        },
+        {
+          "path": "reports/jkp_em_ew/coverage.csv",
+          "size_bytes": 2671,
+          "sha256": "9d1432c4d009e7e54f738c8d549c4ea953b0c3ab8e7d64ccfbccf328fe868714"
+        },
+        {
+          "path": "reports/jkp_em_ew/portfolio_monthly.csv",
+          "size_bytes": 332350,
+          "sha256": "bbe2dee30567921f52fad0f837d92709ad97460ca1fd2d4d5f3edb12c085ed56"
+        },
+        {
+          "path": "reports/jkp_em_ew/portfolios.csv",
+          "size_bytes": 1498,
+          "sha256": "4faec2e67d701ef19b4367a49fc72187dd4fc529306a73b378729a4a50168de2"
+        },
+        {
+          "path": "reports/jkp_em_ew/r2_oos.csv",
+          "size_bytes": 1182,
+          "sha256": "2aad0661587469908f7d9af187749419c1e156e481f18cec87d36cbb6a5b965e"
+        },
+        {
+          "path": "reports/jkp_em_ew/r2_oos_by_country.csv",
+          "size_bytes": 1119,
+          "sha256": "74e38bc3a718abe5cb5cb5d69094d8edd917eb671241a3cabfd9986d5aa35966"
+        },
+        {
+          "path": "reports/jkp_em_ew/run_manifest.json",
+          "size_bytes": 333,
+          "sha256": "201c20ca086ae0eacc0febd812fd88ff52ea8b3f717428b04d06a9048f604124"
+        },
+        {
+          "path": "reports/jkp_em_ew_rs/coverage.csv",
+          "size_bytes": 2671,
+          "sha256": "9d1432c4d009e7e54f738c8d549c4ea953b0c3ab8e7d64ccfbccf328fe868714"
+        },
+        {
+          "path": "reports/jkp_em_ew_rs/portfolio_monthly.csv",
+          "size_bytes": 543314,
+          "sha256": "0bef60775767c01bf67a3370203d794109c55b58d525bab0066e6ba2ce4dd099"
+        },
+        {
+          "path": "reports/jkp_em_ew_rs/portfolios.csv",
+          "size_bytes": 2392,
+          "sha256": "5159e72c56f189d5cd896be3411299b22c48ae2d08012570eb96c6b8cd4c9519"
+        },
+        {
+          "path": "reports/jkp_em_ew_rs/r2_oos.csv",
+          "size_bytes": 1982,
+          "sha256": "caa2e65298d1b366bf32c75c6706807d47c4671d416660441788fdd18a594853"
+        },
+        {
+          "path": "reports/jkp_em_ew_rs/r2_oos_by_country.csv",
+          "size_bytes": 1119,
+          "sha256": "74e38bc3a718abe5cb5cb5d69094d8edd917eb671241a3cabfd9986d5aa35966"
+        },
+        {
+          "path": "reports/jkp_em_ew_rs/run_manifest.json",
+          "size_bytes": 433,
+          "sha256": "e655ad061737a5596f8d06eaac7c1d083d6a6d9f005a418a98869921f80c9ef7"
+        },
+        {
+          "path": "reports/jkp_em_from1990/coverage.csv",
+          "size_bytes": 2671,
+          "sha256": "9d1432c4d009e7e54f738c8d549c4ea953b0c3ab8e7d64ccfbccf328fe868714"
+        },
+        {
+          "path": "reports/jkp_em_from1990/portfolio_monthly.csv",
+          "size_bytes": 296864,
+          "sha256": "b95a78410e5649c27e10ef5a60aba65052f6c7bea4fb861a9dc4145027c4ca7e"
+        },
+        {
+          "path": "reports/jkp_em_from1990/portfolios.csv",
+          "size_bytes": 1395,
+          "sha256": "4d591aec12f9d3e6ed182b364f750a7d6b6cd0b15f146fd85c2aae89de21d7cf"
+        },
+        {
+          "path": "reports/jkp_em_from1990/r2_oos.csv",
+          "size_bytes": 1099,
+          "sha256": "e951e7e440a3f29fd79f4fdfe4f0b71600feeadcd47532f51a8399f810ed221e"
+        },
+        {
+          "path": "reports/jkp_em_from1990/r2_oos_by_country.csv",
+          "size_bytes": 1122,
+          "sha256": "118a800e830a734f643c02b02f1d8c2810ef997d802c323d6c0ca6095b5e9f7d"
+        },
+        {
+          "path": "reports/jkp_em_from1990/run_manifest.json",
+          "size_bytes": 395,
+          "sha256": "ce7dba19fb305342ba47f8c7f5010265b617da76237ef3ffc2fd627b0ae4a08d"
+        },
+        {
+          "path": "reports/jkp_em_kappa240/coverage.csv",
+          "size_bytes": 2671,
+          "sha256": "9d1432c4d009e7e54f738c8d549c4ea953b0c3ab8e7d64ccfbccf328fe868714"
+        },
+        {
+          "path": "reports/jkp_em_kappa240/portfolio_monthly.csv",
+          "size_bytes": 333767,
+          "sha256": "bfd1f9afc63f3be1c889619715e2f6ae41e52181e1f7f009b77ccc024058d6b7"
+        },
+        {
+          "path": "reports/jkp_em_kappa240/portfolios.csv",
+          "size_bytes": 1506,
+          "sha256": "62f43c3a9278e66bab8d67fd2a674ec4c6bdcb6dae0213cf7a2bfcbb11e2d470"
+        },
+        {
+          "path": "reports/jkp_em_kappa240/r2_oos.csv",
+          "size_bytes": 1195,
+          "sha256": "045234b9eb0d5734ed4c5a09955452174f2bfa865d156efa78d743b7a329c604"
+        },
+        {
+          "path": "reports/jkp_em_kappa240/r2_oos_by_country.csv",
+          "size_bytes": 1124,
+          "sha256": "d432d81e981e267c66590be7908e618bf9f09c538a22e281701c9779712c2039"
+        },
+        {
+          "path": "reports/jkp_em_kappa240/run_manifest.json",
+          "size_bytes": 334,
+          "sha256": "3dedde9d6bfbb9196c4b97bfea34de4c6f59e6a3b4beb7e90fe7cc008b394bc2"
+        },
+        {
+          "path": "reports/jkp_em_kappa60/coverage.csv",
+          "size_bytes": 2671,
+          "sha256": "9d1432c4d009e7e54f738c8d549c4ea953b0c3ab8e7d64ccfbccf328fe868714"
+        },
+        {
+          "path": "reports/jkp_em_kappa60/portfolio_monthly.csv",
+          "size_bytes": 334425,
+          "sha256": "3ba3b808d7af46516e6d35986a94f3e9b2e0ae86b88a8ada69e2e2035b14a18a"
+        },
+        {
+          "path": "reports/jkp_em_kappa60/portfolios.csv",
+          "size_bytes": 1509,
+          "sha256": "4dc0d2aad60cf05b2d08076d9ae4fa91b44d7bfc41e0180d9e8850168840c518"
+        },
+        {
+          "path": "reports/jkp_em_kappa60/r2_oos.csv",
+          "size_bytes": 1199,
+          "sha256": "0bdd84febf03b45861b19f38044140825cc77d20934542ac3f7aaa4cb0d9fd48"
+        },
+        {
+          "path": "reports/jkp_em_kappa60/r2_oos_by_country.csv",
+          "size_bytes": 1121,
+          "sha256": "83e27da3ee58c79547d6443de8fb2e54c13e9f32967506338eafcf12c6ff7de8"
+        },
+        {
+          "path": "reports/jkp_em_kappa60/run_manifest.json",
+          "size_bytes": 333,
+          "sha256": "30e1ec3a7a03dd0d7cb997b41d3f29a240eb666c2deb37fa6e7a654569d14f0f"
+        },
+        {
+          "path": "reports/jkp_em_macro/coverage.csv",
+          "size_bytes": 2671,
+          "sha256": "9d1432c4d009e7e54f738c8d549c4ea953b0c3ab8e7d64ccfbccf328fe868714"
+        },
+        {
+          "path": "reports/jkp_em_macro/portfolio_monthly.csv",
+          "size_bytes": 297016,
+          "sha256": "9b2fe822f654ccad5fc710ac08b732dd750a8d3a75eecb4f4baa9c2b53732340"
+        },
+        {
+          "path": "reports/jkp_em_macro/portfolios.csv",
+          "size_bytes": 1396,
+          "sha256": "effbe570944f64a5b1a3db1d18c58eb0a484c88c1a690d8fca982ab01e16921d"
+        },
+        {
+          "path": "reports/jkp_em_macro/r2_oos.csv",
+          "size_bytes": 1099,
+          "sha256": "debc8189170318aea14a7a9be2a82ea8634bb8db01471960e97dda548fcb3a21"
+        },
+        {
+          "path": "reports/jkp_em_macro/r2_oos_by_country.csv",
+          "size_bytes": 1125,
+          "sha256": "3aca1a40ff8b9bd322dab87b7773c6308cf3bbbe981d99c107dddd01ce4a9211"
+        },
+        {
+          "path": "reports/jkp_em_macro/run_manifest.json",
+          "size_bytes": 402,
+          "sha256": "2f0aaf24de851f049505e5d3a3a6bfe8bb6084e39965a95958bb2f4cadd0fe6c"
+        },
+        {
+          "path": "reports/jkp_em_rs/coverage.csv",
+          "size_bytes": 2671,
+          "sha256": "9d1432c4d009e7e54f738c8d549c4ea953b0c3ab8e7d64ccfbccf328fe868714"
+        },
+        {
+          "path": "reports/jkp_em_rs/portfolio_monthly.csv",
+          "size_bytes": 546502,
+          "sha256": "cbc0b0d2fa01e1b8b730e517de3b6d2fc3f91fb50322c011a602a03d10afbc79"
+        },
+        {
+          "path": "reports/jkp_em_rs/portfolios.csv",
+          "size_bytes": 2411,
+          "sha256": "046cb5d576da38c9b43f312d4ae59cc8d2e5bdbfa7d66af594dfae583b4695d7"
+        },
+        {
+          "path": "reports/jkp_em_rs/r2_oos.csv",
+          "size_bytes": 2011,
+          "sha256": "b3ab6339f2da9df542e85798be30ade06ad6a6d2b6933fe8ae8043e63fa4a3a2"
+        },
+        {
+          "path": "reports/jkp_em_rs/r2_oos_by_country.csv",
+          "size_bytes": 1131,
+          "sha256": "e83c35930ad05d67660ad3368d69a58ab600b9318fc4cad15720f53f1fc139a7"
+        },
+        {
+          "path": "reports/jkp_em_rs/run_manifest.json",
+          "size_bytes": 393,
+          "sha256": "a7be0a85e0b69abc0d017640e2fdc53964a1531dbe94c875714a69dc0b7c82ae"
+        },
+        {
+          "path": "reports/jkp_em_tv/coverage.csv",
+          "size_bytes": 3145,
+          "sha256": "82387e50ad28f45c43bf31f63717b2f245981f604ea370bc84d3c7962ed5da9e"
+        },
+        {
+          "path": "reports/jkp_em_tv/portfolio_monthly.csv",
+          "size_bytes": 334198,
+          "sha256": "f0370aea29b84042015a7d24ea109a5c66ef880c0769443fc4c7a5c85b03214d"
+        },
+        {
+          "path": "reports/jkp_em_tv/portfolios.csv",
+          "size_bytes": 1509,
+          "sha256": "aaeb9d748602ee14b67813987bb16426b4037875f310d78ba16e5f7da89f1202"
+        },
+        {
+          "path": "reports/jkp_em_tv/r2_oos.csv",
+          "size_bytes": 1194,
+          "sha256": "3b2ecc447a83156ea3f5b23882c750a43fab5d5abf6e3ed89e79230b347dbd6a"
+        },
+        {
+          "path": "reports/jkp_em_tv/r2_oos_by_country.csv",
+          "size_bytes": 1371,
+          "sha256": "64ec9e30e4465001b3a3b36d6be29d384f80f6195deec9984b2a33993d52814d"
+        },
+        {
+          "path": "reports/jkp_em_tv/run_manifest.json",
+          "size_bytes": 360,
+          "sha256": "ff251aaa184a1722b64351ba3b9eb82183ccaa2002b121a2da4e23df8d6f970c"
+        },
+        {
+          "path": "reports/jkp_em_vw/coverage.csv",
+          "size_bytes": 2671,
+          "sha256": "9d1432c4d009e7e54f738c8d549c4ea953b0c3ab8e7d64ccfbccf328fe868714"
+        },
+        {
+          "path": "reports/jkp_em_vw/portfolio_monthly.csv",
+          "size_bytes": 334367,
+          "sha256": "425b95d1191262fd7badf9692c7fac51ce64018cb56501de19c5c73c1e2f642b"
+        },
+        {
+          "path": "reports/jkp_em_vw/portfolios.csv",
+          "size_bytes": 1500,
+          "sha256": "10a26f9ab4a2175b7dc67635a87a377eb7837c7e6ecd69020b35d6c1429a054b"
+        },
+        {
+          "path": "reports/jkp_em_vw/r2_oos.csv",
+          "size_bytes": 1192,
+          "sha256": "8e52a594959af1cc5469a0b2b4172fb86cebb3e59ee99c464dc2a082a3f85954"
+        },
+        {
+          "path": "reports/jkp_em_vw/r2_oos_by_country.csv",
+          "size_bytes": 1123,
+          "sha256": "834b7852d72810b6d2af7881cade9de0f42183c3109ee0a9d2c65233497c4f6e"
+        },
+        {
+          "path": "reports/jkp_em_vw/run_manifest.json",
+          "size_bytes": 333,
+          "sha256": "d15409948798f6a7698e2d129ac8784ab34690a825ec35ac02e7d20512672b44"
+        },
+        {
+          "path": "reports/live_readiness_2026_10/daily_realized_10_22_em_factors.csv",
+          "size_bytes": 463,
+          "sha256": "e4bcc88453d5895ff36640a6713257497eabb5e19266357d8f2b7de3dfb25a06"
+        },
+        {
+          "path": "reports/live_readiness_2026_10/daily_realized_thru_10_23_em_factors.csv",
+          "size_bytes": 678,
+          "sha256": "dad6894b33f7ab8a22c96cf92abe1120c92aa4ff0ee2851ed84469fa89965478"
+        },
+        {
+          "path": "reports/live_readiness_2026_10/em_countries_day_by_day_2026_10_27.csv",
+          "size_bytes": 1477,
+          "sha256": "d3a02666e49a4a92da3c1c81aa1b0d526c4189d97d2c160fea0df2604e483d86"
+        },
+        {
+          "path": "reports/live_readiness_2026_10/em_countries_day_by_day_2026_10_28.csv",
+          "size_bytes": 1477,
+          "sha256": "d3a02666e49a4a92da3c1c81aa1b0d526c4189d97d2c160fea0df2604e483d86"
+        },
+        {
+          "path": "reports/live_readiness_2026_10/em_day_by_day_comparison_2026_10_27.csv",
+          "size_bytes": 1224,
+          "sha256": "97a95dc25f945bfc59fc796f0f0e7bbf6c1a9f4689e15d499a918cadc466c90c"
+        },
+        {
+          "path": "reports/live_readiness_2026_10/em_day_by_day_comparison_2026_10_28.csv",
+          "size_bytes": 1224,
+          "sha256": "97a95dc25f945bfc59fc796f0f0e7bbf6c1a9f4689e15d499a918cadc466c90c"
+        },
+        {
+          "path": "reports/live_readiness_2026_10/jkp_2026_cost_breakeven_stress.csv",
+          "size_bytes": 1748,
+          "sha256": "5e8dfe1277d38db841f2cf4517c9ae597da61e4d6bae2044287a01d4677769e9"
+        },
+        {
+          "path": "reports/live_readiness_2026_10/tradable_etf_live_rotation_2019_2026.csv",
+          "size_bytes": 3405,
+          "sha256": "64b7705b9babf2ac9220437060816b168f4c71cc2411ce50cb7978e90fa95386"
+        },
+        {
+          "path": "reports/post_2025_oos_2026_10/direct_factor_etf_daily_2026.csv",
+          "size_bytes": 374,
+          "sha256": "143c1b41e776624d1d1d756372968edc7db47160ba2a5e401e9d703f7463f607"
+        },
+        {
+          "path": "reports/post_2025_oos_2026_10/monthly_matrix_2026_pct.csv",
+          "size_bytes": 1520,
+          "sha256": "052bd288798d76be289fd15d33b446f07b5aeff8574ed52a2a14ecb8adb20472"
+        },
+        {
+          "path": "reports/post_2025_oos_2026_10/portfolio_monthly_2026.csv",
+          "size_bytes": 16889,
+          "sha256": "19f2fbfa1ef17013d2c74b22e9692f3f60f2fb55d5fc816e0b49c7183916ebcc"
+        },
+        {
+          "path": "reports/post_2025_oos_2026_10/portfolios_2026.csv",
+          "size_bytes": 2836,
+          "sha256": "eaa534021def59cf128a8aecea784caa80b898a87524f32dca1b5ac87166ba50"
+        },
+        {
+          "path": "reports/post_2025_oos_2026_10/r2_oos_2026.csv",
+          "size_bytes": 1906,
+          "sha256": "8465d0ddd519b4162d2c6176d22319c71e8b65f3acd7f0bb560de8be2a2a0701"
+        },
+        {
+          "path": "reports/robustness/breakeven.csv",
+          "size_bytes": 526,
+          "sha256": "047e7d805e10432b7b0eb97ee844d2850047ad7bd6bbc84a55f92b07c2a2e63e"
+        },
+        {
+          "path": "reports/robustness/extensions.csv",
+          "size_bytes": 3679,
+          "sha256": "7c22efb52103c60893f7449d768a0d15c9b3f87ab448db6de5f00cf789614b0b"
+        },
+        {
+          "path": "reports/robustness/r2_oos_from2005.csv",
+          "size_bytes": 1196,
+          "sha256": "340703b4f06425653c98404fb34589ff517002e434a37744e6c9672bbcfadc3a"
+        },
+        {
+          "path": "reports/robustness/robustness.csv",
+          "size_bytes": 3023,
+          "sha256": "5f47a80e6fd10b9d948317d4ceea823bc258a314678c0c4ceba1c7fd7bb73cd2"
+        },
+        {
+          "path": "reports/synthetic_demo/coverage.csv",
+          "size_bytes": 605,
+          "sha256": "cdefaaf2b8c51a0b28364ff41e6f9fef74450eaabb941c5e685d85fb4fc8974f"
+        },
+        {
+          "path": "reports/synthetic_demo/portfolio_monthly.csv",
+          "size_bytes": 231214,
+          "sha256": "2df29255342dcf0e9b10f747c569b7c6d60ffd8f58c6e491d78f2a4dd3b07ad5"
+        },
+        {
+          "path": "reports/synthetic_demo/portfolios.csv",
+          "size_bytes": 1787,
+          "sha256": "80a33c6082e3d91d249944e3e8ae9250623ef148007f5cdc36012650024035e1"
+        },
+        {
+          "path": "reports/synthetic_demo/r2_oos.csv",
+          "size_bytes": 1467,
+          "sha256": "b8381a77130d140007cab50da60773ecb9002b2fe43e48acfd35a96293bf6c5e"
+        },
+        {
+          "path": "reports/synthetic_demo/r2_oos_by_country.csv",
+          "size_bytes": 433,
+          "sha256": "2bb517cd020b1aef662162c97e633a2ab6801abef51d8d0382e9002333cb5fd9"
+        },
+        {
+          "path": "reports/synthetic_demo/run_manifest.json",
+          "size_bytes": 332,
+          "sha256": "fda1d1859ef2c7d4d0c3ea60c7877073c4ce2e56820f3a0c9076b546576e57a7"
+        },
+        {
+          "path": "reports/validation/size_power.csv",
+          "size_bytes": 256,
+          "sha256": "d7270c815cfdd90d82dbdf6f16093e07a95f9b43ea9c8f62c81beb154def40e4"
+        },
+        {
+          "path": "reports/validation/size_power_draws.csv",
+          "size_bytes": 10366,
+          "sha256": "f06d737701e17a615df4933fef24e6f8a739790d8bb4e25a10fde0437aa15662"
         }
       ]
     },
     "PolymarketFactors": {
       "project": "polymarket-factors",
-      "file_count": 6,
+      "file_count": 7,
       "files": [
         {
-          "path": "AGENTS.md",
-          "size_bytes": 766,
-          "sha256": "92243612772850c9f8642551153103b939caab9174c4ab4bf6244310957502d9"
+          "path": "data/fixtures/real_polymarket_panel.csv",
+          "size_bytes": 231480,
+          "sha256": "26f8c3935c16bfc4d17c5bef0515e5920f1f12003478d2e09cd94803f5eccf0e"
         },
         {
-          "path": "Makefile",
-          "size_bytes": 423,
-          "sha256": "b7a4c337636cbe0d72c3548fcb61429d483ab1d5f92f9675d4212a46da378603"
+          "path": "data/fixtures/sample_markets.csv",
+          "size_bytes": 7195,
+          "sha256": "406412e7b465a80f22108df5c0780c56f667db90cf3e0a7579d367a2b45030ea"
         },
         {
-          "path": "README.md",
-          "size_bytes": 8935,
-          "sha256": "f6f295e7b0b002d066140ac77dc4c7bf53ef0ce56e67698bda5fe71453375068"
+          "path": "reports/artifact_funnel.csv",
+          "size_bytes": 467,
+          "sha256": "f88e4ed09796b1c6e6d16b3a261f17df91ba127e02dddd17be7da0a6bef12bbd"
         },
         {
-          "path": "STATUS.md",
-          "size_bytes": 1029,
-          "sha256": "723d16bf6e934a6bb6261731cec438a4d658798c0c3377391e669ed7cb3ece5f"
+          "path": "reports/category_reversal_ic.csv",
+          "size_bytes": 176,
+          "sha256": "4eafb2162712ed2cd27b400a1dd39f2475cbd9cb4b598c6d707f31823c6df9e0"
         },
         {
-          "path": "project.yaml",
-          "size_bytes": 2786,
-          "sha256": "12f098dc90d3d9ac6b198d57ab6f4ae3c6e56bfc3b907c1af74551387d5461b6"
+          "path": "reports/expanded_factor_summary.csv",
+          "size_bytes": 617,
+          "sha256": "5d90087ef58c4f6c790f6ee544695749023a1feef5b41e96bd3cc79e84dbf914"
         },
         {
-          "path": "pyproject.toml",
-          "size_bytes": 1292,
-          "sha256": "e5da3034a680f2f0010e6a28d88786e9c4e5b616250089ae04d337b392ecdbfd"
+          "path": "reports/real_clob_factor_ic.csv",
+          "size_bytes": 990,
+          "sha256": "3bf84267b2a4f2504b247703fb8aff81bd9f3760fc450cd06c9047c615b775a8"
+        },
+        {
+          "path": "reports/walkforward_capacity_summary.csv",
+          "size_bytes": 896,
+          "sha256": "9473fb29a2e016928c9748a279549e29f6971d960913f871164bf5e5c6e36ad1"
         }
       ]
     },
     "CryptoFactors": {
       "project": "crypto-factors",
-      "file_count": 6,
+      "file_count": 34,
       "files": [
         {
-          "path": "AGENTS.md",
-          "size_bytes": 558,
-          "sha256": "7bee005d409a240b8410635b2ab78083ce4989cd4c1f4b6dd6aaf026f306e863"
+          "path": "data/fixtures/sample_perp_panel.csv",
+          "size_bytes": 6951,
+          "sha256": "5a4c1ee9c45879e24a3c2233070ebb0b36bc9fb116c9e38c8dfc41423212ca50"
         },
         {
-          "path": "Makefile",
-          "size_bytes": 446,
-          "sha256": "594b4bb69105f6c93d978e0e8177213fcc576b98c1016163096a025febb6ae5d"
+          "path": "data/results/crypto_latest_2026_10_meta.json",
+          "size_bytes": 2306,
+          "sha256": "909fbd83e39c6579ee44b1d2f108dbe2ae5ac5e440edd9e4ca3f74bae3873cb2"
         },
         {
-          "path": "README.md",
-          "size_bytes": 13994,
-          "sha256": "bedf12b46fab6cd7bdd6f974ce76a235d3c2da6131dde85fb5ac7693e4902fa7"
+          "path": "data/results/equity_binance.csv",
+          "size_bytes": 488473,
+          "sha256": "703aae826f09c468bd9b87997ad2bd269113e6a9eff3af7e834208ba7ebfdebe"
         },
         {
-          "path": "STATUS.md",
-          "size_bytes": 1547,
-          "sha256": "2d9afa448af46fb138e72f8407e044ec75bf38e45c89d567e33c82434fd84436"
+          "path": "data/results/equity_curves.csv",
+          "size_bytes": 57355,
+          "sha256": "2c18a013785257d1341fc63a1df06d1dcefb966a8dc0af91172820c0eaea196c"
         },
         {
-          "path": "project.yaml",
-          "size_bytes": 3222,
-          "sha256": "a875603a5cfbe7a0f5e5a73f365d0aeb57138ae8a833128f8fed4e71ebd2adb9"
+          "path": "data/results/equity_perp.csv",
+          "size_bytes": 132872,
+          "sha256": "738e0c65394e21b34fec7f4b74d907f786823a16cf8eb5c9234244051052063c"
         },
         {
-          "path": "pyproject.toml",
-          "size_bytes": 1146,
-          "sha256": "dc3aeaa74045907da49f84cabc430553921c04c2de467c2864afba504f00abca"
+          "path": "data/results/equity_perp_2026-10.csv",
+          "size_bytes": 147463,
+          "sha256": "5d3d8496ace525fb69c25d67a2245d84dca5a482d46aa851e6e779bfc0b878f8"
+        },
+        {
+          "path": "data/results/equity_portfolio.csv",
+          "size_bytes": 62591,
+          "sha256": "ba0595debe96438815bad86208bd183bcd89a4ea5878c459b4d8d8a4edcb825d"
+        },
+        {
+          "path": "data/results/funding_proxy_validation.csv",
+          "size_bytes": 219486,
+          "sha256": "79bb1cb2fe3f5b7a618a7b59e0437be60f9b0c242c8e2049bf7ad3d0784197a6"
+        },
+        {
+          "path": "data/results/funding_timing.csv",
+          "size_bytes": 75471,
+          "sha256": "e43d25fc792268f0dbabde40f37e1b239fd01ee700b8db1748fe43dfef611c2f"
+        },
+        {
+          "path": "data/results/report_postpub.csv",
+          "size_bytes": 18520,
+          "sha256": "b54feeeba85e42598b638f57970c7c25d1670077de920389e188412dff653e69"
+        },
+        {
+          "path": "data/results/report_postpub_2026-10.csv",
+          "size_bytes": 26153,
+          "sha256": "6732fac62a7b705a052b0a4e2bd595456defcec5951e9367624b208a2b28adb6"
+        },
+        {
+          "path": "data/results/report_postpub_monthly.csv",
+          "size_bytes": 4981,
+          "sha256": "0e850358d3038d9f1b497d0cd7accd828eed1b0f69218fecdc52dcdb31dcf3fd"
+        },
+        {
+          "path": "data/results/report_postpub_monthly_2026-10.csv",
+          "size_bytes": 5814,
+          "sha256": "94e1b19715cac337d952154f0e904787bb2f2666cd14c1304c3bef0c4802d491"
+        },
+        {
+          "path": "data/results/report_update.csv",
+          "size_bytes": 13970,
+          "sha256": "31b03ac1bed10ffdb69cb3bd8e540ea5bab7370b0ab77ab6de8fedb8cd67eb83"
+        },
+        {
+          "path": "data/results/report_windows.csv",
+          "size_bytes": 12814,
+          "sha256": "42869f11d0fe208bc5878424baa07ff3e67c379a545d23d5c4d83c4369494d14"
+        },
+        {
+          "path": "reports/factor_transfer_summary.csv",
+          "size_bytes": 577,
+          "sha256": "e2e6881c1694fe2978bc34dd8cebda870ed9464e5ad6d2e68b669d111f3c8d69"
+        },
+        {
+          "path": "reports/latest_oos_2026_10_composite.csv",
+          "size_bytes": 622,
+          "sha256": "149cafb0c3422e1b8f097aa3e9dc924f8466bae5315dc6686689630953bc0c87"
+        },
+        {
+          "path": "reports/live_readiness_2026_10/active_signal_book_2026_10_23.json",
+          "size_bytes": 6152,
+          "sha256": "640757c54942c00b9db9878979b77a34d491dc210ce5857de3ffba1a393edea9"
+        },
+        {
+          "path": "reports/live_readiness_2026_10/bad_print_dislocation_guard.csv",
+          "size_bytes": 944,
+          "sha256": "83f3dd7f1eb5d5b8c1e40364767c78dbc623fc70a6db5c0c5b7931e65b61e0c1"
+        },
+        {
+          "path": "reports/live_readiness_2026_10/cost_and_delay_stress.csv",
+          "size_bytes": 6761,
+          "sha256": "ea6fb73220601604d51051a926641e39295a130d56be6773705b20c69ab47f7a"
+        },
+        {
+          "path": "reports/live_readiness_2026_10/crypto_composites_through_2026_10_25.csv",
+          "size_bytes": 452,
+          "sha256": "02b2f07c5cea8b01a4c3cb459ad11b4f149217f4a15634ad4e1fc987133233b9"
+        },
+        {
+          "path": "reports/live_readiness_2026_10/crypto_day_by_day_comparison_2026_10_27.csv",
+          "size_bytes": 2282,
+          "sha256": "78a86b2cfa56c807b8be1ced2409354d0cd4c513271e6e07f798142db34bc762"
+        },
+        {
+          "path": "reports/live_readiness_2026_10/crypto_day_by_day_comparison_2026_10_28.csv",
+          "size_bytes": 2282,
+          "sha256": "78a86b2cfa56c807b8be1ced2409354d0cd4c513271e6e07f798142db34bc762"
+        },
+        {
+          "path": "reports/live_readiness_2026_10/crypto_factors_through_2026_10_25.csv",
+          "size_bytes": 710,
+          "sha256": "7535122a8a95d74bcd928f9afa2fb1c3845c3337ff4f2e36ff9a71b2860a01ff"
+        },
+        {
+          "path": "reports/live_readiness_2026_10/daily_realized_10_22_and_live_10_23.csv",
+          "size_bytes": 1313,
+          "sha256": "8501a6b05d4d7538098b3a368dae1547d06a52573ca476a06fac10e49812f0a1"
+        },
+        {
+          "path": "reports/live_readiness_2026_10/preregistered_book_realized_10_23_to_10_26.csv",
+          "size_bytes": 457,
+          "sha256": "71432239bb6407bab6e8b561761398b99ef15af98c678520ce7d514e67327e9b"
+        },
+        {
+          "path": "reports/live_readiness_2026_10/preregistered_book_realized_10_23_to_10_27.csv",
+          "size_bytes": 595,
+          "sha256": "8c6fa9a5b9d3fdf6ade107845f069599f28f82490fed45fe406038d36f4ccbdf"
+        },
+        {
+          "path": "reports/live_readiness_2026_10/preregistered_book_realized_10_23_to_10_28.csv",
+          "size_bytes": 595,
+          "sha256": "8c6fa9a5b9d3fdf6ade107845f069599f28f82490fed45fe406038d36f4ccbdf"
+        },
+        {
+          "path": "reports/live_readiness_2026_10/product_b_capacity_stress.csv",
+          "size_bytes": 504,
+          "sha256": "b8bd2b3785f28c606e63e00ea78292309a4c431e663b899596ea1235fcdc4746"
+        },
+        {
+          "path": "reports/live_readiness_2026_10/product_b_realistic_hedges.csv",
+          "size_bytes": 800,
+          "sha256": "f7610c2755044a345dc8a2aa64bf632fbec2c8500f7c2e4d591c7184ef3f3686"
+        },
+        {
+          "path": "reports/live_readiness_2026_10/v2_composite_delay_cost_stress.csv",
+          "size_bytes": 1694,
+          "sha256": "e05101a3cfe8982caf8564c09f19db0f5ced7f4d7ad2bcb4bb0169cb32f04590"
+        },
+        {
+          "path": "reports/postpub_composite_summary.csv",
+          "size_bytes": 749,
+          "sha256": "709a18da68f52f3224523878f94bf3e85ffbe1695c7a6f3e36a75a2d36ce525d"
+        },
+        {
+          "path": "reports/real_785d_perp_validation.csv",
+          "size_bytes": 914,
+          "sha256": "0289e61a9b2fa713716280275e0eae7aa49414008570fcecc2448c36ecfb6b6c"
+        },
+        {
+          "path": "reports/regime_conditioned_composite_summary.csv",
+          "size_bytes": 628,
+          "sha256": "ccfba5ddbaf92445f5f8502a76b2e447a1d067403171ce9a16e7c1c2d76abf42"
         }
       ]
     }

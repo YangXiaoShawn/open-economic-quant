@@ -20,6 +20,8 @@ from verify_monorepo import (  # noqa: E402
     claim_violations,
     manifest_errors,
     outcome_gates,
+    required_files_manifest,
+    result_files,
     tariff_outcome_gates,
     verify_all,
 )
@@ -72,17 +74,70 @@ class TestVerifyMonorepo(unittest.TestCase):
         violations, _ = claim_violations("realestate", claims, {})
         self.assertEqual(violations, ["realestate: causal language requires CAUSAL_IDENTIFIED grade"])
 
-    def test_checksum_drift_is_reported(self) -> None:
-        committed = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))["projects"]["CasualLab"]
-        self.assertEqual(manifest_errors(ROOT / "CasualLab", committed), [])
-        proj = self.tmp / "CasualLab"
+    def _copy_project(self, name: str) -> Path:
+        """Copy a project's required files and data/result artifacts outside git."""
+        src = ROOT / name
+        proj = self.tmp / name
         proj.mkdir()
         for req in REQUIRED_FILES:
-            shutil.copy2(ROOT / "CasualLab" / req, proj / req)
-        with (proj / "STATUS.md").open("a", encoding="utf-8") as fh:
-            fh.write("\nunreviewed edit\n")
-        self.assertEqual(manifest_errors(proj, committed), ["checksum_mismatch:STATUS.md"])
-        self.assertEqual(manifest_errors(proj, None), ["no committed manifest entry for CasualLab"])
+            shutil.copy2(src / req, proj / req)
+        for path in result_files(src):
+            dest = proj / path.relative_to(src)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(path, dest)
+        return proj
+
+    def test_manifest_covers_results_not_documentation(self) -> None:
+        committed = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))["projects"]["TariffIncidence"]
+        paths = {str(item["path"]) for item in committed["files"]}
+        self.assertIn("data/results/identification_checks.json", paths)
+        for req in REQUIRED_FILES:
+            self.assertNotIn(req, paths)
+
+    def test_documentation_edit_needs_no_manifest_refresh(self) -> None:
+        committed = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))["projects"]["TariffIncidence"]
+        self.assertEqual(manifest_errors(ROOT / "TariffIncidence", committed), [])
+        proj = self._copy_project("TariffIncidence")
+        self.assertEqual(manifest_errors(proj, committed), [])
+        for doc in ("README.md", "STATUS.md", "AGENTS.md"):
+            with (proj / doc).open("a", encoding="utf-8") as fh:
+                fh.write("\none more documentation line\n")
+        self.assertEqual(manifest_errors(proj, committed), [])
+
+    def test_result_drift_is_reported(self) -> None:
+        committed = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))["projects"]["TariffIncidence"]
+        proj = self._copy_project("TariffIncidence")
+        rel = "data/results/identification_checks.json"
+        with (proj / rel).open("a", encoding="utf-8") as fh:
+            fh.write("\n")
+        self.assertEqual(manifest_errors(proj, committed), [f"checksum_mismatch:{rel}"])
+        (proj / rel).unlink()
+        self.assertEqual(manifest_errors(proj, committed), [f"missing:{rel}"])
+        self.assertEqual(manifest_errors(proj, None), ["no committed manifest entry for TariffIncidence"])
+
+    def test_new_result_file_must_be_recorded(self) -> None:
+        committed = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))["projects"]["TariffIncidence"]
+        proj = self._copy_project("TariffIncidence")
+        (proj / "data" / "results" / "new_table.csv").write_text("a,b\n1,2\n", encoding="utf-8")
+        self.assertEqual(manifest_errors(proj, committed), ["unrecorded:data/results/new_table.csv"])
+        # Non-data files (figures, notes) under result directories are not checksummed.
+        (proj / "data" / "results" / "notes.md").write_text("note\n", encoding="utf-8")
+        self.assertEqual(manifest_errors(proj, committed), ["unrecorded:data/results/new_table.csv"])
+        refreshed = required_files_manifest(proj, "tariff-incidence")
+        self.assertEqual(manifest_errors(proj, refreshed), [])
+
+    def test_missing_required_documentation_fails_verification(self) -> None:
+        import verify_monorepo
+
+        original = verify_monorepo.REQUIRED_FILES
+        try:
+            # Simulate a project missing a required document without touching the checkout.
+            verify_monorepo.REQUIRED_FILES = (*original, "MISSING_DOC.md")
+            with self.assertRaises(SystemExit) as ctx:
+                verify_all()
+            self.assertIn("Missing required file: CasualLab/MISSING_DOC.md", str(ctx.exception))
+        finally:
+            verify_monorepo.REQUIRED_FILES = original
 
     def test_verify_all_fails_against_a_stale_manifest(self) -> None:
         manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
