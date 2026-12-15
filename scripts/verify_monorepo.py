@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Comprehensive monorepo verification suite across oeq-core and all 8 research projects.
 
-Checksums of each project's required files are compared against the committed
-scripts/monorepo_manifest.json; after intentionally editing those files, regenerate it
-with ``python scripts/verify_monorepo.py --update-manifest`` (``make update-manifest``).
+Each project's required files (README, STATUS, AGENTS, project.yaml, pyproject.toml,
+Makefile) only need to exist; project.yaml must also carry the required keys. SHA-256
+checksums cover the project's tracked data and result artifacts (see RESULT_DIRS and
+RESULT_SUFFIXES), compared against the committed scripts/monorepo_manifest.json. After
+intentionally changing a data or result file, regenerate the manifest with
+``python scripts/verify_monorepo.py --update-manifest`` (``make update-manifest``).
 """
 from __future__ import annotations
 
@@ -11,6 +14,7 @@ import argparse
 import ast
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -63,7 +67,14 @@ PROJECTS: dict[str, dict[str, tuple[EvidenceGrade, bool]]] = {
 # undermine identification; a bounded near-zero effect is a finding, not a failure.
 PASSING_PRETREND_VERDICTS = frozenset({"CLEAN", "PRECISE_NULL_EFFECT_BOUNDED"})
 
+# Required files are checked for existence only: editing documentation must not need a
+# manifest refresh. Checksums apply to data and result artifacts instead.
 REQUIRED_FILES = ("project.yaml", "pyproject.toml", "Makefile", "README.md", "STATUS.md", "AGENTS.md")
+# Directories (relative to a project) whose data/result files are checksummed.
+RESULT_DIRS = ("data", "reports", "results", "paper/tables")
+RESULT_SUFFIXES = frozenset(
+    {".csv", ".tsv", ".json", ".jsonl", ".parquet", ".npz", ".tex", ".txt", ".xlsx", ".feather"}
+)
 REQUIRED_YAML_KEYS = {
     "title",
     "slug",
@@ -154,8 +165,37 @@ def claim_violations(
     return violations, supported
 
 
+def _git_tracked(proj_dir: Path, dirs: tuple[str, ...]) -> list[Path] | None:
+    """Git-tracked files under ``dirs`` of ``proj_dir``; None when git cannot answer."""
+    try:
+        # Without --full-name, ls-files prints paths relative to proj_dir.
+        out = subprocess.run(
+            ["git", "-C", str(proj_dir), "ls-files", "-z", "--", *dirs],
+            check=True,
+            capture_output=True,
+        ).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return [proj_dir / rel for rel in out.decode("utf-8").split("\0") if rel]
+
+
+def result_files(proj_dir: Path) -> list[Path]:
+    """Data/result artifacts covered by checksums.
+
+    Uses git-tracked files when the project is inside a git checkout, so locally generated
+    (git-ignored) outputs are not counted; otherwise falls back to the files on disk.
+    """
+    dirs = tuple(d for d in RESULT_DIRS if (proj_dir / d).is_dir())
+    if not dirs:
+        return []
+    tracked = _git_tracked(proj_dir, dirs)
+    if tracked is None:
+        tracked = [p for d in dirs for p in (proj_dir / d).rglob("*")]
+    return sorted(p for p in tracked if p.is_file() and p.suffix.lower() in RESULT_SUFFIXES)
+
+
 def required_files_manifest(proj_dir: Path, slug: str) -> dict[str, object]:
-    files = [proj_dir / req for req in REQUIRED_FILES if (proj_dir / req).is_file()]
+    files = result_files(proj_dir)
     manifest = build_run_manifest(project_slug=slug, root=proj_dir, files=files, evidence_grade="")
     # Keep the committed file deterministic: only what the checksums depend on.
     return {"project": slug, "file_count": manifest["file_count"], "files": manifest["files"]}
@@ -173,12 +213,12 @@ def write_manifest(path: Path = MANIFEST_PATH) -> dict[str, object]:
 
 
 def manifest_errors(proj_dir: Path, committed: dict[str, object] | None) -> list[str]:
-    """Compare a project's required files against its entry in the committed manifest."""
+    """Compare a project's data/result files against its entry in the committed manifest."""
     if committed is None:
         return [f"no committed manifest entry for {proj_dir.name}"]
     errors = verify_manifest_checksums(proj_dir, committed)
     expected = {str(item["path"]) for item in committed.get("files", [])}  # type: ignore[union-attr]
-    present = {req for req in REQUIRED_FILES if (proj_dir / req).is_file()}
+    present = {p.relative_to(proj_dir).as_posix() for p in result_files(proj_dir)}
     errors.extend(f"unrecorded:{rel}" for rel in sorted(present - expected))
     return errors
 

@@ -31,9 +31,10 @@ reproduce-samples:
 verify-all: test-core test-factors test-contracts reproduce-samples
 	$(PY) scripts/verify_monorepo.py
 
-# verify-all checks each project's required files against the SHA-256 checksums in
-# scripts/monorepo_manifest.json. After intentionally editing any of them (project.yaml,
-# pyproject.toml, Makefile, README.md, STATUS.md, AGENTS.md), regenerate and commit it:
+# verify-all checks that each project's required files exist (README.md, STATUS.md, AGENTS.md,
+# project.yaml, pyproject.toml, Makefile) and compares its tracked data/result files against
+# the SHA-256 checksums in scripts/monorepo_manifest.json. After intentionally changing a
+# data or result file, regenerate and commit it:
 update-manifest:
 	$(PY) scripts/verify_monorepo.py --update-manifest
 
