@@ -1,5 +1,7 @@
 # Repository instructions
 
+> General working rules: see the repository root [`AGENTS.md`](../AGENTS.md) (effective 2026-12-15; 通用规则以根目录 AGENTS.md 为准). This file lists only this project's research-integrity and technical constraints, which remain in force.
+
 These instructions apply to the entire repository.
 
 ## Mission and safety boundary

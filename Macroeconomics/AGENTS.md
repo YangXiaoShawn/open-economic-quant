@@ -1,5 +1,7 @@
 # Repository Instructions
 
+> General working rules: see the repository root [`AGENTS.md`](../AGENTS.md) (effective 2026-12-15; 通用规则以根目录 AGENTS.md 为准). This file lists only this project's research-integrity and technical constraints, which remain in force.
+
 ## Mission
 
 Build a reproducible real-time macroeconomic nowcasting system that reconstructs the information set available at each historical forecast origin. The core comparison is a valid vintage-aware backtest versus a clearly labeled latest-revised-data backtest.

@@ -2,12 +2,12 @@
 
 Last updated: 2026-08-09 UTC
 
-> **Replacement-campaign source-freeze snapshot.** This tracked file records the
-> state before the v2 four-date L2 campaign. It must not be edited between the
-> first Aug 10 capture and the Aug 13 terminal. During that interval, current
-> status is authoritative only in `data/m8_l2/campaign_authority.json` and the
-> immutable per-session bundles; after the campaign, generated final-run
-> provenance is the authority for results.
+> **Replacement-campaign source-freeze snapshot (historical).** This tracked file
+> records the state before the v2 four-date L2 campaign. The edit freeze applied
+> only between the first Aug 10, 2026 capture and the Aug 13 terminal and has
+> ended; this file may be edited again (rules update 2026-12-15, see the root
+> `AGENTS.md`). Generated final-run provenance remains the authority for campaign
+> results.
 
 ## Current evidence
 
