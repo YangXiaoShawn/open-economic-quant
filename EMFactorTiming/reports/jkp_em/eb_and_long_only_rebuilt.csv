@@ -1,0 +1,10 @@
+specification,kappa_specification,portfolio_constraint,r2_vs_hist_pct,r2_vs_shrink_pct,cw_t_vs_hist,sharpe_gross,sharpe_net_20bp,monthly_turnover,max_dd_pct,nw_t_net,selection,reproduction
+static_ew,Equal-weight benchmark,1/N across active EM factors,0,-1.20254098918,0,1.50530172944,1.47738070781,0.0181772682599,-4.05742405476,5.85277581595,in-sample selection,reproduced
+hist_mean:rule,Unshrunk country historical mean (kappa=0),Unconstrained proportional,0,-1.20254098918,0,1.5316302557,1.41269425457,0.0726009828662,-3.16436251219,6.81398721217,in-sample selection,reproduced
+shrink_mean:rule_kappa60,Fixed kappa=60 (lighter regional shrinkage),Unconstrained proportional,0.975874199108,,8.52441583082,1.83374173474,1.73145118924,0.0647930248477,-3.25929509401,8.19007372345,in-sample selection,partial
+shrink_mean:rule,Fixed kappa=120 (baseline anchor),Unconstrained proportional,1.20254098918,0,9.04918107558,1.99785630174,1.90540944601,0.0606443215178,-3.4309075632,8.76565457958,in-sample selection,reproduced
+shrink_mean:rule_kappa240,Fixed kappa=240 (stronger regional shrinkage),Unconstrained proportional,1.35635826447,,9.6162394043,2.13254139068,2.05218587056,0.0558496960384,-3.60084762401,9.15095176734,in-sample selection,partial
+eb_shrink_mean:rule,"36m rolling inverse-vol adaptive kappa in {60,120,240}",Unconstrained proportional,,,,,,,,,in-sample selection,not_reproduced
+enet:pooled,Fixed kappa=120 anchor + pooled ElasticNet,Unconstrained proportional,1.11926071106,-0.0842939473882,8.83079165756,1.51446750056,0.884677280435,0.544184585356,-6.03392499235,4.35330666373,in-sample selection,partial
+gbrt_rs:own,Real-time forecast shrinkage GBRT toward shrink_mean,Unconstrained proportional,1.18346603839,-0.0193071269043,9.45407283978,2.0937291154,1.70496845835,0.243600167969,-3.79524676238,7.63247519101,in-sample selection,partial
+turnover_damped_blend:75_k240_25_gbrt_rs,75% shrink_mean(kappa=240) + 25% gbrt_rs:own,Turnover-damped ML+shrinkage blend,1.31313520795,,9.57569776317,2.17188729307,2.0121712603,0.102787314021,-3.63977899909,8.94852885829,in-sample selection,partial

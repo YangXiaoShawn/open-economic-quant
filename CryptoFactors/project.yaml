@@ -33,8 +33,8 @@ github_url: https://github.com/YangXiaoShawn/open-economic-quant/tree/main/Crypt
 site_url: https://yangxiaoshawn.github.io/projects/crypto-factors/
 dataset_url: https://huggingface.co/datasets/ShawnChamberlain/open-economic-quant-research-data/tree/main/CryptoFactors
 space_url: https://huggingface.co/spaces/ShawnChamberlain/open-economic-quant-research-observatory?project=crypto-factors
-last_updated: 2026-10-28
-limitations: Backtest and post-publication out-of-sample backtest association, not live trading. Fills at the close that completes the signal (no execution lag) and omit market impact; published long-short tables charged about 2.5 bp per side instead of the stated 5 bp (corrected in code 2026-10-26; tables not yet rerun); about five names per leg in the large-coin pool; the 2024-2026 sample is an altcoin bear market; OKX funding history via ccxt is approximately three months.
+last_updated: 2026-12-16
+limitations: Backtest and post-publication out-of-sample backtest association, not live trading. Fills at the close that completes the signal (no execution lag) and omit market impact. The publication-window long-short books were rerun on 2026-12-16 at the stated 5 bp on both legs (the 2026-06-19 tables had charged about 2.5 bp); ideal reversal's wide-pool Sharpe goes from +0.25 to -0.15, and the printed retail Sharpe of +1.39 was not recovered (reproduced old-cost +1.28, corrected +1.18). The 785-day overlays, OKX check, and post-publication month tables were not rerun and the overlays still sit on the under-charged factor NAVs. About five names per leg in the large-coin pool. The 2024-2026 sample is an altcoin bear market. OKX funding history via ccxt is approximately three months.
 catalog:
   field: crypto-derivatives
   accent: teal

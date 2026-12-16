@@ -11,9 +11,9 @@ A 股复现里卡死的分钟/逐笔/订单簿数据，在 crypto 交易所 API 
 
 > ⚠ **成本口径勘误 (2026-10-26)**: 本文与各 UPDATE 报告里标注"单边 5bps"的多空回测, 实际按两腿换手的
 > **平均值**而不是两腿之和计提, 只相当于单边约 **2.5bps** (少计一半); 785 天 v2.0 合成层改权重/杠杆也未计成本。
-> 代码已改为按两腿实际成交名义计提单边 5bps (`src/crypto_factors/costs.py`), 但原始 Binance 面板不在仓库与公开
-> 数据集里, 下文多空夏普尚未重算, 应视为上限。纯多头口径与产品的周调仓现货篮子计提无误。成交时点: 按信号当日
-> 收盘价 (00:00 UTC) 成交, 无执行延迟; 延迟与成本压力测试见 [`reports/LIVE_READINESS_AUDIT_2026-10.md`](reports/LIVE_READINESS_AUDIT_2026-10.md)。
+> 代码已改为按两腿实际成交名义计提单边 5bps (`src/crypto_factors/costs.py`)。
+> The publication-window long-short table was rerun on 2026-12-16 at that corrected cost. The tables below use the corrected two-decimal figures. The cell-level before/after list, including retail numbers this panel does not recover, is [`STATUS.md`](STATUS.md). UPDATE notes, the 785-day overlays, the OKX check, and the figures were not rerun. Long-only lines and the weekly spot basket were already charged on traded notional.
+> 成交时点: 按信号当日收盘价 (00:00 UTC) 成交, 无执行延迟; 延迟与成本压力测试见 [`reports/LIVE_READINESS_AUDIT_2026-10.md`](reports/LIVE_READINESS_AUDIT_2026-10.md)。
 
 > 📄 **执行摘要版研究报告见 [`reports/REPORT.md`](reports/REPORT.md)** · 🔬 **实时检测看板**: `python live_monitor.py`
 > 然后浏览器开 `http://127.0.0.1:8765` (预览 `dashboard_preview.png`)。
@@ -72,14 +72,16 @@ python crypto_micro/smart_money_factor.py  # 算因子 + IC
 
 **1. 时间分割 (防"全样本选因子"):** 同因子在 前半H1 / 后半H2 是否同号? (大币池每腿~5名, 子期噪声大,
 重点看两半同号)
+Corrected-cost half sample (split 2025-06-01). Printed pre-correction figures and the unreproduced retail cells are in `STATUS.md`.
+
 | 因子 | 全样本 | H1(24-25中) | H2(25中-26中) | 判定 |
 |---|---|---|---|---|
-| 资金费率 | +1.42 | +0.75 | +2.24 | ✅ 两半皆正 |
-| 散户多空比 | +1.39 | +1.93 | +1.18 | ✅ 两半皆正 |
-| 大额主动买 | +0.73 | +0.28 | +1.38 | ✅ 两半皆正 |
-| 低价位振幅 | +1.63 | +0.19 | +4.75 | ✅ 两半皆正 (H2 熊市放大) |
-| 理想反转 | +0.25 | +0.15 | +0.37 | ✅ 两半皆正 (弱) |
-| 截面动量 | −0.38 | −0.54 | −0.15 | ✗ 两半皆负 (本就排除) |
+| 资金费率 | +1.16 | +0.53 | +1.92 | ✅ 两半皆正 |
+| 散户多空比 | +1.18 | +1.83 | +0.94 | ✅ 两半皆正 (printed +1.39 / +1.93 / +1.18 not recovered; old-cost rerun +1.28 / +1.93 / +1.04) |
+| 大额主动买 | +0.36 | −0.01 | +0.90 | ◐ H1 no longer positive |
+| 低价位振幅 | +1.52 | +0.13 | +4.54 | ✅ 两半皆正 (H2 still dominates) |
+| 理想反转 | −0.15 | −0.20 | −0.09 | ✗ 两半皆负 at the stated 5 bp |
+| 截面动量 | −0.58 | −0.69 | −0.41 | ✗ 两半皆负 |
 → **选出的赢家都不是全样本伪象**; 动量两半皆负 (正确排除)。低价位振幅夏普高度集中在 H2 (是**防御/
 熊市因子**, 而非全天候)。
 
@@ -87,8 +89,8 @@ python crypto_micro/smart_money_factor.py  # 算因子 + IC
 - **资金费率 / 低价位振幅 / 散户多空比 = 参数不敏感**(夏普全程稳定为正) —— **恰好就是交付产品的三因子**, 互证。
 - **理想反转 / 大额主动买 = 参数脆弱**(仅 N=5/q≤5 为正, 其余翻负) → 真实但**低置信**, 谨慎用。
 
-**3. 滚动稳定 (防靠单段行情):** 120日滚动夏普正窗占比 —— **资金费率 91%(最差仅 −0.73)** 最稳,
-大额主动买/理想反转 79%, 低价位振幅 69%, 散户多空比 66%, 动量 46%(✗)。
+**3. 滚动稳定 (防靠单段行情):** 120日滚动夏普正窗占比, corrected cost —— **资金费率 84%** (printed 91%),
+大额主动买 73% (printed 79%), 理想反转 65% (printed 79%), 低价位振幅 69% (68.6%), 散户多空比 66%, 动量 38% (37.5%; printed 46%).
 
 **4. 跨交易所 (OKX, 防"币安单所伪象", 最强外部检验):** 在 OKX 独立复算 (ccxt 直连):
 | 因子 | OKX 夏普 | Binance 参考 | 判定 |
@@ -150,28 +152,32 @@ python crypto_micro/smart_money_factor.py  # 算因子 + IC
 ### 单因子 (105币宽池 / 24大币池 × 730天, 五分位多空 5bps)
 | 因子 | 净值 | 夏普 | 回撤 | 池 | 判定 |
 |---|---|---|---|---|---|
-| **资金费率 funding★** | **2.48** | **+1.42** | −29% | 大币 | ✅ perp 独有, 最强新维度 |
-| **散户多空比★** (账户多空比, 反向) | **1.70** | **+1.39** | −25% | 大币 | ✅ perp 独有, fade 散户拥挤 |
-| 低价位振幅 (30) | 2.81 | +1.63 | −37% | 宽池 | ✅ 随广度单调走强 |
-| 大额主动买 (16/18) | 1.56 | +0.73 | −33% | 大币 | ✅ T2 资金流, 大币稳 |
-| 主动买入率 (9/12) | 1.29 | +0.37 | −33% | 大币 | ◐ |
-| 理想反转 (1/13) | 1.14 | +0.25 | −24% | 宽池 | ◐ 宽池被垃圾perp拖累 |
-| 持仓量变化 dOI★ | 1.13 | +0.25 | −46% | 大币 | ◐ |
-| 截面动量 (4/8) | 0.73 | −0.38 | −42% | 宽池 | ✗ |
-| **大户多空比★** (top-trader, 顺势) | 0.43 | **−1.36** | −60% | 大币 | ✗ "跟大户"反而亏→该 fade |
+Corrected-cost rows are the factors this rerun rebuilt. Rows this rerun did not rebuild are unchanged and marked "not rerun".
+
+| 因子 | 净值 | 夏普 | 回撤 | 池 | 判定 |
+|---|---|---|---|---|---|
+| **资金费率 funding★** | **2.16** | **+1.16** | −29% | 大币 | ✅ still positive; not the highest Sharpe (printed 2.48 / +1.42) |
+| **散户多空比★** | **1.60** | **+1.18** | −25% | 大币 | ✅ on the reproduced series (printed 1.70 / +1.39 not recovered; old-cost NAV 1.65 / +1.28) |
+| 低价位振幅 (30) | 2.65 | +1.52 | −38% | 宽池 | ✅ highest corrected Sharpe (printed 2.81 / +1.63) |
+| 大额主动买 (16/18) | 1.26 | +0.36 | −36% | 大币 | ◐ H1 about zero (printed 1.56 / +0.73) |
+| 主动买入率 (9/12) | 1.29 | +0.37 | −33% | 大币 | not rerun |
+| 理想反转 (1/13) | 0.92 | −0.15 | −25% | 宽池 | ✗ does not survive 5 bp (printed 1.14 / +0.25) |
+| 持仓量变化 dOI★ | 1.13 | +0.25 | −46% | 大币 | not rerun |
+| 截面动量 (4/8) | 0.61 | −0.58 | −51% | 宽池 | ✗ (printed 0.73 / −0.38) |
+| **大户多空比★** (top-trader, 顺势) | 0.41 | **−1.40** | −62% | 大币 | ✗ (printed 0.43 / −1.36; old-cost rerun 0.42 / −1.37) |
 
 ### ★ 扩池广度扫描 (同因子在 大币24 / 中池60 / 宽池105 上的夏普)
 | 因子 | 大币24 | 中池60 | 宽池105 | 形态 |
 |---|---|---|---|---|
-| 理想反转 | 0.98 | **1.35** | 0.25 | 峰在中池, 过多垃圾perp反伤 |
-| 截面动量 | 0.10 | **0.50** | −0.38 | 同上 |
-| 低价位振幅 | 0.10 | 0.39 | **1.63** | 随广度**单调走强** |
-| 大额主动买 (taker流) | 0.73 | 0.10 | 1.62 | **跨池不稳**→只信大币池 |
-| 资金费率 funding | 1.42 | **2.83** | 2.52 | **各池皆强**→唯一可泛化的资金流 |
+| 理想反转 | 0.61 | **0.89** | −0.15 | wide pool flips negative (printed 0.98 / 1.35 / 0.25) |
+| 截面动量 | −0.09 | **0.24** | −0.58 | big pool flips negative (printed 0.10 / 0.50 / −0.38) |
+| 低价位振幅 | 0.04 | 0.31 | **1.52** | still rises with breadth (printed 0.10 / 0.39 / 1.63) |
+| 大额主动买 (taker流) | 0.36 | −0.28 | 1.12 | mid pool flips negative (printed 0.73 / 0.10 / 1.62) |
+| 资金费率 funding | 1.16 | **2.45** | 2.16 | still positive in all three pools (printed 1.42 / 2.83 / 2.52) |
 
 **洞见升级**: 不是简单"价格宽池 / 资金流大币池"。**每个因子有各自最优广度**: 反转/动量峰在
 中池 (≈60, 加入垃圾 perp 反伤); 低价位振幅越宽越强; **taker 主动买卖资金流跨池极不稳
-(0.73/0.10/1.62), 必须钉死大币池**; 而 **funding 是唯一各池皆强、可泛化的资金流信号**。
+(corrected 0.36 / −0.28 / 1.12; printed 0.73/0.10/1.62). Funding stays positive in all three pools after the correction (1.16 / 2.45 / 2.16; printed 1.42/2.83/2.52).
 
 ### 组合层 A: 价格×资金流×funding (728天, 3 个都好的因子)
 | 方法 | 净值 | 夏普 | 回撤 |

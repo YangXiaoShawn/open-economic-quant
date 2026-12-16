@@ -235,7 +235,7 @@
         "en": "Do Factor Premia Travel? Machine-Learning Factor Timing in Emerging-Market Equities"
       },
       "status": "done",
-      "date": "2026-10-28"
+      "date": "2026-12-16"
     },
     {
       "id": "polymarket-factors",
@@ -253,24 +253,25 @@
         "en": "Equity Microstructure Factors in Crypto: Funding Rates and Positioning"
       },
       "status": "done",
-      "date": "2026-10-28"
+      "date": "2026-12-16"
     },
     {
       "id": "crypto-cost-rerun",
       "title": {
-        "zh": "加密资产成本勘误待重跑",
-        "en": "Rerun crypto tables after the cost correction"
+        "zh": "加密资产多空表已按修正成本重跑",
+        "en": "Crypto long-short tables rerun at the corrected cost"
       },
-      "status": "open",
-      "date": "2026-10-26"
+      "status": "done",
+      "date": "2026-12-16"
     },
     {
       "id": "em-generation-script",
       "title": {
-        "zh": "补上新兴市场扩展表生成脚本并停止样本内选参",
-        "en": "Add the emerging-market extension generator and stop in-sample parameter selection"
+        "zh": "新兴市场汇总表已有生成脚本，选参改为前推",
+        "en": "Emerging-market summary generator added and selection moved to walk-forward"
       },
-      "status": "open"
+      "status": "done",
+      "date": "2026-12-16"
     },
     {
       "id": "daily-monitor",
@@ -291,14 +292,14 @@
     },
     {
       "text": {
-        "zh": "CryptoFactors 要按修正后的单边成本重跑已发表的多空表和叠加表。已发表数字保持原样。成本勘误待重跑。已提交的结果里没有同一行同时给出年化收益、波动、夏普、最大回撤和换手，所以不写业绩段，也不补数字。",
-        "en": "Rerun the published CryptoFactors long-short and overlay tables with the corrected per-side cost. The published numbers stay as committed. The cost erratum is waiting for that rerun. No committed row contains annualized return, volatility, Sharpe, max drawdown, and turnover together, so no performance segment is written and no figure is filled in."
+        "zh": "CryptoFactors 发表窗口的多空表已按两腿成交名义上的单边成本重跑。业绩段使用修正后的 Funding rate 行，不是修正后夏普最高的一行。已锁定的 factor_transfer_summary.csv 保持原样。叠加层、OKX、发布后月份和 funding 计提分解没有重跑。",
+        "en": "The CryptoFactors publication-window long-short table has been rerun with the per-side cost on the traded notional of both legs. The performance segment uses the corrected Funding rate row, not the row with the highest corrected Sharpe. The locked factor_transfer_summary.csv is unchanged. Overlays, the OKX check, the post-publication months, and the funding-accrual split were not rerun."
       }
     },
     {
       "text": {
-        "zh": "EMFactorTiming 需要补上扩展表的生成脚本，并停止在评价样本上选择参数。仓库里没有测试以外的程序写出 eb_and_long_only_summary.csv、post_2025_oos_2026_10/ 或 live_readiness_2026_10/。根 README 写明 κ 和混合权重是在这同一 312 个月上选出的。业绩段使用 jkp_em/run_manifest.json 的 shrink_mean:rule，kappa=120，不用 jkp_em_kappa240/run_manifest.json 的 kappa=240。",
-        "en": "EMFactorTiming still needs the missing generator for the extension tables, and parameter selection on the evaluation sample has to stop. No program outside the tests writes eb_and_long_only_summary.csv, post_2025_oos_2026_10/, or live_readiness_2026_10/. The root README says kappa and the blend were chosen on these same 312 months. The segment uses shrink_mean:rule with kappa=120 from jkp_em/run_manifest.json, not kappa=240 from jkp_em_kappa240/run_manifest.json."
+        "zh": "EMFactorTiming 的 312 个月汇总表已有生成脚本。业绩段使用前推路径：每个月只在此前数据上，从 kappa=60、kappa=120 和 kappa=240 里选 κ，并从 kappa=240 对 gbrt_rs 的权重 1、0.75、0 里选权重。原表 eb_and_long_only_summary.csv 没有改数字，标注为样本内选择，留作参照。post_2025_oos_2026_10/ 和 live_readiness_2026_10/ 仍然没有生成脚本。自适应 κ 那一行没有从已提交的月度收益里复现出来。",
+        "en": "EMFactorTiming now has a generator for the 312-month summary. The performance segment is the walk-forward path. Each month chooses kappa from kappa=60, kappa=120, and kappa=240, and a blend weight from 1, 0.75, and 0 on kappa=240 versus gbrt_rs, using only prior net returns. eb_and_long_only_summary.csv is unchanged and is the in-sample selection reference. post_2025_oos_2026_10/ and live_readiness_2026_10/ still have no generator. The adaptive-kappa row was not reproduced from the committed monthly returns."
       }
     },
     {
@@ -316,7 +317,7 @@
   ],
   "health": {
     "ci": "unknown",
-    "last_commit": "b3d63f876cb5281b4a909aba4091f70ff3c0fd7a",
+    "last_commit": "6d441480ecd6363c603528cbc893b7e80f1011ff",
     "data_as_of": "2026-10-28"
   }
 }

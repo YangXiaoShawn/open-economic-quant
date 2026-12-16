@@ -1,6 +1,6 @@
 # Status
 
-**Last updated:** 2026-09-30 · **Stage:** results, robustness and two exploratory extensions complete; paper compiled (19 pp.)
+**Last updated:** 2026-12-16 · **Stage:** results, robustness and two exploratory extensions complete; paper compiled (19 pp.). The 312-month summary now has a generator. Walk-forward selection is recorded below. The adaptive-kappa row was not reproduced.
 
 ## Done
 
@@ -28,6 +28,66 @@
   Reclassifications.xlsx: all events match.
 - Negative and fragile results: `reports/failed_hypotheses.md`.
 
+## Walk-forward selection (2026-12-16)
+
+`reports/jkp_em/eb_and_long_only_summary.csv` is unchanged. It is the in-sample selection table: kappa and the 75/25 blend weight were chosen on the same 312 months (2000-01 to 2025-12) that the table evaluates. `make rebuild-summary` runs `src/emft/rebuild_summary.py`.
+
+The public dataset `ShawnChamberlain/open-economic-quant-research-data` mirrors these committed reports. It does not contain the forecast panel, so no forecast file was downloaded. Cross-kappa R^2 needs that panel.
+
+### Reproduction against the published cells
+
+`reports/jkp_em/eb_summary_max_abs_diff.csv`:
+
+| Scope | Max absolute difference | Cells |
+|---|---:|---:|
+| All rebuilt cells | 0.00475323761961 | 61 |
+| Rebuilt cells that print as the published value | 0.00475323761961 | 59 |
+| Rebuilt cells that do not print as the published value | 0.000993947388225 | 2 |
+| Not rebuilt | blank | 11 |
+
+The 0.00475323761961 gap is `gbrt_rs:own` max drawdown: published -3.80, rebuilt -3.79524676238, which prints as -3.80. Every performance cell (Sharpe, turnover, max drawdown, Newey-West t) prints as the published value. Published numeric cells were not edited. The rows below are gaps, not before/after edits.
+
+Printed-precision mismatches, from `eb_summary_reproduction.csv`:
+
+| Cell | Published | Rebuilt from `r2_oos.csv` | Absolute difference |
+|---|---:|---:|---:|
+| `enet:pooled` `r2_vs_shrink_pct` | -0.0833 | -0.0842939473882 | 0.000993947388225 |
+| `gbrt_rs:own` `r2_vs_shrink_pct` | -0.0191 | -0.0193071269043 | 0.000207126904322 |
+
+Not rebuilt, left blank in `eb_and_long_only_rebuilt.csv`:
+
+| Cell | Published | Why it is blank |
+|---|---:|---|
+| kappa=60 `r2_vs_shrink_pct` | -0.2267 | That run's own R^2 versus its shrinkage benchmark is 0. Rescaling the two `r2_vs_hist` figures gives -0.2294257285, which is not the published cell. |
+| kappa=240 `r2_vs_shrink_pct` | 0.1538 | Same. The rescaling gives 0.155689505403. |
+| 75/25 blend `r2_vs_shrink_pct` | 0.1106 | The published cell matches a 0.75/0.25 average of the published component cells, and the kappa=240 component is not rebuilt. |
+| `eb_shrink_mean:rule`, all 8 numeric cells | R^2 1.2116 and 0.0091, CW 9.09, gross Sharpe 2.0113, net Sharpe 1.9186, turnover 0.0605, max DD -3.43, NW t 8.81 | No committed monthly path matches this row. Rolling and expanding choices among kappa 60, 120, and 240, and inverse-volatility weights on those three return series, do not reproduce the row. `src/emft/features.py` sets a continuous kappa clipped to [12, 600], not the discrete rule named in the CSV. |
+
+Static and historical-mean `r2_vs_shrink_pct` are rebuilt as the negative of the kappa=120 `r2_vs_hist` (-1.20254098918), which prints as the published -1.2025. `hist_mean`'s own cell in `r2_oos.csv` is -1.217178054195478 and is not the summary cell.
+
+### Walk-forward results
+
+Evaluation is 2003-01 to 2025-12 (276 months) after a 36-month burn-in. At each month the score is the net Sharpe of earlier months only. Kappa candidates are {60, 120, 240}. Blend-weight candidates are {1, 0.75, 0} on kappa=240 versus `gbrt_rs:own`. 0.75 is the only published blend weight; 1 and 0 are its two legs. No other weight is added. Full precision is in `reports/jkp_em/walk_forward_summary.csv`.
+
+| Rule | Gross Sharpe | Net Sharpe | Turnover / mo | Max DD (%) | NW t | Months chosen |
+|---|---:|---:|---:|---:|---:|---|
+| Walk-forward kappa | 2.12877503611 | 2.05117705811 | 0.0488739454354 | -3.60084762401 | 8.58755863777 | kappa=240 in 276/276 |
+| Walk-forward blend weight | 2.12103521829 | 2.04150025101 | 0.0505224258053 | -3.60084762401 | 8.51180095918 | kappa=240 in 257, weight 0.75 in 19 |
+| Walk-forward joint | 2.12103521829 | 2.04150025101 | 0.0505224258053 | -3.60084762401 | 8.51180095918 | same 257 and 19; kappa 60, kappa 120, and `gbrt_rs` were not chosen |
+| Fixed kappa=240, same window | 2.12877503611 | 2.05117705811 | 0.0488739454354 | -3.60084762401 | 8.58755863777 | 276 |
+| Fixed 75/25 blend, same window | 2.15824242507 | 2.00092968806 | 0.0956506769778 | -3.63977899909 | 8.35048672469 | 276 |
+| Fixed kappa=120, same window | 1.98100648787 | 1.89336908885 | 0.053975452184 | -3.4309075632 | 8.08131803426 | 276 |
+| Fixed kappa=60, same window | 1.8309349865 | 1.73468639229 | 0.0582538858009 | -3.25929509401 | 7.46728728718 | 276 |
+| Fixed `gbrt_rs`, same window | 2.07162633908 | 1.69287624828 | 0.235980871605 | -3.79524676238 | 7.14946191876 | 276 |
+
+The 19 blend months are 2004-02 through 2005-06, 2009-06, and 2009-10. After 2009-10 the joint rule stays on kappa=240. Those 19 months lower net Sharpe from 2.05117705811 to 2.04150025101. On this window the fixed 75/25 blend still has the higher gross Sharpe (2.15824242507 versus 2.12877503611) and the lower net Sharpe.
+
+The unchanged full-sample table is a different window. Its kappa=240 net Sharpe is 2.0522, its 75/25 blend gross Sharpe is 2.1719 and net Sharpe is 2.0122, and its kappa=120 net Sharpe is 1.9054. Those are in-sample comparisons.
+
+Stored net returns already include 20 bp on the chosen book's own turnover. Switching books is not charged again, because position weights are not in the committed files.
+
+`reports/post_2025_oos_2026_10/` and `reports/live_readiness_2026_10/` were not regenerated.
+
 ## Headline (details in README)
 
 Shrinkage mean beats every learned model on capped VW factors; Clark–West positive
@@ -36,8 +96,11 @@ no learned timing portfolio beats static net of 20 bp; the shrinkage-mean tilt i
 every specification. Equal-weighted factors are the exception (learned models beat the
 shrinkage mean and static; not the tilt).
 
+The v2.0 ranking that puts kappa=240 and the 75/25 blend above the kappa=120 baseline is the in-sample table. The walk-forward joint path's net Sharpe on 2003-01 to 2025-12 is 2.04150025101, below fixed kappa=240 on the same months (2.05117705811).
+
 ## Next
 
 1. Size-dependent trading costs (do the equal-weighted gains survive?).
 2. State variables that vary across emerging markets (local currency, capital flows)
    instead of U.S. aggregates.
+3. The adaptive-kappa row still has no identified rule. The 2026 extension tables still have no generator.

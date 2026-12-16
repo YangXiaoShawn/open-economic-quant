@@ -228,8 +228,37 @@ class TestEnlightenmentFiles(unittest.TestCase):
 
     def test_performance_uses_committed_em_columns_only(self) -> None:
         segments = self.performance["segments"]
-        self.assertEqual([item["strategy_id"] for item in segments], ["em-factor-timing", "em-factor-timing"])
-        self.assertEqual([item["kind"] for item in segments], ["backtest", "backtest"])
+        self.assertEqual(
+            [item["strategy_id"] for item in segments],
+            ["em-factor-timing", "em-factor-timing", "em-factor-timing", "crypto-factors"],
+        )
+        self.assertEqual(
+            [item["kind"] for item in segments],
+            ["backtest", "backtest", "backtest", "backtest"],
+        )
+        walk = _row(
+            ROOT / "EMFactorTiming" / "reports" / "jkp_em" / "walk_forward_summary.csv",
+            "specification",
+            "walk_forward_joint",
+        )
+        primary = segments[0]
+        self.assertEqual(primary["interval"]["start"], walk["window_start"] + "-01")
+        self.assertEqual(primary["interval"]["end"], "2025-12-31")
+        self.assertEqual(walk["window_end"], "2025-12")
+        self.assertEqual(walk["selection"], "walk-forward")
+        primary_metrics = primary["metrics"]
+        self.assertEqual(primary_metrics["annualized_return"], float(walk["mean_ann_pct"]) / 100)
+        self.assertEqual(primary_metrics["volatility"], float(walk["vol_ann_pct"]) / 100)
+        self.assertEqual(primary_metrics["sharpe"], float(walk["sharpe_net"]))
+        self.assertEqual(primary_metrics["max_drawdown"], float(walk["max_dd_pct"]) / 100)
+        self.assertEqual(primary_metrics["turnover"], 0.5 * float(walk["turnover_monthly"]) * 12)
+        self.assertEqual(primary_metrics["risk_free_rate"], 0.0)
+        self.assertIn("in-sample selection", primary["data_source"])
+        self.assertIn("walk-forward", primary["data_source"])
+        self.assertEqual(
+            primary["nav_ref"],
+            "hf://datasets/ShawnChamberlain/open-economic-quant-nav/em-factor-timing/walk-forward/nav.csv",
+        )
         self.assertTrue(all("published_on" not in item for item in segments))
         portfolio = _row(
             ROOT / "EMFactorTiming" / "reports" / "jkp_em" / "portfolios.csv",
@@ -251,7 +280,7 @@ class TestEnlightenmentFiles(unittest.TestCase):
                 for row in csv.DictReader(handle)
                 if row["strategy"] == "shrink_mean:rule"
             )
-        baseline = segments[0]
+        baseline = segments[1]
         self.assertEqual(baseline["interval"], {"start": months[0] + "-01", "end": "2025-12-31"})
         self.assertEqual(months[0], "2000-01")
         self.assertEqual(months[-1], "2025-12")
@@ -288,7 +317,7 @@ class TestEnlightenmentFiles(unittest.TestCase):
             "strategy",
             "shrink_mean:rule",
         )
-        extension = segments[1]
+        extension = segments[2]
         self.assertEqual(extension["interval"]["start"], heading.group(1) + "-01")
         self.assertEqual(extension["interval"]["end"], heading.group(2))
         self.assertEqual(heading.group(2), "2026-10-21")
@@ -315,27 +344,55 @@ class TestEnlightenmentFiles(unittest.TestCase):
         self.assertEqual(self.performance["public_fields"], writer.PUBLIC_FIELDS)
         for segment in segments:
             self.assertEqual(segment["public_fields"], writer.PUBLIC_FIELDS)
+        crypto = segments[3]
+        corrected = _row(
+            ROOT / "CryptoFactors" / "reports" / "corrected_cost" / "factor_transfer_corrected.csv",
+            "factor",
+            "Funding rate",
+        )
+        crypto_metrics = crypto["metrics"]
+        self.assertEqual(crypto_metrics["annualized_return"], float(corrected["ann_return"]))
+        self.assertEqual(crypto_metrics["volatility"], float(corrected["volatility"]))
+        self.assertEqual(crypto_metrics["sharpe"], float(corrected["sharpe"]))
+        self.assertEqual(crypto_metrics["max_drawdown"], float(corrected["max_drawdown"]))
+        self.assertEqual(crypto_metrics["turnover"], 0.5 * float(corrected["turnover"]) * 365.0)
+        self.assertEqual(crypto_metrics["risk_free_rate"], 0.0)
+        self.assertEqual(crypto["interval"]["start"], corrected["first_return_day"])
+        self.assertEqual(crypto["interval"]["end"], corrected["last_return_day"])
+        self.assertEqual(crypto["costs"]["commission_bps"], 5.0)
+        self.assertEqual(crypto["benchmark"]["symbol"], "CASH")
+        self.assertIn("not the row with the highest corrected Sharpe", crypto["data_source"])
+        self.assertIn("not uploaded", crypto["data_source"].lower())
 
     def test_gaps_and_forbidden_fields_are_explicit(self) -> None:
         rendered = writer.render(self.progress) + writer.render(self.performance)
         self.assertNotIn("order_size_usd", rendered)
         self.assertNotIn("158.73", rendered)
-        self.assertNotIn("crypto-factors", writer.render(self.performance))
+        rendered_performance = writer.render(self.performance)
+        self.assertIn("crypto-factors", rendered_performance)
         joined_zh = "\n".join(item["text"]["zh"] for item in self.progress["next_actions"])
         joined_en = "\n".join(item["text"]["en"] for item in self.progress["next_actions"])
-        self.assertIn("成本勘误待重跑", joined_zh)
+        self.assertNotIn("成本勘误待重跑", joined_zh)
+        self.assertIn("Funding rate", joined_zh)
         self.assertIn("已归档，截至 2026-10-28", joined_zh)
         self.assertNotRegex(joined_en, r"[\u4e00-\u9fff]")
         self.assertIn("kappa=120", joined_en)
         self.assertIn("kappa=240", joined_en)
+        self.assertIn("Funding rate", joined_en)
         self.assertIn("not uploaded", joined_en.lower())
         titles = [item["title"]["zh"] for item in self.progress["milestones"]]
-        self.assertTrue(any("成本勘误待重跑" in title for title in titles))
+        self.assertFalse(any("成本勘误待重跑" in title for title in titles))
+        crypto_milestone = next(item for item in self.progress["milestones"] if item["id"] == "crypto-cost-rerun")
+        self.assertEqual(crypto_milestone["status"], "done")
+        self.assertEqual(crypto_milestone["date"], "2026-12-16")
         daily = next(item for item in self.progress["milestones"] if item["id"] == "daily-monitor")
         self.assertEqual(daily["status"], "open")
         self.assertEqual(daily["date"], "2026-10-28")
+        em_milestone = next(item for item in self.progress["milestones"] if item["id"] == "em-generation-script")
+        self.assertEqual(em_milestone["status"], "done")
+        self.assertEqual(em_milestone["date"], "2026-12-16")
         done = [item["id"] for item in self.progress["milestones"] if item["status"] == "done"]
-        self.assertEqual(len(done), 8)
+        self.assertEqual(len(done), 10)
 
     def test_writer_does_not_read_the_clock_or_credential_files(self) -> None:
         source = (ROOT / "tools" / "write_enlightenment.py").read_text(encoding="utf-8")

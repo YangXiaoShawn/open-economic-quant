@@ -1,0 +1,5 @@
+scope,max_abs_diff,n_cells
+all_rebuilt,0.00475323761961,61
+reproduced_at_printed_precision,0.00475323761961,59
+printed_precision_mismatch,0.000993947388225,2
+not_rebuilt,,11

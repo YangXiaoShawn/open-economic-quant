@@ -1,5 +1,7 @@
 # 开源微观结构因子的加密货币迁移 — 研究报告
 
+> The publication-window long-short Sharpes in this file were restated on 2026-12-16 at 5 bp on both legs. The exact before/after list is [`../STATUS.md`](../STATUS.md). Post-publication month figures below were not rerun. The one-line conclusion under this note is the 2026-06-19 text.
+
 > ⚠ **本文定稿于 2026-06-19, 数据止于 2026-05-31。后续复核:
 > [`UPDATE_2026-07.md`](UPDATE_2026-07.md) (至 07-28)、[`UPDATE_2026-08.md`](UPDATE_2026-08.md)
 > (至 08-15, YTD/七月初/近15天)。请以最新 UPDATE 为准。**
@@ -35,11 +37,11 @@
 **② 每个因子有各自最优"币池广度"。** 把池子从 24→60→105 币:
 - 价格反转/动量在中池(~60)见顶, 加入垃圾 perp 反伤;
 - 低价位振幅随广度**单调走强**;
-- **taker 主动买卖资金流跨池极不稳 (0.73/0.10/1.62) → 必须钉死大币池**;
-- **funding 各池皆强 (1.42/2.83/2.52) → 唯一可泛化的资金流信号。**
+- **taker flow across pools, corrected cost: 0.36 / −0.28 / 1.12** (printed 0.73/0.10/1.62). The mid pool flips negative.
+- **funding across pools, corrected cost: 1.16 / 2.45 / 2.16** (printed 1.42/2.83/2.52). Still positive in all three.
 
-**③ funding/OI 是 A 股没有的新维度, 且与价量正交。** 资金费率夏普 1.42、散户多空比 1.39,
-与价量/T2 资金流相关都 <30%。"跟大户多空比"反而亏 (−1.36) → 币安 top-trader 不是聪明钱, 该 fade。
+**③ funding/OI 是 A 股没有的新维度, 且与价量正交。** Corrected-cost Sharpes: funding +1.16 (printed +1.42), retail +1.18 on the reproduced series (printed +1.39 was not recovered), top-trader −1.40 (printed −1.36; old-cost rerun −1.37).
+与价量/T2 资金流相关都 <30%。"跟大户多空比"反而亏 → 币安 top-trader 不是聪明钱, 该 fade。
 
 **④ 约束优化的价值在"剔除"而非"精配"。** scipy 做 max_sharpe/min_var/risk_parity (walk-forward
 防前视): 因子全好时**等权 1/N 打赢 MVO**(估计误差, DeMiguel 现象); 混入坏因子时**约束 max_sharpe
@@ -57,12 +59,12 @@ funding 计提**不毁因子**(对情绪类还加分, 因空腿压在高 funding
 
 | 因子 | 类型 | 730天夏普 | 样本外检验 | 判定 |
 |---|---|---|---|---|
-| **资金费率 funding** | 永续★ | +1.42 | 两半皆正·参数稳·滚动91%正·**OKX跨所+5.16同号** | 🏆 王牌 |
-| 散户多空比 | 永续★ | +1.39 | 两半皆正·参数稳 | ✅ 稳健 |
-| 低价位振幅 | 价格 | +1.63 | 两半皆正·参数最稳·OKX同号 | ✅ 稳健(偏熊市防御) |
-| 大额主动买 | T2资金流 | +0.73 | 两半皆正但**参数脆弱** | ◐ 低置信 |
-| 理想反转 | 价格 | +0.25 | 两半皆正但**参数脆弱** | ◐ 低置信 |
-| 截面动量 | 价格 | −0.38 | 两半皆负 | ✗ 不迁移 |
+| **低价位振幅** | 价格 | +1.52 | both halves positive (printed +1.63; OKX not rerun) | ✅ highest corrected Sharpe |
+| 散户多空比 | 永续★ | +1.18 | both halves positive on the reproduced series | ✅ printed +1.39 not recovered (old-cost +1.28) |
+| **资金费率 funding** | 永续★ | +1.16 | both halves positive; rolling 84% (printed 91% and +1.42; OKX +5.16 not rerun) | ✅ still positive, not the highest Sharpe |
+| 大额主动买 | T2资金流 | +0.36 | H1 +0.28 → −0.01 (printed +0.73) | ◐ weaker |
+| 理想反转 | 价格 | −0.15 | both halves negative (printed +0.25) | ✗ does not survive 5 bp |
+| 截面动量 | 价格 | −0.58 | both halves negative (printed −0.38) | ✗ 不迁移 |
 | 聪明钱Q/APM/量波同步/单笔金额… | 价格 | <0 | — | ✗ 不迁移 |
 
 **A 股 vs crypto 反差**: A 股所有反转类因子都有效; crypto **只有"高换手分钟反转"这一支迁移**,

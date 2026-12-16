@@ -2,7 +2,7 @@ PY ?= python3
 DATA ?= data/raw/
 export PYTHONPATH := src:../packages/oeq-core/src
 
-.PHONY: setup test validate demo reproduce-sample run coverage robustness extensions tables paper check
+.PHONY: setup test validate demo reproduce-sample run coverage robustness extensions tables paper check rebuild-summary
 
 setup:
 	$(PY) -m pip install -e ".[dev]"
@@ -48,6 +48,11 @@ extensions:
 
 tables:
 	$(PY) scripts/paper_tables.py --run reports/jkp_em --out paper/tables
+
+# Rebuild reports/jkp_em/eb_and_long_only_rebuilt.csv and the walk-forward
+# tables from the committed monthly files. The published summary is not overwritten.
+rebuild-summary:
+	$(PY) -m emft.rebuild_summary
 
 paper:
 	cd paper && pdflatex -interaction=nonstopmode draft.tex && bibtex draft && pdflatex -interaction=nonstopmode draft.tex && pdflatex -interaction=nonstopmode draft.tex
