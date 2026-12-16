@@ -23,6 +23,7 @@ test-contracts:
 	$(PY) tests/test_monorepo_contracts.py
 	$(PY) tests/test_verify_monorepo.py
 	$(PY) tests/test_sync_ecosystem.py
+	$(PY) tests/test_script_paths.py
 
 reproduce-samples:
 	PYTHONPATH=PolymarketFactors/src:packages/oeq-core/src $(PY) -m polymarket_factors.cli reproduce-sample
