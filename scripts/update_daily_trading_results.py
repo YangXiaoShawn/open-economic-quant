@@ -4,36 +4,128 @@ Automated Daily Trading Results & Portal Monitor Updater for Open Economic & Qua
 - Incrementally updates CryptoFactors (data.binance.vision klines/OI + OKX UTC daily bars & 8h funding)
 - Incrementally updates EMFactorTiming (Yahoo Finance 49 US-listed EM/DM country & style-factor ETFs)
 - Writes CSV artifacts in CryptoFactors/reports/live_readiness_2026_10/ and EMFactorTiming/reports/live_readiness_2026_10/
-- Writes English-only JSON payload to YangXiaoShawn.github.io/assets/data/daily_trading_monitor.json
+- Writes English-only JSON payload to the portal checkout's assets/data/daily_trading_monitor.json
   for automatic rendering on the personal homepage (index.html, daily-reports/, updated-results/, project pages).
+
+The portal checkout is ``--portal``, else ``OEQ_PORTAL_DIR``, else the sibling directory
+``YangXiaoShawn.github.io``. The interpreter is ``--venv``, else ``OEQ_VENV_DIR``, else
+the current Python. Intermediate parquet files use ``--cache-dir``, else ``OEQ_CACHE_DIR``,
+else ``<repo>/.cache/daily_trading``. ``--dry-run`` prints paths and steps only.
 """
 from __future__ import annotations
 
+import argparse
+import datetime as dt
+import json
 import os
 import subprocess
 import sys
-
-VENV_DIR = "/Users/shawn/.gemini/antigravity/scratch/openeconomics/.venv"
-VENV_PY = os.path.join(VENV_DIR, "bin", "python")
-
-if os.path.exists(VENV_PY) and os.path.realpath(sys.executable) != os.path.realpath(VENV_PY):
-    res = subprocess.run([VENV_PY, __file__] + sys.argv[1:])
-    sys.exit(res.returncode)
-
-import datetime as dt
-import json
 import urllib.parse
 import urllib.request
+from collections.abc import Mapping
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-import numpy as np
-import pandas as pd
-
 MONO = Path(__file__).resolve().parents[1]
-SCRATCH = MONO.parent
-PORTAL_CANDIDATES = sorted(SCRATCH.glob("YangXiaoShawn.github.io*"))
-PORTAL = PORTAL_CANDIDATES[0] if PORTAL_CANDIDATES else SCRATCH / "YangXiaoShawn.github.io"
+PORTAL_ENV = "OEQ_PORTAL_DIR"
+VENV_ENV = "OEQ_VENV_DIR"
+CACHE_ENV = "OEQ_CACHE_DIR"
+DEFAULT_PORTAL_NAME = "YangXiaoShawn.github.io"
+_VENV_RELATIVE = (
+    Path("bin") / "python",
+    Path("Scripts") / "python.exe",
+    Path("Scripts") / "python",
+)
+
+
+def _nonempty(value: str | None) -> str | None:
+    if value is None:
+        return None
+    text = value.strip()
+    return text or None
+
+
+def resolve_portal(
+    explicit: str | None = None,
+    *,
+    env: Mapping[str, str] | None = None,
+    mono: Path = MONO,
+) -> Path:
+    """Portal checkout: ``--portal``, then ``OEQ_PORTAL_DIR``, then a sibling of this repo."""
+    chosen = _nonempty(explicit)
+    if chosen is None:
+        source = os.environ if env is None else env
+        chosen = _nonempty(source.get(PORTAL_ENV))
+    if chosen is None:
+        return mono.parent / DEFAULT_PORTAL_NAME
+    return Path(chosen).expanduser()
+
+
+def resolve_cache_dir(
+    explicit: str | None = None,
+    *,
+    env: Mapping[str, str] | None = None,
+    mono: Path = MONO,
+) -> Path:
+    """Cache directory: ``--cache-dir``, then ``OEQ_CACHE_DIR``, then ``<repo>/.cache/daily_trading``."""
+    chosen = _nonempty(explicit)
+    if chosen is None:
+        source = os.environ if env is None else env
+        chosen = _nonempty(source.get(CACHE_ENV))
+    if chosen is None:
+        return mono / ".cache" / "daily_trading"
+    return Path(chosen).expanduser()
+
+
+def resolve_venv_python(
+    explicit: str | None = None,
+    *,
+    env: Mapping[str, str] | None = None,
+) -> Path | None:
+    """Python to re-run under: ``--venv``, then ``OEQ_VENV_DIR``, else the current interpreter.
+
+    ``explicit`` may be a virtualenv directory or a Python executable. ``None`` means
+    keep ``sys.executable``.
+    """
+    chosen = _nonempty(explicit)
+    if chosen is None:
+        source = os.environ if env is None else env
+        chosen = _nonempty(source.get(VENV_ENV))
+    if chosen is None:
+        return None
+    candidate = Path(chosen).expanduser()
+    if candidate.is_file():
+        return candidate
+    for rel in _VENV_RELATIVE:
+        python = candidate / rel
+        if python.is_file():
+            return python
+    raise FileNotFoundError(
+        f"Python interpreter not found for {candidate}. "
+        f"Pass --venv PATH to a virtualenv or executable, set {VENV_ENV}, "
+        "or omit both to use the current interpreter."
+    )
+
+
+def maybe_reexec(python: Path | None) -> None:
+    """Replace this process with ``python`` when it is a different interpreter."""
+    if python is None:
+        return
+    if os.path.realpath(python) == os.path.realpath(sys.executable):
+        return
+    completed = subprocess.run([str(python), __file__, *sys.argv[1:]], check=False)
+    raise SystemExit(completed.returncode)
+
+
+def _load_scientific_stack() -> None:
+    global np, pd
+    import numpy as np
+    import pandas as pd
+
+
+np = None
+pd = None
+CACHE_DIR = resolve_cache_dir(None, env={})
 
 CF_ROOT = MONO / "CryptoFactors"
 CF_SRC = CF_ROOT / "src"
@@ -170,6 +262,7 @@ def fetch_okx_recent_candles_and_funding() -> tuple[pd.DataFrame, pd.DataFrame]:
 
 
 def run_crypto_day_by_day_comparison() -> dict:
+    _load_scientific_stack()
     print("=" * 100)
     print("PART 1: CryptoFactors Day-by-Day Trading Comparison (Through Latest UTC Bar)")
     print("=" * 100)
@@ -190,7 +283,8 @@ def run_crypto_day_by_day_comparison() -> dict:
     print(f"Official Binance Vision panel max day: {max_b_day.date()} (total rows: {len(panel)})")
 
     okx_c, okx_f = fetch_okx_recent_candles_and_funding()
-    okx_cache = Path("/tmp/okx_oct_funding_2026_10.parquet")
+    okx_cache = CACHE_DIR / "okx_oct_funding_2026_10.parquet"
+    okx_cache.parent.mkdir(parents=True, exist_ok=True)
     if okx_cache.exists():
         okx_f_all = pd.concat([pd.read_parquet(okx_cache), okx_f], ignore_index=True)
         okx_f_all = okx_f_all.sort_values(["sym", "day"]).drop_duplicates(["sym", "day"], keep="last")
@@ -471,6 +565,7 @@ def run_crypto_day_by_day_comparison() -> dict:
 
 
 def run_em_day_by_day_comparison() -> dict:
+    _load_scientific_stack()
     print("\n" + "=" * 100)
     print("PART 2: EMFactorTiming Day-by-Day Trading Comparison (Through Latest US Trading Session)")
     print("=" * 100)
@@ -545,7 +640,8 @@ def run_em_day_by_day_comparison() -> dict:
                 recent_px[k] = s
 
     df_rec = pd.DataFrame(recent_px).sort_index()
-    cache_px = Path("/tmp/yahoo_em_dm_fac_2016_2026_10.parquet")
+    cache_px = CACHE_DIR / "yahoo_em_dm_fac_2016_2026_10.parquet"
+    cache_px.parent.mkdir(parents=True, exist_ok=True)
     if cache_px.exists():
         old_px = pd.read_parquet(cache_px)
         comb_px = pd.concat([old_px, df_rec]).groupby(level=0).last().sort_index().ffill()
@@ -685,7 +781,107 @@ def run_em_day_by_day_comparison() -> dict:
     }
 
 
-def main():
+_RESULT_FILES = (
+    "CryptoFactors/reports/live_readiness_2026_10/crypto_day_by_day_comparison_2026_10_27.csv",
+    "CryptoFactors/reports/live_readiness_2026_10/crypto_day_by_day_comparison_2026_10_28.csv",
+    "CryptoFactors/reports/live_readiness_2026_10/preregistered_book_realized_10_23_to_10_27.csv",
+    "CryptoFactors/reports/live_readiness_2026_10/preregistered_book_realized_10_23_to_10_28.csv",
+    "EMFactorTiming/reports/live_readiness_2026_10/em_day_by_day_comparison_2026_10_27.csv",
+    "EMFactorTiming/reports/live_readiness_2026_10/em_day_by_day_comparison_2026_10_28.csv",
+    "EMFactorTiming/reports/live_readiness_2026_10/em_countries_day_by_day_2026_10_27.csv",
+    "EMFactorTiming/reports/live_readiness_2026_10/em_countries_day_by_day_2026_10_28.csv",
+)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description="Update daily trading result tables and the optional portal monitor JSON.",
+    )
+    parser.add_argument(
+        "--portal",
+        default=None,
+        help=(
+            "Path to the YangXiaoShawn.github.io checkout. Overrides OEQ_PORTAL_DIR. "
+            "Default: a sibling directory named YangXiaoShawn.github.io next to this repo. "
+            "A real run skips the portal JSON when this path does not exist."
+        ),
+    )
+    parser.add_argument(
+        "--venv",
+        default=None,
+        help=(
+            "Virtualenv directory or Python executable. Overrides OEQ_VENV_DIR. "
+            "Default: the current interpreter."
+        ),
+    )
+    parser.add_argument(
+        "--cache-dir",
+        default=None,
+        help=(
+            "Directory for intermediate parquet caches. Overrides OEQ_CACHE_DIR. "
+            "Default: <repo>/.cache/daily_trading."
+        ),
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Print the paths and steps only. Do not write files, relaunch Python, or use the network.",
+    )
+    return parser
+
+
+def dry_run_lines(portal: Path, cache: Path, venv: str | None) -> list[str]:
+    """Paths and steps a real run would touch. Nothing here reads, writes, or uses the network."""
+    requested = _nonempty(venv)
+    interpreter = (
+        "current interpreter (no --venv and no OEQ_VENV_DIR)"
+        if requested is None
+        else f"requested venv {requested} (not launched)"
+    )
+    lines = [
+        "dry-run: yes",
+        "writes: no",
+        "network: no",
+        "push: no",
+        f"interpreter: {interpreter}",
+        f"monorepo: {MONO}",
+        f"portal: {portal}",
+        f"portal_exists: {portal.exists()}",
+        "portal_resolution: --portal, else OEQ_PORTAL_DIR, else ../YangXiaoShawn.github.io",
+        f"portal_json: {portal / 'assets' / 'data' / 'daily_trading_monitor.json'}",
+        f"cache_dir: {cache}",
+        f"cache_read_write: {cache / 'okx_oct_funding_2026_10.parquet'}",
+        f"cache_read_write: {cache / 'yahoo_em_dm_fac_2016_2026_10.parquet'}",
+        "step: fetch Binance Vision klines and open interest NOT executed",
+        "step: fetch OKX candles and funding NOT executed",
+        "step: fetch Yahoo Finance prices NOT executed",
+        (
+            "step: read "
+            f"{MONO / 'CryptoFactors' / 'reports' / 'live_readiness_2026_10' / 'active_signal_book_2026_10_23.json'}"
+            " if it exists (not executed)"
+        ),
+    ]
+    for rel in _RESULT_FILES:
+        lines.append(f"step: write {MONO / rel} (not executed)")
+    if portal.exists():
+        lines.append("step: write portal daily_trading_monitor.json NOT executed")
+    else:
+        lines.append("note: portal checkout is absent, so a real run would skip the portal JSON")
+    return lines
+
+
+def main(argv: list[str] | None = None) -> None:
+    global CACHE_DIR
+    args = build_parser().parse_args(argv)
+    portal = resolve_portal(args.portal)
+    cache = resolve_cache_dir(args.cache_dir)
+    if args.dry_run:
+        requested = args.venv if _nonempty(args.venv) else os.environ.get(VENV_ENV)
+        print("\n".join(dry_run_lines(portal, cache, requested)))
+        return
+
+    CACHE_DIR = cache
+    maybe_reexec(resolve_venv_python(args.venv))
     crypto_data = run_crypto_day_by_day_comparison()
     em_data = run_em_day_by_day_comparison()
 
@@ -705,11 +901,13 @@ def main():
         "em_factor_timing": em_data,
     }
 
-    if PORTAL.exists():
-        out_json = PORTAL / "assets" / "data" / "daily_trading_monitor.json"
+    if portal.exists():
+        out_json = portal / "assets" / "data" / "daily_trading_monitor.json"
         out_json.parent.mkdir(parents=True, exist_ok=True)
         out_json.write_text(json.dumps(payload, ensure_ascii=True, indent=2) + "\n", encoding="utf-8")
         print(f"\nSaved portal daily trading monitor JSON -> {out_json}")
+    else:
+        print(f"\nPortal checkout not found at {portal}; skipped daily_trading_monitor.json")
 
 
 if __name__ == "__main__":

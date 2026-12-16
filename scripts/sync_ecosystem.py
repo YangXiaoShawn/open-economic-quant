@@ -7,23 +7,63 @@ This tool synchronizes subprojects from the monorepo to:
 1. `YangXiaoShawn.github.io` (`build/hf-dataset/dataset_manifest.json`, `assets/data/evidence.json`,
    `apps/space/catalog/*.json`, and `index.html`)
 2. Optionally pushes commits to GitHub and uploads to Hugging Face Dataset & Space (`--push-all`).
+
+The portal checkout is `--portal`, else the `OEQ_PORTAL_DIR` environment variable, else
+the sibling directory `YangXiaoShawn.github.io`. `--dry-run` only prints paths and steps.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
 from collections import Counter
+from collections.abc import Mapping
 from pathlib import Path
 
 MONO = Path(__file__).resolve().parents[1]
-SCRATCH = MONO.parent
-PORTAL_CANDIDATES = sorted(SCRATCH.glob("YangXiaoShawn.github.io*"))
-PORTAL = PORTAL_CANDIDATES[0] if PORTAL_CANDIDATES else SCRATCH / "YangXiaoShawn.github.io"
+PORTAL_ENV = "OEQ_PORTAL_DIR"
+DEFAULT_PORTAL_NAME = "YangXiaoShawn.github.io"
+
+
+def _nonempty(value: str | None) -> str | None:
+    if value is None:
+        return None
+    text = value.strip()
+    return text or None
+
+
+def resolve_portal(
+    explicit: str | None = None,
+    *,
+    env: Mapping[str, str] | None = None,
+    mono: Path = MONO,
+) -> Path:
+    """Portal checkout: ``--portal``, then ``OEQ_PORTAL_DIR``, then a sibling of this repo.
+
+    The sibling default is ``<repo parent>/YangXiaoShawn.github.io``. It is not a
+    search across other checkout names.
+    """
+    chosen = _nonempty(explicit)
+    if chosen is None:
+        source = os.environ if env is None else env
+        chosen = _nonempty(source.get(PORTAL_ENV))
+    if chosen is None:
+        return mono.parent / DEFAULT_PORTAL_NAME
+    return Path(chosen).expanduser()
+
+
+def require_portal(portal: Path) -> Path:
+    if not portal.exists():
+        raise FileNotFoundError(
+            f"Portal checkout not found at {portal}. Pass --portal PATH or set {PORTAL_ENV}."
+        )
+    return portal
+
 
 EXCLUDED = {
     ".DS_Store",
@@ -146,16 +186,19 @@ def report_withheld(proj: str, withheld: list[str], root: Path = MONO) -> None:
         print(f"  {proj}/{group}: {count} file(s)")
 
 
-def sync_local_files(projects: list[str], allow_unknown_license: bool = False) -> dict[str, int]:
+def sync_local_files(
+    projects: list[str],
+    allow_unknown_license: bool = False,
+    portal: Path | None = None,
+) -> dict[str, int]:
     """Refresh the portal's HF dataset manifest, evidence and generated site data."""
-    if not PORTAL.exists():
-        raise FileNotFoundError(f"Portal checkout not found at {PORTAL}")
+    portal = require_portal(resolve_portal() if portal is None else portal)
 
-    if str(PORTAL / "scripts") not in sys.path:
-        sys.path.insert(0, str(PORTAL / "scripts"))
+    if str(portal / "scripts") not in sys.path:
+        sys.path.insert(0, str(portal / "scripts"))
     from build_space_catalog import SLUGS, file_category  # type: ignore
 
-    manifest_path = PORTAL / "build" / "hf-dataset" / "dataset_manifest.json"
+    manifest_path = portal / "build" / "hf-dataset" / "dataset_manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     prefixes = tuple(f"{p}/" for p in projects)
     files = [f for f in manifest["files"] if not f["path"].startswith(prefixes)]
@@ -170,7 +213,7 @@ def sync_local_files(projects: list[str], allow_unknown_license: bool = False) -
     manifest["size_bytes"] = sum(f["size_bytes"] for f in files)
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
-    evidence_path = PORTAL / "assets" / "data" / "evidence.json"
+    evidence_path = portal / "assets" / "data" / "evidence.json"
     evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
     for proj in projects:
         slug = SLUGS[proj]
@@ -192,12 +235,12 @@ def sync_local_files(projects: list[str], allow_unknown_license: bool = False) -
 
     evidence_path.write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
 
-    subprocess.run([sys.executable, str(PORTAL / "scripts" / "build_space_catalog.py")], check=True)
-    subprocess.run([sys.executable, str(PORTAL / "scripts" / "build_site_data.py")], check=True)
-    subprocess.run([sys.executable, str(PORTAL / "scripts" / "build_research_portfolio.py")], check=True)
-    subprocess.run([sys.executable, str(PORTAL / "scripts" / "build_site_data.py"), "--check"], check=True)
-    subprocess.run([sys.executable, str(PORTAL / "scripts" / "validate_projects.py")], check=True)
-    subprocess.run([sys.executable, str(PORTAL / "scripts" / "verify_deployment.py")], check=True)
+    subprocess.run([sys.executable, str(portal / "scripts" / "build_space_catalog.py")], check=True)
+    subprocess.run([sys.executable, str(portal / "scripts" / "build_site_data.py")], check=True)
+    subprocess.run([sys.executable, str(portal / "scripts" / "build_research_portfolio.py")], check=True)
+    subprocess.run([sys.executable, str(portal / "scripts" / "build_site_data.py"), "--check"], check=True)
+    subprocess.run([sys.executable, str(portal / "scripts" / "validate_projects.py")], check=True)
+    subprocess.run([sys.executable, str(portal / "scripts" / "verify_deployment.py")], check=True)
 
     return {
         "manifest_file_count": manifest["file_count"],
@@ -222,7 +265,13 @@ def fast_forward_and_push(repo_dir: Path, message: str) -> str:
     return commit
 
 
-def push_all(projects: list[str], message: str, allow_unknown_license: bool = False) -> dict[str, str]:
+def push_all(
+    projects: list[str],
+    message: str,
+    allow_unknown_license: bool = False,
+    portal: Path | None = None,
+) -> dict[str, str]:
+    portal = require_portal(resolve_portal() if portal is None else portal)
     from huggingface_hub import HfApi
 
     # Decide what may be published before the commits below start tracking new files.
@@ -236,8 +285,8 @@ def push_all(projects: list[str], message: str, allow_unknown_license: bool = Fa
     api = HfApi()
     with tempfile.TemporaryDirectory() as tmp:
         stage = Path(tmp)
-        shutil.copy2(PORTAL / "build" / "hf-dataset" / "README.md", stage / "README.md")
-        shutil.copy2(PORTAL / "build" / "hf-dataset" / "dataset_manifest.json", stage / "dataset_manifest.json")
+        shutil.copy2(portal / "build" / "hf-dataset" / "README.md", stage / "README.md")
+        shutil.copy2(portal / "build" / "hf-dataset" / "dataset_manifest.json", stage / "dataset_manifest.json")
         for proj in projects:
             published, _ = upload_plan[proj]
             for rel in published:
@@ -252,21 +301,21 @@ def push_all(projects: list[str], message: str, allow_unknown_license: bool = Fa
         )
         results["hf_dataset"] = ds_info.oid
 
-    ev_path = PORTAL / "assets" / "data" / "evidence.json"
+    ev_path = portal / "assets" / "data" / "evidence.json"
     ev = json.loads(ev_path.read_text(encoding="utf-8"))
     ev["dataset_revision"] = results["hf_dataset"]
     ev_path.write_text(json.dumps(ev, indent=2) + "\n", encoding="utf-8")
 
-    subprocess.run([sys.executable, str(PORTAL / "scripts" / "build_space_catalog.py")], check=True)
-    subprocess.run([sys.executable, str(PORTAL / "scripts" / "build_site_data.py")], check=True)
-    subprocess.run([sys.executable, str(PORTAL / "scripts" / "build_research_portfolio.py")], check=True)
-    subprocess.run([sys.executable, str(PORTAL / "scripts" / "build_site_data.py"), "--check"], check=True)
-    subprocess.run([sys.executable, str(PORTAL / "scripts" / "verify_deployment.py")], check=True)
+    subprocess.run([sys.executable, str(portal / "scripts" / "build_space_catalog.py")], check=True)
+    subprocess.run([sys.executable, str(portal / "scripts" / "build_site_data.py")], check=True)
+    subprocess.run([sys.executable, str(portal / "scripts" / "build_research_portfolio.py")], check=True)
+    subprocess.run([sys.executable, str(portal / "scripts" / "build_site_data.py"), "--check"], check=True)
+    subprocess.run([sys.executable, str(portal / "scripts" / "verify_deployment.py")], check=True)
 
     sp_info = api.upload_folder(
         repo_id="ShawnChamberlain/open-economic-quant-research-observatory",
         repo_type="space",
-        folder_path=str(PORTAL / "apps" / "space"),
+        folder_path=str(portal / "apps" / "space"),
         commit_message=message,
         allow_patterns=[
             "README.md",
@@ -282,8 +331,56 @@ def push_all(projects: list[str], message: str, allow_unknown_license: bool = Fa
         ],
     )
     results["hf_space"] = sp_info.oid
-    results["portal"] = fast_forward_and_push(PORTAL, message)
+    results["portal"] = fast_forward_and_push(portal, message)
     return results
+
+
+_PORTAL_SCRIPTS = (
+    "build_space_catalog.py",
+    "build_site_data.py",
+    "build_research_portfolio.py",
+    "validate_projects.py",
+    "verify_deployment.py",
+)
+
+
+def dry_run_lines(portal: Path, *, sync_local: bool, push_all_requested: bool) -> list[str]:
+    """Paths and steps a real run would touch. Nothing here reads, writes, or uses the network."""
+    lines = [
+        "dry-run: yes",
+        "writes: no",
+        "network: no",
+        "push: no",
+        f"monorepo: {MONO}",
+        f"portal: {portal}",
+        f"portal_exists: {portal.exists()}",
+        "portal_resolution: --portal, else OEQ_PORTAL_DIR, else ../YangXiaoShawn.github.io",
+        f"step: read {MONO / 'scripts' / 'verify_monorepo.py'} (not executed)",
+    ]
+    if sync_local or push_all_requested:
+        manifest = portal / "build" / "hf-dataset" / "dataset_manifest.json"
+        evidence = portal / "assets" / "data" / "evidence.json"
+        lines.append(f"step: read {manifest} (not executed)")
+        lines.append(f"step: read {evidence} (not executed)")
+        lines.append(f"step: write {manifest} (not executed)")
+        lines.append(f"step: write {evidence} (not executed)")
+        for name in _PORTAL_SCRIPTS:
+            lines.append(f"step: run {portal / 'scripts' / name} (not executed)")
+        lines.append(f"step: run {portal / 'scripts' / 'build_site_data.py'} --check (not executed)")
+        if not portal.exists():
+            lines.append("note: a real --sync-local or --push-all would stop because the portal path does not exist")
+    else:
+        lines.append("step: sync-local not requested")
+    if push_all_requested:
+        lines.append(f"step: read {portal / 'build' / 'hf-dataset' / 'README.md'} (not executed)")
+        lines.append(f"step: read {portal / 'apps' / 'space'} (not executed)")
+        lines.append("step: fast_forward_and_push(monorepo) NOT executed")
+        lines.append("step: huggingface dataset upload NOT executed")
+        lines.append("step: huggingface space upload NOT executed")
+        lines.append("step: fast_forward_and_push(portal) NOT executed")
+    else:
+        lines.append("step: push-all not requested")
+    return lines
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -292,6 +389,14 @@ def build_parser() -> argparse.ArgumentParser:
         "--projects",
         default=",".join(SYNC_PROJECTS),
         help="Comma-separated list of project directories to sync (default: all eight)",
+    )
+    ap.add_argument(
+        "--portal",
+        default=None,
+        help=(
+            "Path to the YangXiaoShawn.github.io checkout. Overrides OEQ_PORTAL_DIR. "
+            "Default: a sibling directory named YangXiaoShawn.github.io next to this repo."
+        ),
     )
     ap.add_argument("--verify-only", action="store_true", help="Run monorepo verification only")
     ap.add_argument("--sync-local", action="store_true", help="Refresh the local portal checkout from the monorepo")
@@ -305,11 +410,20 @@ def build_parser() -> argparse.ArgumentParser:
             "or raw/ files of projects whose data_license is RIGHTS_UNKNOWN"
         ),
     )
+    ap.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Print the paths and steps only. Do not write files, push, or use the network.",
+    )
     return ap
 
 
-def main() -> None:
-    args = build_parser().parse_args()
+def main(argv: list[str] | None = None) -> None:
+    args = build_parser().parse_args(argv)
+    portal = resolve_portal(args.portal)
+    if args.dry_run:
+        print("\n".join(dry_run_lines(portal, sync_local=args.sync_local, push_all_requested=args.push_all)))
+        return
 
     subprocess.run([sys.executable, str(MONO / "scripts" / "verify_monorepo.py")], check=True)
     if args.verify_only:
@@ -317,10 +431,19 @@ def main() -> None:
 
     projects = [p.strip() for p in args.projects.split(",") if p.strip()]
     if args.sync_local or args.push_all:
-        sync_summary = sync_local_files(projects, allow_unknown_license=args.allow_unknown_license)
+        sync_summary = sync_local_files(
+            projects,
+            allow_unknown_license=args.allow_unknown_license,
+            portal=portal,
+        )
         print("sync-local-ok", json.dumps(sync_summary))
     if args.push_all:
-        push_summary = push_all(projects, args.message, allow_unknown_license=args.allow_unknown_license)
+        push_summary = push_all(
+            projects,
+            args.message,
+            allow_unknown_license=args.allow_unknown_license,
+            portal=portal,
+        )
         print("push-all-ok", json.dumps(push_summary, indent=2))
 
 
