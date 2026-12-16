@@ -1,6 +1,42 @@
 # Status
 
-Last updated: 2026-08-09 UTC
+Last updated: 2026-12-16 UTC
+
+## Current conclusion
+
+The August 2026 live-L2 replacement campaign is not an open capture, and this file is not frozen. The v2 calendar in `docs/M8_L2_PROTOCOL.md` is 14:00–15:00 UTC on 2026-08-10 (train), 2026-08-11 (validation), 2026-08-12 (primary test), and 2026-08-13 (replication test). `docs/PUBLICATION.md` says superseded campaign calendars remain historical records and are not current authority. `project.yaml` (`last_updated: 2026-08-23`; `updated_sample_period`) identifies the public website and Space summary as one continuous four-hour BTCUSDT/ETHUSDT L2 pilot across 2026-08-13/14 UTC, and keeps the trade-only M8 terminal as separate historical evidence. `AGENTS.md` in this project requires `STATUS.md` to stay honest and current. The root `AGENTS.md` (effective 2026-12-15) replaces that file's earlier process restrictions where they conflict; it does not publish an L2 terminal. The source-freeze prose is kept under "Historical record" below, including the instruction not to revise tracked text during the campaign and the sentence that the live-L2 campaign was the active milestone.
+
+### Dated terminals recorded in this checkout
+
+Tracked files do not contain a final-run bundle for those four v2 hours. `docs/DATA_POLICY.md` excludes `artifacts/runs/` from the public package, and `artifacts/runs/` in this tree is only the `.gitkeep` placeholder. This file therefore does not mark any of those four hours `COMPLETE` or `INSUFFICIENT_DATA`. `README.md` ("Main findings and current evidence", snapshot dated 2026-08-09) states that no v2 Aug 10–13 L2 session existed when that source-freeze text was written. No later tracked document here publishes a session terminal for those windows.
+
+Superseded v1, from `docs/DECISION_LOG.md`:
+
+- 2026-08-08, 14:00–15:00 UTC train: `INSUFFICIENT_DATA` / `MISSED_WINDOW`. No capture command ran, `data/m8_l2` was absent, and no raw or economic field was opened (entry dated 2026-08-08). That entry says the honest final outcome of that four-date study is aggregate `INSUFFICIENT_DATA`.
+- 2026-08-09 validation: the session is immutable and complete, and the v1 development authority is `NOT_CREATED` (entry dated 2026-08-09). The same entry abandons v1 as the active study before any v2 date was observed and does not allow v1 observations as v2 inputs.
+
+Trade-only M8, from `docs/DECISION_LOG.md` (2026-08-08, "Accept the frozen trade-only M8 data-insufficiency terminal"): the canonical bundle `artifacts/runs/binance-m8-multidate` at commit `88060613abe211cd8e80a3499678fca830f8ba2d` is `INSUFFICIENT_DATA`. BTCUSDT training normalization had 2,071,461 rows and no findings. ETHUSDT training normalization had 987,297 rows, zero errors, and 53 `temporal.long_silence` warnings, which failed the predeclared zero-warning gate. Selection did not start. No analysis lock, prediction, held-out member, execution, or P&L was produced. The decision log treats that terminal as evidence of data insufficiency, not as evidence that the economic hypothesis failed.
+
+The fixed 2024-01-02 public sample and the synthetic slice, repeated from the historical section and `README.md`, stay at their original boundaries: `PUBLIC_SAMPLE_PARTIAL` is a bounded pipeline observation with execution and P&L `NOT_RUN`, and `SYNTHETIC_SMOKE` supports software reproducibility only.
+
+The public L2 result after that campaign window is a separate pilot, not the v2 hour-long sessions. `docs/PUBLICATION.md` names the tier `NONCONFIRMATORY_CONTINUOUS_PILOT_EXPLORATION` and says it is not confirmatory evidence, live or realized execution, a prospectively untouched test, cross-day replication, a profitability or capacity result, or a statistical-significance claim. `reports/microstructure_144_scenarios.json` records run `binance-l2-continuous-exploratory-model-2026-08-13` with `status` `COMPLETE` and badge `EXPLORATORY_SIMULATION_REFERENCE_ONLY`. The sample runs continuously from `2026-08-13T21:02:44.772625Z` to `2026-08-14T01:02:43.867862Z`. The four phases below are adjacent slices of that one capture. The JSON disclaimer says they are not a prospectively untouched test or cross-day replication, and that the scenarios must not be summed.
+
+| Phase in `reports/microstructure_144_scenarios.json` | UTC interval in that file |
+| --- | --- |
+| train | 2026-08-13T21:02:44.772625Z to 2026-08-13T22:02:44.772625Z |
+| validation | 2026-08-13T22:02:44.772625Z to 2026-08-13T23:02:44.772625Z |
+| primary_test | 2026-08-13T23:02:44.772625Z to 2026-08-14T00:00:00Z |
+| replication_test | 2026-08-14T00:00:00Z to 2026-08-14T01:02:43.867862Z |
+
+That JSON reports 144 overlapping market-order scenarios, `taker_fee_bps` 4.0, `gross_positive_count` 110, and `net_positive_count` 0. Every `claim_boundary` flag is false: `capacity`, `confirmatory_evidence`, `cross_day_replication`, `p_values`, `procedural_fit_after_lock`, `profitability`, `prospective_untouched_test`, `realized_execution`, and `significance`. Provenance in the JSON, also stated in `docs/PUBLICATION.md`: source commit `b918673405226467d6e5c2fa1f2fac59cca19d03`, `source_dirty` false, `verified_files` 476, `failed_files` 0.
+
+`reports/maker_queue_fee_sensitivity.csv` re-prices those gross edges. Its frozen baseline row, `Retail Taker (Frozen Baseline)`, has `scenarios_gross_positive` 110 and `scenarios_net_positive` 0 at `fee_bps` 4.00. `README.md` ("Limitations and next milestone") states that the table subtracts a hurdle from published gross edge, that no passive order was simulated, that `fill_probability_assumption` is not applied, and that the +1.9352 bp figure at the 0.45 bp hurdle is a selected single-session observation on ten fills, not an achievable maker edge.
+
+What the tracked files support: the synthetic software path, the bounded public-trade pipeline observation, the trade-only insufficiency terminal, the preserved v1 control facts above, and a completed nonconfirmatory four-hour market-order simulation in which 110 of 144 scenarios have positive gross edge. What they do not support: net edge at the frozen 4 bp taker fee (0 of 144 in the JSON and in the CSV baseline row), any confirmatory, profitability, significance, capacity, or realized-execution claim from that pilot, and any session terminal for the v2 14:00–15:00 windows. `docs/EXPLORATORY_AGGTRADES_2026_08_05_08.md` is a separate Aug 5–8 trade protocol and says it is independent of the live-L2 campaign; this checkout has no result artifact for it, so those dates have no terminal here.
+
+## Historical record: pre-capture source freeze (2026-08-09)
+
+The text from here through "Next evidence sequence" is retained so those evidence statements are not deleted. It is not the current milestone. The sentence "The live-L2 campaign remains the active evidence milestone" and the instruction to capture Aug 10–13 next belong to this older snapshot. The blockquote immediately below was the previous opening of this file. It mentions an Aug 10 capture and an Aug 13 terminal; this checkout still has no final-run bundle for those hours, so that sentence is not a current result. Use the current conclusion above.
 
 > **Replacement-campaign source-freeze snapshot (historical).** This tracked file
 > records the state before the v2 four-date L2 campaign. The edit freeze applied
@@ -9,7 +45,7 @@ Last updated: 2026-08-09 UTC
 > `AGENTS.md`). Generated final-run provenance remains the authority for campaign
 > results.
 
-## Current evidence
+## Historical evidence snapshot
 
 The portfolio-quality software vertical slice is complete. Its model and
 execution output is labeled `SYNTHETIC_SMOKE` and supports only a software
