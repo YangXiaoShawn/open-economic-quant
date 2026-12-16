@@ -1,0 +1,297 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/YangXiaoShawn/open-economic-quant/tests/fixtures/progress.schema.v1.json",
+  "title": "Enlightenment progress v1",
+  "description": "各仓库进度快照。主页只消费 visibility 允许公开的部分。verified 只计有脚本、数据和原文数字对照的条目。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "project_id",
+    "repo",
+    "type",
+    "title",
+    "visibility",
+    "section",
+    "as_of",
+    "stage",
+    "counts",
+    "metrics",
+    "milestones",
+    "next_actions",
+    "health"
+  ],
+  "properties": {
+    "schema": {
+      "description": "规范版本。升版时改常量，不在 v1 文件里夹带未声明的字段。",
+      "const": "enlightenment.progress.v1"
+    },
+    "project_id": {
+      "description": "稳定项目 id，用小写连字符。不要用会变的展示名。",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,63}$"
+    },
+    "repo": {
+      "description": "GitHub 仓库，owner/name。",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+    },
+    "type": {
+      "description": "项目类型。",
+      "enum": ["replication", "strategy", "platform", "research", "teaching"]
+    },
+    "title": {
+      "$ref": "#/$defs/bilingual"
+    },
+    "visibility": {
+      "description": "public 单列展示；aggregate 只进所属栏目合计；hidden 不进主页也不进合计。",
+      "enum": ["public", "aggregate", "hidden"]
+    },
+    "public_alias": {
+      "description": "主页用的公开名称。public 与 aggregate 必填，且不得写成仓库名。hidden 禁止出现本字段。",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "section": {
+      "description": "主页栏目。",
+      "enum": [
+        "research_bank",
+        "trove_quant",
+        "individual_research",
+        "finance_os",
+        "economics_2030",
+        "courses"
+      ]
+    },
+    "as_of": {
+      "description": "这份快照核对到的日期，YYYY-MM-DD。",
+      "type": "string",
+      "format": "date"
+    },
+    "stage": {
+      "description": "当前阶段。",
+      "enum": ["build", "replicating", "validating", "paper_trading", "live", "maintained", "paused"]
+    },
+    "counts": {
+      "description": "没有这类工作时填 0，不要省略对象。replication 七个字段不是互斥分桶：verified 是 reproduced 的子集。strategy 五个字段是累计漏斗。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["replication", "strategy"],
+      "properties": {
+        "replication": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "catalogued",
+            "queued",
+            "in_progress",
+            "reproduced",
+            "verified",
+            "failed",
+            "not_reproducible"
+          ],
+          "properties": {
+            "catalogued": {
+              "description": "已登记的复现对象总数。",
+              "type": "integer",
+              "minimum": 0
+            },
+            "queued": {
+              "description": "已排队、尚未开始。与 reproduced、failed、not_reproducible 互斥。",
+              "type": "integer",
+              "minimum": 0
+            },
+            "in_progress": {
+              "description": "正在做。与 reproduced、failed、not_reproducible 互斥。",
+              "type": "integer",
+              "minimum": 0
+            },
+            "reproduced": {
+              "description": "已跑出结果并留有脚本与数据。包含 verified，也包含尚未完成原文数字对照的条目。",
+              "type": "integer",
+              "minimum": 0
+            },
+            "verified": {
+              "description": "只能计入同时具备复现脚本、数据和与原文数字对照证据的数量。放宽对照容差、只重跑脚本、或只引用摘要，都不算 verified。",
+              "type": "integer",
+              "minimum": 0
+            },
+            "failed": {
+              "description": "按原文方法跑完但与原文数字对不上。这是合格终态，不要改判成 verified。",
+              "type": "integer",
+              "minimum": 0
+            },
+            "not_reproducible": {
+              "description": "有证据说明无法复现（缺数据、原文信息不足、或方法不可执行）。必须附证据。这是合格终态。",
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "strategy": {
+          "description": "累计漏斗：live ≤ paper_trading ≤ oos_validated ≤ backtested ≤ total。跳过某阶段的策略不要计入没做过的阶段。",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["total", "backtested", "oos_validated", "paper_trading", "live"],
+          "properties": {
+            "total": {
+              "description": "策略总数。",
+              "type": "integer",
+              "minimum": 0
+            },
+            "backtested": {
+              "description": "已完成含成本回测的策略数。",
+              "type": "integer",
+              "minimum": 0
+            },
+            "oos_validated": {
+              "description": "已有发表后样本外结果的策略数。",
+              "type": "integer",
+              "minimum": 0
+            },
+            "paper_trading": {
+              "description": "已进入或完成模拟盘的策略数。",
+              "type": "integer",
+              "minimum": 0
+            },
+            "live": {
+              "description": "已进入实盘信号阶段的策略数。实盘只生成指令，不表示引擎下过单。",
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "metrics": {
+      "description": "主页可选用的进度指标。业绩数字放 performance.json，不要塞进这里冒充业绩。",
+      "type": "array",
+      "items": { "$ref": "#/$defs/metric" }
+    },
+    "milestones": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/milestone" }
+    },
+    "next_actions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/action" }
+    },
+    "health": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ci", "last_commit", "data_as_of"],
+      "properties": {
+        "ci": {
+          "description": "写这份文件时的 CI 状态。没跑过就写 unknown 或 missing，不要写成 passing。",
+          "enum": ["passing", "failing", "missing", "unknown"]
+        },
+        "last_commit": {
+          "description": "对应提交的完整 40 位小写 git sha。没有则 null。",
+          "type": ["string", "null"],
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "data_as_of": {
+          "description": "进度所依据的数据日期。与 as_of 不同：as_of 是快照编写日，data_as_of 是数据本身的截止日期。没有数据则 null。",
+          "type": ["string", "null"],
+          "format": "date"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "visibility": { "enum": ["public", "aggregate"] } },
+        "required": ["visibility"]
+      },
+      "then": { "required": ["public_alias"] }
+    },
+    {
+      "if": {
+        "properties": { "visibility": { "const": "hidden" } },
+        "required": ["visibility"]
+      },
+      "then": { "properties": { "public_alias": false } }
+    }
+  ],
+  "$defs": {
+    "bilingual": {
+      "description": "中英标题都要有。主页按语言选取，不把仓库名当作标题。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["zh", "en"],
+      "properties": {
+        "zh": { "type": "string", "minLength": 1 },
+        "en": { "type": "string", "minLength": 1 }
+      }
+    },
+    "metric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "label", "value", "unit"],
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,63}$"
+        },
+        "label": { "$ref": "#/$defs/bilingual" },
+        "value": { "type": ["number", "string"] },
+        "unit": {
+          "description": "count 是计数。ratio 是 0 到 1 的小数。text 时 value 必须是字符串。percent 不用：避免与 ratio 混淆。",
+          "enum": ["count", "ratio", "text"]
+        },
+        "note": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "unit": { "const": "text" } },
+            "required": ["unit"]
+          },
+          "then": { "properties": { "value": { "type": "string" } } }
+        },
+        {
+          "if": {
+            "properties": { "unit": { "const": "count" } },
+            "required": ["unit"]
+          },
+          "then": { "properties": { "value": { "type": "integer" } } }
+        },
+        {
+          "if": {
+            "properties": { "unit": { "const": "ratio" } },
+            "required": ["unit"]
+          },
+          "then": { "properties": { "value": { "type": "number" } } }
+        }
+      ]
+    },
+    "milestone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "status"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+        },
+        "title": { "$ref": "#/$defs/bilingual" },
+        "status": { "enum": ["done", "open", "dropped"] },
+        "date": {
+          "description": "完成日或目标日，YYYY-MM-DD。没有则省略。",
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text"],
+      "properties": {
+        "text": { "$ref": "#/$defs/bilingual" }
+      }
+    }
+  }
+}

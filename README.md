@@ -44,3 +44,30 @@ make verify-all
 # (the former standalone open-economic-quant-<project> repos are archived)
 make sync-local
 ```
+
+## Integrator progress and performance
+
+`tools/write_enlightenment.py` writes one root `.enlightenment/progress.json` and one `.enlightenment/performance.json` for 引擎的进度规范 v1. `make test-contracts` checks the counts, the byte-for-byte repeat, and the schema. The generator reads committed files only and does not use the clock.
+
+`as_of` and `health.data_as_of` are both the latest data date found in result filenames and in the archived monitor files. They are not the day the JSON is generated. `health.last_commit` is the latest commit that touches a study's `data/`, `reports/`, `results/`, or `paper/tables/` tree. The generator does not observe a CI run, so `health.ci` stays `unknown`.
+
+### Counting rules
+
+- Subprojects: directories named by the root `Makefile` `PROJECTS` list that contain `project.yaml`. There are eight. Each study's `project.yaml` `status` is a text metric, and a done milestone uses that file's `last_updated` date.
+- Replication counts stay 0. This repository has no replication ledger, and original research is not marked verified.
+- `strategy.total`: studies declared `BACKTEST_ASSOCIATION` in `scripts/verify_monorepo.py` (EMFactorTiming, PolymarketFactors, CryptoFactors).
+- `backtested`: those studies with a committed positive trading cost. EMFactorTiming uses `reports/jkp_em/run_manifest.json` `cost_bps`. CryptoFactors uses a positive `cost_bps` in `reports/live_readiness_2026_10/v2_composite_delay_cost_stress.csv` (or `cost_and_delay_stress.csv` when the first file is absent). PolymarketFactors uses a positive taker or maker cost in basis points in `reports/walkforward_capacity_summary.csv`. Dollar notionals in that file are not copied.
+- `oos_validated`: 1 when CryptoFactors is in `backtested` and `reports/postpub_composite_summary.csv` has a window label that starts with `Post-publication`. The label is only a count. That row is not a performance segment, because it does not contain every required metric.
+- `paper_trading` and `live` are 0. October 2026 day-by-day files are an archived research monitor. They are not a paper book and not live signals. `.enlightenment/signals/` has no signal files. `project.yaml` status `public-live` is a website flag stored in `site_public_live`. It is not `strategy.live`.
+- `stage` is `validating` while the crypto cost rerun and the emerging-market parameter-selection fix are still open.
+
+### Performance segments
+
+Only EMFactorTiming has a committed row with annualized return, volatility, Sharpe, max drawdown, and turnover together. Both segments use `shrink_mean:rule`, the baseline in `reports/jkp_em/run_manifest.json` (kappa 120), not the kappa 240 manifest. Mean and volatility columns are gross. Sharpe is the stored net Sharpe. The risk-free rate is 0 because `src/emft/evaluate.py` does not subtract one. Annualized one-way turnover is `0.5 * turnover_monthly * 12`: the stored turnover is the sum of absolute weight changes, and the schema asks for annualized one-way turnover. Costs are the single stated bps figure, recorded as `commission_bps`, with slippage and stamp duty at 0 because the file does not split them. Currency is the USD named by the EMFactorTiming README phrase "excess returns in USD".
+
+- `em-factor-timing` / `backtest`: `reports/jkp_em/portfolios.csv`, joined to `max_dd_pct` in `eb_and_long_only_summary.csv` when the four-decimal net Sharpe matches. The interval is the first and last `target_month` in `portfolio_monthly.csv` for that strategy, from the first day of the first month through the last day of the last month.
+- `em-factor-timing` / `oos-2026`, with kind `backtest`: `reports/post_2025_oos_2026_10/portfolios_2026.csv`. The start is the first day of the month in the heading of `reports/UPDATE_2026-10.md`, and the end is the date written in that heading. Max drawdown is `mdd_2026_pct` on the same row. The README still points at `paper/draft.pdf`, so this window is not post-publication. The day-by-day monitor does not supply these six metrics. The segment is marked `已归档，截至` the latest monitor date. It is not live.
+- CryptoFactors has no segment. Published numbers stay as committed. The cost erratum is still waiting for a rerun (`成本勘误待重跑`). No committed row holds all six metrics, so none are filled in.
+- `nav_ref` values are reserved `hf://datasets/ShawnChamberlain/open-economic-quant-nav/em-factor-timing/<segment>/nav.csv` URIs. `data_source` says the objects are not uploaded yet.
+
+Kappa 240 and the blend were chosen on the same 312-month sample. No program outside the tests writes `eb_and_long_only_summary.csv`, `post_2025_oos_2026_10/`, or `live_readiness_2026_10/`.

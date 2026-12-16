@@ -1,0 +1,287 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/YangXiaoShawn/open-economic-quant/tests/fixtures/performance.schema.v1.json",
+  "title": "Enlightenment performance v1",
+  "description": "策略业绩。指标用小数而不是百分数。净值序列用 hf:// 引用，不提交进 Git。主页只渲染 public_fields 允许的字段；实盘段只能公开百分比指标。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "project_id",
+    "as_of",
+    "segments",
+    "public_fields"
+  ],
+  "properties": {
+    "schema": {
+      "const": "enlightenment.performance.v1"
+    },
+    "project_id": {
+      "description": "与 progress.json 的 project_id 相同。",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,63}$"
+    },
+    "as_of": {
+      "description": "这份业绩文件的编写日，YYYY-MM-DD。",
+      "type": "string",
+      "format": "date"
+    },
+    "segments": {
+      "description": "至少一段。同一策略的回测、发表后样本外、模拟盘、实盘分成不同的段，不要拼成一条没有断点的曲线。",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/segment" }
+    },
+    "public_fields": {
+      "description": "文件级默认公开字段。主页渲染某一段时，该段自己的 public_fields 优先；没有则用本列表。文件里只要有实盘段，本列表就只能是百分比字段，这样只读文件级列表的页面也不会把夏普或基准套到实盘上。回测段若要公开夏普、基准或成本，写在该段自己的 public_fields 里。",
+      "$ref": "#/$defs/fieldList"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "segments": {
+            "contains": {
+              "properties": { "kind": { "const": "live" } },
+              "required": ["kind"]
+            }
+          }
+        },
+        "required": ["segments"]
+      },
+      "then": {
+        "properties": {
+          "public_fields": { "$ref": "#/$defs/liveFieldList" }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "bilingual": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["zh", "en"],
+      "properties": {
+        "zh": { "type": "string", "minLength": 1 },
+        "en": { "type": "string", "minLength": 1 }
+      }
+    },
+    "researchField": {
+      "description": "研究段可以公开的字段。nav 与资金不在其中。",
+      "enum": [
+        "annualized_return",
+        "volatility",
+        "sharpe",
+        "max_drawdown",
+        "turnover",
+        "benchmark",
+        "costs"
+      ]
+    },
+    "liveField": {
+      "description": "实盘段可以公开的百分比字段。年化、波动、最大回撤是小数收益率或比率；换手是占净值的年化单边倍数，展示时可以换成百分数。夏普、基准、成本、净值都不在实盘公开范围内。",
+      "enum": ["annualized_return", "volatility", "max_drawdown", "turnover"]
+    },
+    "fieldList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/researchField" }
+    },
+    "liveFieldList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/liveField" }
+    },
+    "segment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "strategy_id",
+        "kind",
+        "label",
+        "interval",
+        "benchmark",
+        "costs",
+        "metrics",
+        "nav_ref",
+        "data_source",
+        "currency"
+      ],
+      "properties": {
+        "strategy_id": {
+          "description": "这一段所属的策略。与 signal 文件的 strategy_id 对齐。",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,63}$"
+        },
+        "kind": {
+          "description": "backtest 样本内或发表前回测；oos_post_publication 发表后样本外；paper 模拟盘；live 实盘。",
+          "enum": ["backtest", "oos_post_publication", "paper", "live"]
+        },
+        "label": { "$ref": "#/$defs/bilingual" },
+        "interval": {
+          "description": "样本区间，含首尾日期。start 不得晚于 end。展示任何一段业绩时都要带上区间；区间不受 public_fields 控制，因为它不是账户规模。",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["start", "end"],
+          "properties": {
+            "start": { "type": "string", "format": "date" },
+            "end": { "type": "string", "format": "date" }
+          }
+        },
+        "published_on": {
+          "description": "结果首次公开的日期。kind 为 oos_post_publication 时必填，且 interval.start 不得早于这一天。",
+          "type": "string",
+          "format": "date"
+        },
+        "benchmark": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["symbol", "name"],
+          "properties": {
+            "symbol": {
+              "description": "基准代码。现金基准写 CASH。",
+              "type": "string",
+              "minLength": 1
+            },
+            "name": { "$ref": "#/$defs/bilingual" }
+          }
+        },
+        "costs": {
+          "description": "回测和发表后样本外必须使用 stated_bps，且佣金、滑点、印花税至少一项大于 0。模拟盘和实盘可以用 actual，允许全为 0（例如该段没有成交）。",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["model", "commission_bps", "slippage_bps", "stamp_duty_bps"],
+          "properties": {
+            "model": { "enum": ["stated_bps", "actual"] },
+            "commission_bps": {
+              "description": "单边佣金，基点。2.5 表示 2.5 个基点。",
+              "type": "number",
+              "minimum": 0
+            },
+            "slippage_bps": {
+              "description": "单边滑点，基点。",
+              "type": "number",
+              "minimum": 0
+            },
+            "stamp_duty_bps": {
+              "description": "卖出印花税，基点。没有该税种时填 0。",
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "metrics": {
+          "description": "全部用小数或倍数，不用已经乘过 100 的百分数。0.12 表示 12%。",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "annualized_return",
+            "volatility",
+            "sharpe",
+            "risk_free_rate",
+            "max_drawdown",
+            "turnover"
+          ],
+          "properties": {
+            "annualized_return": {
+              "description": "年化收益率，小数。",
+              "type": "number"
+            },
+            "volatility": {
+              "description": "年化波动率，小数，不为负。",
+              "type": "number",
+              "minimum": 0
+            },
+            "sharpe": {
+              "description": "夏普比率，使用本对象里的 risk_free_rate。实盘段默认不公开。",
+              "type": "number"
+            },
+            "risk_free_rate": {
+              "description": "计算夏普时用的年化无风险利率，小数。0.015 表示 1.5%。",
+              "type": "number"
+            },
+            "max_drawdown": {
+              "description": "最大回撤，负数或 0。-0.2 表示从高点回撤 20%。不要写成正的 0.2。",
+              "type": "number",
+              "maximum": 0
+            },
+            "turnover": {
+              "description": "年化单边换手，占净值的倍数。1.2 表示一年单边换手 120%。",
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "nav_ref": {
+          "description": "净值序列位置，必须是 Hugging Face 数据集 URI。不要把净值序列提交进 Git，主页也不要解析这条 URI。",
+          "type": "string",
+          "pattern": "^hf://datasets/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:@[A-Za-z0-9_.-]+)?/.+$"
+        },
+        "data_source": {
+          "description": "行情、成交或净值的来源说明。不写账号、密钥或付费墙后面的原文。",
+          "type": "string",
+          "minLength": 1
+        },
+        "currency": {
+          "description": "该段净值的货币。",
+          "type": "string",
+          "pattern": "^[A-Z]{3,5}$"
+        },
+        "public_fields": {
+          "description": "这一段自己的公开字段，覆盖文件级 public_fields。实盘段必填，且只能是百分比字段。",
+          "$ref": "#/$defs/fieldList"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "kind": { "enum": ["backtest", "oos_post_publication"] } },
+            "required": ["kind"]
+          },
+          "then": {
+            "properties": {
+              "costs": {
+                "properties": { "model": { "const": "stated_bps" } },
+                "required": ["model"],
+                "anyOf": [
+                  {
+                    "properties": { "commission_bps": { "exclusiveMinimum": 0 } },
+                    "required": ["commission_bps"]
+                  },
+                  {
+                    "properties": { "slippage_bps": { "exclusiveMinimum": 0 } },
+                    "required": ["slippage_bps"]
+                  },
+                  {
+                    "properties": { "stamp_duty_bps": { "exclusiveMinimum": 0 } },
+                    "required": ["stamp_duty_bps"]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "kind": { "const": "oos_post_publication" } },
+            "required": ["kind"]
+          },
+          "then": { "required": ["published_on"] }
+        },
+        {
+          "if": {
+            "properties": { "kind": { "const": "live" } },
+            "required": ["kind"]
+          },
+          "then": {
+            "required": ["public_fields"],
+            "properties": {
+              "public_fields": { "$ref": "#/$defs/liveFieldList" }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
