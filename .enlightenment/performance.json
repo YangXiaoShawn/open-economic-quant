@@ -7,6 +7,51 @@
       "strategy_id": "em-factor-timing",
       "kind": "backtest",
       "label": {
+        "zh": "新兴市场因子择时前推选参，2003-01 至 2025-12",
+        "en": "Emerging-market factor timing with walk-forward selection, 2003-01 through 2025-12"
+      },
+      "interval": {
+        "start": "2003-01-01",
+        "end": "2025-12-31"
+      },
+      "benchmark": {
+        "symbol": "static_ew",
+        "name": {
+          "zh": "静态等权因子组合",
+          "en": "Static equal-weight factor portfolio"
+        }
+      },
+      "costs": {
+        "model": "stated_bps",
+        "commission_bps": 20.0,
+        "slippage_bps": 0,
+        "stamp_duty_bps": 0
+      },
+      "metrics": {
+        "annualized_return": 0.033073934271,
+        "volatility": 0.0155932980207,
+        "sharpe": 2.04150025101,
+        "risk_free_rate": 0.0,
+        "max_drawdown": -0.0360084762401,
+        "turnover": 0.3031345548318
+      },
+      "nav_ref": "hf://datasets/ShawnChamberlain/open-economic-quant-nav/em-factor-timing/walk-forward/nav.csv",
+      "data_source": "来源 EMFactorTiming/reports/jkp_em/walk_forward_summary.csv 的 walk_forward_joint。这一段是前推结果。原表 eb_and_long_only_summary.csv 保留，标注为 in-sample selection，数字没有改写，作为参照。 This segment is the walk-forward result. The original eb_and_long_only_summary.csv is unchanged and is the in-sample selection reference. annualized_return = mean_ann_pct/100, volatility = vol_ann_pct/100, sharpe = sharpe_net, max_drawdown = max_dd_pct/100, turnover = 0.5 * turnover_monthly * 12. Mean and volatility are gross. Sharpe is net. risk_free_rate = 0 because evaluate.py does not subtract one. Each month uses only earlier net returns, on an expanding window, after 36 months of history. The candidates are kappa=60, kappa=120, and kappa=240, plus blend weights 1, 0.75, and 0 of kappa=240 versus gbrt_rs:own. 0.75 is the published blend weight. Weights 1 and 0 are that blend's two legs. No other weight is added. The score is the net Sharpe of the earlier months. n_k60=0, n_k120=0, n_k240=257, n_gbrt_rs=0, n_blend75=19. Stored net returns already include 20 bp on the chosen book's own turnover. Switching books is not charged again, because the committed files do not contain position weights. 区间是 2003-01 至 2025-12，起始日是该月 1 日，结束日是该月最后一天。 The interval is 2003-01-01 through 2025-12-31. commission_bps is cost_bps=20 from jkp_em/run_manifest.json. slippage_bps and stamp_duty_bps are 0. 货币来自 README 的 excess returns in USD. post_2025_oos_2026_10 and live_readiness_2026_10 are not the source of this segment. nav_ref 是预定位置 hf://datasets/ShawnChamberlain/open-economic-quant-nav/em-factor-timing/walk-forward/nav.csv。净值尚未上传。 This nav_ref is reserved. The NAV object is not uploaded yet.",
+      "currency": "USD",
+      "public_fields": [
+        "annualized_return",
+        "volatility",
+        "sharpe",
+        "max_drawdown",
+        "turnover",
+        "benchmark",
+        "costs"
+      ]
+    },
+    {
+      "strategy_id": "em-factor-timing",
+      "kind": "backtest",
+      "label": {
         "zh": "新兴市场收缩均值因子择时，run_manifest kappa=120，2000-01 至 2025-12",
         "en": "Emerging-market shrinkage-mean factor timing, run_manifest kappa=120, 2000-01 through 2025-12"
       },
@@ -36,7 +81,7 @@
         "turnover": 0.3638659291070318
       },
       "nav_ref": "hf://datasets/ShawnChamberlain/open-economic-quant-nav/em-factor-timing/backtest/nav.csv",
-      "data_source": "来源 EMFactorTiming/reports/jkp_em/portfolios.csv 的 shrink_mean:rule：annualized_return = mean_ann_pct/100，volatility = vol_ann_pct/100，sharpe = sharpe_net，turnover = 0.5 * turnover_monthly * 12。mean_ann_pct 与 vol_ann_pct 来自 gross，sharpe_net 来自 net。evaluate.py 的 sharpe_net 是 sqrt(12)*mean(net)/std(net)，没有减去无风险利率，所以 risk_free_rate = 0。存储的 turnover 是权重变动绝对值之和；schema 要年化单边换手，因此乘 0.5 再乘 12，这是单位换算。max_drawdown = eb_and_long_only_summary.csv 同一策略的 max_dd_pct/100，只在 sharpe_net 四舍五入到 4 位小数后与 sharpe_net_20bp 一致时采用。区间取 portfolio_monthly.csv 的 target_month 2000-01 至 2025-12，起始日是该月 1 日，结束日是该月最后一天。commission_bps 取 run_manifest.json 的 cost_bps=20，kappa=120，weighting=vw_cap。slippage_bps 与 stamp_duty_bps 为 0，因为文件没有拆分佣金、滑点和印花税。货币来自 README 的 excess returns in USD。nav_ref 是预定位置 hf://datasets/ShawnChamberlain/open-economic-quant-nav/em-factor-timing/backtest/nav.csv。净值尚未上传。 This nav_ref is reserved. The NAV object is not uploaded yet.",
+      "data_source": "这一段是样本内选择参照，不是前推结果。 This segment is the in-sample selection reference, not the walk-forward result. 来源 EMFactorTiming/reports/jkp_em/portfolios.csv 的 shrink_mean:rule：annualized_return = mean_ann_pct/100，volatility = vol_ann_pct/100，sharpe = sharpe_net，turnover = 0.5 * turnover_monthly * 12。mean_ann_pct 与 vol_ann_pct 来自 gross，sharpe_net 来自 net。evaluate.py 的 sharpe_net 是 sqrt(12)*mean(net)/std(net)，没有减去无风险利率，所以 risk_free_rate = 0。存储的 turnover 是权重变动绝对值之和；schema 要年化单边换手，因此乘 0.5 再乘 12，这是单位换算。max_drawdown = eb_and_long_only_summary.csv 同一策略的 max_dd_pct/100，只在 sharpe_net 四舍五入到 4 位小数后与 sharpe_net_20bp 一致时采用。区间取 portfolio_monthly.csv 的 target_month 2000-01 至 2025-12，起始日是该月 1 日，结束日是该月最后一天。commission_bps 取 run_manifest.json 的 cost_bps=20，kappa=120，weighting=vw_cap。slippage_bps 与 stamp_duty_bps 为 0，因为文件没有拆分佣金、滑点和印花税。货币来自 README 的 excess returns in USD。nav_ref 是预定位置 hf://datasets/ShawnChamberlain/open-economic-quant-nav/em-factor-timing/backtest/nav.csv。净值尚未上传。 This nav_ref is reserved. The NAV object is not uploaded yet.",
       "currency": "USD",
       "public_fields": [
         "annualized_return",

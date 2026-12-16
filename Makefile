@@ -14,6 +14,7 @@ test-factors:
 	$(PY) TariffIncidence/tests/test_real_section301_results.py
 	$(PY) Microstructure/tests/test_maker_fee_sensitivity.py
 	$(PY) EMFactorTiming/tests/test_published_jkp_results.py
+	$(PY) EMFactorTiming/tests/test_walk_forward_summary.py
 	$(PY) PolymarketFactors/tests/test_published_artifacts.py
 	$(PY) CryptoFactors/tests/test_published_results.py
 	$(PY) CryptoFactors/tests/test_factor_fixtures.py

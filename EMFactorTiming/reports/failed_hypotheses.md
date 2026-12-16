@@ -38,3 +38,9 @@ out of sample 2000–2025, unless stated.
     `reports/jkp_em_rs/`.
 11. **Break-even costs are low on value-weighted factors** (≤ 16 bp per unit of turnover;
     the DM-trained elastic net never beats static). `reports/robustness/breakeven.csv`.
+12. **The 75/25 blend does not win a walk-forward net-Sharpe comparison.** On 2003-01 to
+    2025-12 the joint rule, choosing each month from kappa 60, 120, 240, `gbrt_rs:own`,
+    and the published 0.75 blend with only prior net returns, uses the blend in 19 months
+    and kappa=240 in the other 257. Net Sharpe is 2.04150025101, below fixed kappa=240
+    on the same months (2.05117705811). The adaptive-kappa row in
+    `eb_and_long_only_summary.csv` was not reproduced. `reports/jkp_em/walk_forward_summary.csv`.

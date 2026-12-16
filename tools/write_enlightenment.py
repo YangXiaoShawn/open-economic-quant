@@ -62,6 +62,8 @@ COST_RE = re.compile(r"portfolios_2026\.csv[\s\S]{0,800}?(\d+(?:\.\d+)?) bp cost
 CURRENCY_RE = re.compile(r"excess returns in ([A-Z]{3,5})\b")
 ERRATUM_DATE_RE = re.compile(r"Cost erratum \((20\d{2}-\d{2}-\d{2})\)")
 RERUN_DATE_RE = re.compile(r"Cost correction rerun \((20\d{2}-\d{2}-\d{2})\)")
+WALK_FORWARD_DATE_RE = re.compile(r"Walk-forward selection \((20\d{2}-\d{2}-\d{2})\)")
+WALK_FORWARD_SPEC = "walk_forward_joint"
 COST_BPS_RE = re.compile(r"^COST_BPS\s*=\s*(\d+(?:\.\d+)?)", re.M)
 ANN_RE = re.compile(r"^ANN\s*=\s*(\d+)", re.M)
 CRYPTO_HEADLINE = "Funding rate"
@@ -526,6 +528,8 @@ def _baseline_segment(root: Path, currency: str) -> dict:
     drawdown = _finite(summary["max_dd_pct"], "max_dd_pct")
     ref = _nav_ref("backtest")
     source = (
+        "这一段是样本内选择参照，不是前推结果。"
+        " This segment is the in-sample selection reference, not the walk-forward result. "
         "来源 EMFactorTiming/reports/jkp_em/portfolios.csv 的 shrink_mean:rule："
         "annualized_return = mean_ann_pct/100，volatility = vol_ann_pct/100，"
         "sharpe = sharpe_net，turnover = 0.5 * turnover_monthly * 12。"
@@ -561,6 +565,82 @@ def _baseline_segment(root: Path, currency: str) -> dict:
             drawdown,
             turnover,
         ),
+        ref,
+        source,
+        currency,
+    )
+
+
+def _walk_forward_segment(root: Path, currency: str) -> dict:
+    path = root / "EMFactorTiming" / "reports" / "jkp_em" / "walk_forward_summary.csv"
+    if not path.is_file():
+        raise SystemExit("walk_forward_summary.csv is missing")
+    row = _csv_row(path, "specification", WALK_FORWARD_SPEC)
+    if row.get("selection") != "walk-forward":
+        raise SystemExit("walk-forward summary is not labeled walk-forward")
+    if int(row["min_history"]) != 36:
+        raise SystemExit("walk-forward burn-in is not 36 months")
+    manifest = _load_json(root / "EMFactorTiming" / "reports" / "jkp_em" / "run_manifest.json")
+    cost = _finite(manifest["cost_bps"], "cost_bps")
+    start_month = row["window_start"]
+    end_month = row["window_end"]
+    start = _require_date(start_month + "-01", "walk-forward start")
+    end = _require_date(_month_end(end_month), "walk-forward end")
+    months = int(row["months"])
+    if months != _inclusive_months(start, end):
+        raise SystemExit("walk-forward month count does not match its window")
+    counts = {name: int(row[name]) for name in ("n_k60", "n_k120", "n_k240", "n_gbrt_rs", "n_blend75")}
+    if sum(counts.values()) != months:
+        raise SystemExit("walk-forward choice counts do not add up")
+    monthly = root / "EMFactorTiming" / "reports" / "jkp_em" / "walk_forward_monthly.csv"
+    observed = 0
+    with monthly.open(encoding="utf-8", newline="") as handle:
+        for item in csv.DictReader(handle):
+            if item["strategy"] == WALK_FORWARD_SPEC:
+                observed += 1
+    if observed != months:
+        raise SystemExit("walk-forward monthly rows do not match the summary")
+    turnover = _finite(row["turnover_monthly"], "turnover_monthly")
+    drawdown = _finite(row["max_dd_pct"], "max_dd_pct")
+    ref = _nav_ref("walk-forward")
+    count_text = (
+        f"n_k60={counts['n_k60']}, n_k120={counts['n_k120']}, n_k240={counts['n_k240']}, "
+        f"n_gbrt_rs={counts['n_gbrt_rs']}, n_blend75={counts['n_blend75']}. "
+    )
+    source = (
+        "来源 EMFactorTiming/reports/jkp_em/walk_forward_summary.csv 的 walk_forward_joint。"
+        "这一段是前推结果。原表 eb_and_long_only_summary.csv 保留，标注为 in-sample selection，数字没有改写，作为参照。 "
+        "This segment is the walk-forward result. "
+        "The original eb_and_long_only_summary.csv is unchanged and is the in-sample selection reference. "
+        "annualized_return = mean_ann_pct/100, volatility = vol_ann_pct/100, sharpe = sharpe_net, "
+        "max_drawdown = max_dd_pct/100, turnover = 0.5 * turnover_monthly * 12. "
+        "Mean and volatility are gross. Sharpe is net. risk_free_rate = 0 because evaluate.py does not subtract one. "
+        "Each month uses only earlier net returns, on an expanding window, after 36 months of history. "
+        "The candidates are kappa=60, kappa=120, and kappa=240, plus blend weights 1, 0.75, and 0 of kappa=240 versus gbrt_rs:own. "
+        "0.75 is the published blend weight. Weights 1 and 0 are that blend's two legs. No other weight is added. "
+        "The score is the net Sharpe of the earlier months. "
+        + count_text
+        + "Stored net returns already include 20 bp on the chosen book's own turnover. "
+        "Switching books is not charged again, because the committed files do not contain position weights. "
+        f"区间是 {start_month} 至 {end_month}，起始日是该月 1 日，结束日是该月最后一天。 "
+        f"The interval is {start} through {end}. "
+        f"commission_bps is cost_bps={_plain(cost)} from jkp_em/run_manifest.json. "
+        "slippage_bps and stamp_duty_bps are 0. "
+        f"货币来自 README 的 excess returns in {currency}. "
+        "post_2025_oos_2026_10 and live_readiness_2026_10 are not the source of this segment. "
+        + _pending_nav(ref)
+    )
+    return _segment(
+        "em-factor-timing",
+        "backtest",
+        _bilingual(
+            f"新兴市场因子择时前推选参，{start_month} 至 {end_month}",
+            f"Emerging-market factor timing with walk-forward selection, {start_month} through {end_month}",
+        ),
+        start,
+        end,
+        _cost_bundle(cost),
+        _metrics_from_percent(row, "mean_ann_pct", "vol_ann_pct", "sharpe_net", drawdown, turnover),
         ref,
         source,
         currency,
@@ -876,39 +956,37 @@ def _actions(
     other = _load_json(root / "EMFactorTiming" / "reports" / "jkp_em_kappa240" / "run_manifest.json")
     kappa = _plain(_finite(manifest["kappa"], "kappa"))
     other_kappa = _plain(_finite(other["kappa"], "kappa"))
-    missing = extension_generator_missing(root)
-    if missing:
-        generator_zh = (
+    walk_ready = (root / "EMFactorTiming" / "reports" / "jkp_em" / "walk_forward_summary.csv").is_file()
+    if walk_ready:
+        em_action = _action(
+            "EMFactorTiming 的 312 个月汇总表已有生成脚本。业绩段使用前推路径："
+            f"每个月只在此前数据上，从 kappa=60、kappa={kappa} 和 kappa={other_kappa} 里选 κ，"
+            f"并从 kappa={other_kappa} 对 gbrt_rs 的权重 1、0.75、0 里选权重。"
+            "原表 eb_and_long_only_summary.csv 没有改数字，标注为样本内选择，留作参照。"
+            "post_2025_oos_2026_10/ 和 live_readiness_2026_10/ 仍然没有生成脚本。"
+            "自适应 κ 那一行没有从已提交的月度收益里复现出来。",
+            "EMFactorTiming now has a generator for the 312-month summary. "
+            "The performance segment is the walk-forward path. "
+            f"Each month chooses kappa from kappa=60, kappa={kappa}, and kappa={other_kappa}, "
+            f"and a blend weight from 1, 0.75, and 0 on kappa={other_kappa} versus gbrt_rs, using only prior net returns. "
+            "eb_and_long_only_summary.csv is unchanged and is the in-sample selection reference. "
+            "post_2025_oos_2026_10/ and live_readiness_2026_10/ still have no generator. "
+            "The adaptive-kappa row was not reproduced from the committed monthly returns.",
+        )
+    else:
+        em_action = _action(
+            "EMFactorTiming 需要补上扩展表的生成脚本，并停止在评价样本上选择参数。"
             "仓库里没有测试以外的程序写出 eb_and_long_only_summary.csv、"
             "post_2025_oos_2026_10/ 或 live_readiness_2026_10/。"
-        )
-        generator_en = (
+            f"业绩段使用 jkp_em/run_manifest.json 的 shrink_mean:rule，kappa={kappa}，"
+            f"不用 jkp_em_kappa240/run_manifest.json 的 kappa={other_kappa}。",
+            "EMFactorTiming still needs the missing generator for the extension tables, "
+            "and parameter selection on the evaluation sample has to stop. "
             "No program outside the tests writes eb_and_long_only_summary.csv, "
             "post_2025_oos_2026_10/, or live_readiness_2026_10/. "
+            f"The segment uses shrink_mean:rule with kappa={kappa} from jkp_em/run_manifest.json, "
+            f"not kappa={other_kappa} from jkp_em_kappa240/run_manifest.json.",
         )
-    else:
-        generator_zh = "扩展表已有生成程序。"
-        generator_en = "A generator for the extension tables is now committed. "
-    readme = (root / "README.md").read_text(encoding="utf-8")
-    if "chosen on these same 312 months" in readme:
-        sample_zh = "根 README 写明 κ 和混合权重是在这同一 312 个月上选出的。"
-        sample_en = "The root README says kappa and the blend were chosen on these same 312 months. "
-    else:
-        sample_zh = ""
-        sample_en = ""
-    em_action = _action(
-        "EMFactorTiming 需要补上扩展表的生成脚本，并停止在评价样本上选择参数。"
-        + generator_zh
-        + sample_zh
-        + f"业绩段使用 jkp_em/run_manifest.json 的 shrink_mean:rule，kappa={kappa}，"
-        + f"不用 jkp_em_kappa240/run_manifest.json 的 kappa={other_kappa}。",
-        "EMFactorTiming still needs the missing generator for the extension tables, "
-        "and parameter selection on the evaluation sample has to stop. "
-        + generator_en
-        + sample_en
-        + f"The segment uses shrink_mean:rule with kappa={kappa} from jkp_em/run_manifest.json, "
-        + f"not kappa={other_kappa} from jkp_em_kappa240/run_manifest.json.",
-    )
     monitor_action = _action(
         f"每日监控已归档，截至 {as_of}。是否恢复由 Shawn 决定。"
         "这不是 live：.enlightenment/signals/ 里没有信号文件。"
@@ -943,6 +1021,7 @@ def documents(root: Path) -> tuple[dict, dict]:
     as_of = max(dates)
     currency = _currency(root)
     segments = [
+        _walk_forward_segment(root, currency),
         _baseline_segment(root, currency),
         _extension_segment(root, currency, as_of),
     ]
@@ -977,17 +1056,34 @@ def documents(root: Path) -> tuple[dict, dict]:
         }
         if erratum is not None:
             crypto_milestone["date"] = _require_date(erratum.group(1), "cost erratum date")
+    em_status = (root / "EMFactorTiming" / "STATUS.md").read_text(encoding="utf-8")
+    walk_date = WALK_FORWARD_DATE_RE.search(em_status)
+    walk_ready = (root / "EMFactorTiming" / "reports" / "jkp_em" / "walk_forward_summary.csv").is_file()
+    if walk_ready:
+        if walk_date is None:
+            raise SystemExit("EM STATUS has no walk-forward selection date")
+        em_milestone = {
+            "id": "em-generation-script",
+            "title": _bilingual(
+                "新兴市场汇总表已有生成脚本，选参改为前推",
+                "Emerging-market summary generator added and selection moved to walk-forward",
+            ),
+            "status": "done",
+            "date": _require_date(walk_date.group(1), "walk-forward selection date"),
+        }
+    else:
+        em_milestone = {
+            "id": "em-generation-script",
+            "title": _bilingual(
+                "补上新兴市场扩展表生成脚本并停止样本内选参",
+                "Add the emerging-market extension generator and stop in-sample parameter selection",
+            ),
+            "status": "open",
+        }
     milestones.extend(
         [
             crypto_milestone,
-            {
-                "id": "em-generation-script",
-                "title": _bilingual(
-                    "补上新兴市场扩展表生成脚本并停止样本内选参",
-                    "Add the emerging-market extension generator and stop in-sample parameter selection",
-                ),
-                "status": "open",
-            },
+            em_milestone,
             {
                 "id": "daily-monitor",
                 "title": _bilingual(

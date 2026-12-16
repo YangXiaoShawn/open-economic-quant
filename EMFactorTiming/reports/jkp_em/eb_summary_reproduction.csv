@@ -1,0 +1,73 @@
+specification,column,published,rebuilt,abs_diff,status,note
+static_ew,r2_vs_hist_pct,0.0000,0,0,reproduced,
+static_ew,r2_vs_shrink_pct,-1.2025,-1.20254098918,4.09891824436e-05,reproduced,"Benchmark rows store the negative of the kappa=120 shrinkage R^2 against the own mean. hist_mean's own r2_vs_shrink in r2_oos.csv is -1.2171780542, which is a different cell and is not used."
+static_ew,cw_t_vs_hist,0.00,0,0,reproduced,
+static_ew,sharpe_gross,1.5053,1.50530172944,1.72944254762e-06,reproduced,
+static_ew,sharpe_net_20bp,1.4774,1.47738070781,1.929219165e-05,reproduced,
+static_ew,monthly_turnover,0.0182,0.0181772682599,2.27317400769e-05,reproduced,
+static_ew,max_dd_pct,-4.06,-4.05742405476,0.00257594523561,reproduced,
+static_ew,nw_t_net,5.85,5.85277581595,0.00277581594741,reproduced,
+hist_mean:rule,r2_vs_hist_pct,0.0000,0,0,reproduced,
+hist_mean:rule,r2_vs_shrink_pct,-1.2025,-1.20254098918,4.09891824436e-05,reproduced,"Benchmark rows store the negative of the kappa=120 shrinkage R^2 against the own mean. hist_mean's own r2_vs_shrink in r2_oos.csv is -1.2171780542, which is a different cell and is not used."
+hist_mean:rule,cw_t_vs_hist,0.00,0,0,reproduced,
+hist_mean:rule,sharpe_gross,1.5316,1.5316302557,3.02557029022e-05,reproduced,
+hist_mean:rule,sharpe_net_20bp,1.4127,1.41269425457,5.74542784304e-06,reproduced,
+hist_mean:rule,monthly_turnover,0.0726,0.0726009828662,9.82866210003e-07,reproduced,
+hist_mean:rule,max_dd_pct,-3.16,-3.16436251219,0.00436251219001,reproduced,
+hist_mean:rule,nw_t_net,6.81,6.81398721217,0.0039872121684,reproduced,
+shrink_mean:rule_kappa60,r2_vs_hist_pct,0.9759,0.975874199108,2.58008922154e-05,reproduced,
+shrink_mean:rule_kappa60,r2_vs_shrink_pct,-0.2267,,,not_rebuilt,"This run's own r2_vs_shrink is zero because its shrink_mean is its own benchmark. The published cell is a comparison with the kappa=120 forecast. The paired forecasts are not in the committed files, and the public dataset has no forecast panel. Rescaling the two r2_vs_hist figures as if they shared a denominator gives -0.2294257285. That rescaling is not used as the rebuilt cell."
+shrink_mean:rule_kappa60,cw_t_vs_hist,8.52,8.52441583082,0.00441583081578,reproduced,
+shrink_mean:rule_kappa60,sharpe_gross,1.8337,1.83374173474,4.17347377233e-05,reproduced,
+shrink_mean:rule_kappa60,sharpe_net_20bp,1.7315,1.73145118924,4.88107567431e-05,reproduced,
+shrink_mean:rule_kappa60,monthly_turnover,0.0648,0.0647930248477,6.97515230902e-06,reproduced,
+shrink_mean:rule_kappa60,max_dd_pct,-3.26,-3.25929509401,0.00070490598945,reproduced,
+shrink_mean:rule_kappa60,nw_t_net,8.19,8.19007372345,7.3723445059e-05,reproduced,
+shrink_mean:rule,r2_vs_hist_pct,1.2025,1.20254098918,4.09891824436e-05,reproduced,
+shrink_mean:rule,r2_vs_shrink_pct,0.0000,0,0,reproduced,"The baseline shrinkage forecast is the shrink benchmark, so this R^2 is zero."
+shrink_mean:rule,cw_t_vs_hist,9.05,9.04918107558,0.000818924418637,reproduced,
+shrink_mean:rule,sharpe_gross,1.9979,1.99785630174,4.36982563894e-05,reproduced,
+shrink_mean:rule,sharpe_net_20bp,1.9054,1.90540944601,9.44600809194e-06,reproduced,
+shrink_mean:rule,monthly_turnover,0.0606,0.0606443215178,4.43215178386e-05,reproduced,
+shrink_mean:rule,max_dd_pct,-3.43,-3.4309075632,0.000907563202268,reproduced,
+shrink_mean:rule,nw_t_net,8.77,8.76565457958,0.00434542042382,reproduced,
+shrink_mean:rule_kappa240,r2_vs_hist_pct,1.3564,1.35635826447,4.17355326945e-05,reproduced,
+shrink_mean:rule_kappa240,r2_vs_shrink_pct,0.1538,,,not_rebuilt,"This run's own r2_vs_shrink is zero because its shrink_mean is its own benchmark. The published cell is a comparison with the kappa=120 forecast. The paired forecasts are not in the committed files, and the public dataset has no forecast panel. Rescaling the two r2_vs_hist figures as if they shared a denominator gives 0.155689505403. That rescaling is not used as the rebuilt cell."
+shrink_mean:rule_kappa240,cw_t_vs_hist,9.62,9.6162394043,0.00376059570185,reproduced,
+shrink_mean:rule_kappa240,sharpe_gross,2.1325,2.13254139068,4.13906847694e-05,reproduced,
+shrink_mean:rule_kappa240,sharpe_net_20bp,2.0522,2.05218587056,1.41294441227e-05,reproduced,
+shrink_mean:rule_kappa240,monthly_turnover,0.0558,0.0558496960384,4.96960383654e-05,reproduced,
+shrink_mean:rule_kappa240,max_dd_pct,-3.60,-3.60084762401,0.000847624013359,reproduced,
+shrink_mean:rule_kappa240,nw_t_net,9.15,9.15095176734,0.000951767340201,reproduced,
+eb_shrink_mean:rule,r2_vs_hist_pct,1.2116,,,not_rebuilt,"No committed monthly path matches this row. A 36-month rolling or expanding choice among kappa 60, 120, and 240, scored by volatility, Sharpe, or mean, does not reproduce the published Sharpe, turnover, drawdown, and t-statistic together. Inverse-volatility weights on those three return series do not either. The committed eb_shrink_mean feature uses a continuous kappa clipped to [12, 600], not this discrete rule. The forecast panel that would identify the rule is not in the repository and is not in the public dataset."
+eb_shrink_mean:rule,r2_vs_shrink_pct,0.0091,,,not_rebuilt,"No committed monthly path matches this row. A 36-month rolling or expanding choice among kappa 60, 120, and 240, scored by volatility, Sharpe, or mean, does not reproduce the published Sharpe, turnover, drawdown, and t-statistic together. Inverse-volatility weights on those three return series do not either. The committed eb_shrink_mean feature uses a continuous kappa clipped to [12, 600], not this discrete rule. The forecast panel that would identify the rule is not in the repository and is not in the public dataset."
+eb_shrink_mean:rule,cw_t_vs_hist,9.09,,,not_rebuilt,"No committed monthly path matches this row. A 36-month rolling or expanding choice among kappa 60, 120, and 240, scored by volatility, Sharpe, or mean, does not reproduce the published Sharpe, turnover, drawdown, and t-statistic together. Inverse-volatility weights on those three return series do not either. The committed eb_shrink_mean feature uses a continuous kappa clipped to [12, 600], not this discrete rule. The forecast panel that would identify the rule is not in the repository and is not in the public dataset."
+eb_shrink_mean:rule,sharpe_gross,2.0113,,,not_rebuilt,"No committed monthly path matches this row. A 36-month rolling or expanding choice among kappa 60, 120, and 240, scored by volatility, Sharpe, or mean, does not reproduce the published Sharpe, turnover, drawdown, and t-statistic together. Inverse-volatility weights on those three return series do not either. The committed eb_shrink_mean feature uses a continuous kappa clipped to [12, 600], not this discrete rule. The forecast panel that would identify the rule is not in the repository and is not in the public dataset."
+eb_shrink_mean:rule,sharpe_net_20bp,1.9186,,,not_rebuilt,"No committed monthly path matches this row. A 36-month rolling or expanding choice among kappa 60, 120, and 240, scored by volatility, Sharpe, or mean, does not reproduce the published Sharpe, turnover, drawdown, and t-statistic together. Inverse-volatility weights on those three return series do not either. The committed eb_shrink_mean feature uses a continuous kappa clipped to [12, 600], not this discrete rule. The forecast panel that would identify the rule is not in the repository and is not in the public dataset."
+eb_shrink_mean:rule,monthly_turnover,0.0605,,,not_rebuilt,"No committed monthly path matches this row. A 36-month rolling or expanding choice among kappa 60, 120, and 240, scored by volatility, Sharpe, or mean, does not reproduce the published Sharpe, turnover, drawdown, and t-statistic together. Inverse-volatility weights on those three return series do not either. The committed eb_shrink_mean feature uses a continuous kappa clipped to [12, 600], not this discrete rule. The forecast panel that would identify the rule is not in the repository and is not in the public dataset."
+eb_shrink_mean:rule,max_dd_pct,-3.43,,,not_rebuilt,"No committed monthly path matches this row. A 36-month rolling or expanding choice among kappa 60, 120, and 240, scored by volatility, Sharpe, or mean, does not reproduce the published Sharpe, turnover, drawdown, and t-statistic together. Inverse-volatility weights on those three return series do not either. The committed eb_shrink_mean feature uses a continuous kappa clipped to [12, 600], not this discrete rule. The forecast panel that would identify the rule is not in the repository and is not in the public dataset."
+eb_shrink_mean:rule,nw_t_net,8.81,,,not_rebuilt,"No committed monthly path matches this row. A 36-month rolling or expanding choice among kappa 60, 120, and 240, scored by volatility, Sharpe, or mean, does not reproduce the published Sharpe, turnover, drawdown, and t-statistic together. Inverse-volatility weights on those three return series do not either. The committed eb_shrink_mean feature uses a continuous kappa clipped to [12, 600], not this discrete rule. The forecast panel that would identify the rule is not in the repository and is not in the public dataset."
+enet:pooled,r2_vs_hist_pct,1.1193,1.11926071106,3.92889370362e-05,reproduced,
+enet:pooled,r2_vs_shrink_pct,-0.0833,-0.0842939473882,0.000993947388225,gap,Taken from that run's r2_oos.csv. It is not overwritten with the published summary cell.
+enet:pooled,cw_t_vs_hist,8.83,8.83079165756,0.000791657558743,reproduced,
+enet:pooled,sharpe_gross,1.5145,1.51446750056,3.24994364875e-05,reproduced,
+enet:pooled,sharpe_net_20bp,0.8847,0.884677280435,2.2719564599e-05,reproduced,
+enet:pooled,monthly_turnover,0.5442,0.544184585356,1.54146439607e-05,reproduced,
+enet:pooled,max_dd_pct,-6.03,-6.03392499235,0.00392499234934,reproduced,
+enet:pooled,nw_t_net,4.35,4.35330666373,0.00330666373037,reproduced,
+gbrt_rs:own,r2_vs_hist_pct,1.1835,1.18346603839,3.39616070226e-05,reproduced,
+gbrt_rs:own,r2_vs_shrink_pct,-0.0191,-0.0193071269043,0.000207126904322,gap,Taken from that run's r2_oos.csv. It is not overwritten with the published summary cell.
+gbrt_rs:own,cw_t_vs_hist,9.45,9.45407283978,0.00407283978322,reproduced,
+gbrt_rs:own,sharpe_gross,2.0937,2.0937291154,2.91153991445e-05,reproduced,
+gbrt_rs:own,sharpe_net_20bp,1.7050,1.70496845835,3.15416487853e-05,reproduced,
+gbrt_rs:own,monthly_turnover,0.2436,0.243600167969,1.67969277015e-07,reproduced,
+gbrt_rs:own,max_dd_pct,-3.80,-3.79524676238,0.00475323761961,reproduced,
+gbrt_rs:own,nw_t_net,7.63,7.63247519101,0.00247519101228,reproduced,
+turnover_damped_blend:75_k240_25_gbrt_rs,r2_vs_hist_pct,1.3131,1.31313520795,3.52079487236e-05,reproduced,0.75/0.25 average of the two legs' r2_vs_hist. The same weights reproduce the published Sharpe from the monthly returns.
+turnover_damped_blend:75_k240_25_gbrt_rs,r2_vs_shrink_pct,0.1106,,,not_rebuilt,"The published blend cell equals a 0.75/0.25 average of the published component cells, but the kappa=240 component is not rebuilt from the R^2 files. The cell is left blank."
+turnover_damped_blend:75_k240_25_gbrt_rs,cw_t_vs_hist,9.58,9.57569776317,0.00430223683058,reproduced,0.75/0.25 average of the two legs' Clark-West statistics.
+turnover_damped_blend:75_k240_25_gbrt_rs,sharpe_gross,2.1719,2.17188729307,1.27069259985e-05,reproduced,
+turnover_damped_blend:75_k240_25_gbrt_rs,sharpe_net_20bp,2.0122,2.0121712603,2.87397030903e-05,reproduced,
+turnover_damped_blend:75_k240_25_gbrt_rs,monthly_turnover,0.1028,0.102787314021,1.26859789067e-05,reproduced,Turnover is the 0.75/0.25 average of the stored monthly turnovers. Position-level turnover of the mix is not in the committed files.
+turnover_damped_blend:75_k240_25_gbrt_rs,max_dd_pct,-3.64,-3.63977899909,0.000221000906332,reproduced,
+turnover_damped_blend:75_k240_25_gbrt_rs,nw_t_net,8.95,8.94852885829,0.00147114171267,reproduced,

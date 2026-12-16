@@ -105,12 +105,36 @@ Three caveats. The turnover-damped blend has the highest gross Sharpe but not th
 net Sharpe: at 20 bp it reaches 2.0122, below $\kappa = 240$ alone (2.0522), because it
 turns over 0.1028 a month against 0.0558. The blend's $\kappa = 240$ and its 75/25 weight
 were chosen after seeing these same 312 out-of-sample months, so differences between rows
-are in-sample model selection, not an out-of-sample test. And no committed script writes
-`reports/jkp_em/eb_and_long_only_summary.csv`, or the `reports/post_2025_oos_2026_10/` and
-`reports/live_readiness_2026_10/` tables used below and in the 2026-10 audit: the blend is
-not implemented in `src/`, and the committed `eb_shrink_mean` rule sets $\kappa_t$ from an
-expanding within/between-variance ratio clipped to [12, 600] (`src/emft/features.py`), not
-the "36m rolling inverse-vol adaptive kappa in {60,120,240}" described in that CSV.
+are in-sample model selection, not an out-of-sample test. The committed `eb_shrink_mean`
+rule sets $\kappa_t$ from an expanding within/between-variance ratio clipped to [12, 600]
+(`src/emft/features.py`), not the "36m rolling inverse-vol adaptive kappa in {60,120,240}"
+described in that CSV. That adaptive row was not reproduced: see `EMFactorTiming/STATUS.md`.
+`reports/post_2025_oos_2026_10/` and `reports/live_readiness_2026_10/` still have no generator.
+
+### Walk-forward selection (2003-01 to 2025-12, 276 months)
+
+`make rebuild-summary` writes `reports/jkp_em/eb_and_long_only_rebuilt.csv` and
+`reports/jkp_em/walk_forward_summary.csv` from the committed monthly returns and R^2 tables.
+The published CSV above is kept unchanged and labeled in-sample selection.
+
+The walk-forward rule uses only months before the decision, on an expanding window, after
+a 36-month burn-in. Kappa candidates are {60, 120, 240}. Blend-weight candidates are
+{1, 0.75, 0} on $\kappa=240$ versus `gbrt_rs:own`. The score is prior net Sharpe. On the
+joint candidate set the path uses $\kappa=240$ in 257 months and the published 0.75 blend
+in 19 months (2004-02 through 2005-06, 2009-06, and 2009-10). Kappa 60, kappa 120, and
+`gbrt_rs` alone are not chosen. Figures below are rounded from `walk_forward_summary.csv`.
+
+| Rule | Gross Sharpe | Net Sharpe (20 bp) | Turnover / mo | Max DD (%) | NW $t$ (net) |
+|---|---:|---:|---:|---:|---:|
+| Walk-forward joint | 2.1210 | 2.0415 | 0.0505 | -3.60 | 8.51 |
+| Fixed $\kappa=240$, same 276 months | 2.1288 | 2.0512 | 0.0489 | -3.60 | 8.59 |
+| Fixed 75/25 blend, same 276 months | 2.1582 | 2.0009 | 0.0957 | -3.64 | 8.35 |
+| Fixed $\kappa=120$, same 276 months | 1.9810 | 1.8934 | 0.0540 | -3.43 | 8.08 |
+
+The joint path's net Sharpe is below fixed $\kappa=240$ on the same months because of the
+19 blend months. The fixed blend still has the higher gross Sharpe and the lower net
+Sharpe. Switching books is not charged again: stored net returns already include 20 bp on
+the chosen book's own turnover, and position weights are not in the committed files.
 
 ### Post-2025 Out-of-Sample Extension Through Latest Trading Day (`2026-01` to `2026-10-21`, 10 Months / 202 Trading Days)
 
@@ -150,6 +174,7 @@ make run                          # main real-data run incl. neural net (~17 min
 make robustness                   # kappa, EW/VW, time-varying classification reruns + tables (~25 min)
 make extensions                   # real-time shrinkage and U.S. state-variable runs + table (~20 min)
 make tables                       # paper/tables/*.tex and the figure from reports/jkp_em
+make rebuild-summary              # rebuild the 312-month comparison and the walk-forward table
 make paper                        # pdflatex; or: .tools/tectonic -X compile paper/draft.tex
 ```
 

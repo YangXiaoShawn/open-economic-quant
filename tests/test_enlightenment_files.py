@@ -230,9 +230,35 @@ class TestEnlightenmentFiles(unittest.TestCase):
         segments = self.performance["segments"]
         self.assertEqual(
             [item["strategy_id"] for item in segments],
-            ["em-factor-timing", "em-factor-timing", "crypto-factors"],
+            ["em-factor-timing", "em-factor-timing", "em-factor-timing", "crypto-factors"],
         )
-        self.assertEqual([item["kind"] for item in segments], ["backtest", "backtest", "backtest"])
+        self.assertEqual(
+            [item["kind"] for item in segments],
+            ["backtest", "backtest", "backtest", "backtest"],
+        )
+        walk = _row(
+            ROOT / "EMFactorTiming" / "reports" / "jkp_em" / "walk_forward_summary.csv",
+            "specification",
+            "walk_forward_joint",
+        )
+        primary = segments[0]
+        self.assertEqual(primary["interval"]["start"], walk["window_start"] + "-01")
+        self.assertEqual(primary["interval"]["end"], "2025-12-31")
+        self.assertEqual(walk["window_end"], "2025-12")
+        self.assertEqual(walk["selection"], "walk-forward")
+        primary_metrics = primary["metrics"]
+        self.assertEqual(primary_metrics["annualized_return"], float(walk["mean_ann_pct"]) / 100)
+        self.assertEqual(primary_metrics["volatility"], float(walk["vol_ann_pct"]) / 100)
+        self.assertEqual(primary_metrics["sharpe"], float(walk["sharpe_net"]))
+        self.assertEqual(primary_metrics["max_drawdown"], float(walk["max_dd_pct"]) / 100)
+        self.assertEqual(primary_metrics["turnover"], 0.5 * float(walk["turnover_monthly"]) * 12)
+        self.assertEqual(primary_metrics["risk_free_rate"], 0.0)
+        self.assertIn("in-sample selection", primary["data_source"])
+        self.assertIn("walk-forward", primary["data_source"])
+        self.assertEqual(
+            primary["nav_ref"],
+            "hf://datasets/ShawnChamberlain/open-economic-quant-nav/em-factor-timing/walk-forward/nav.csv",
+        )
         self.assertTrue(all("published_on" not in item for item in segments))
         portfolio = _row(
             ROOT / "EMFactorTiming" / "reports" / "jkp_em" / "portfolios.csv",
@@ -254,7 +280,7 @@ class TestEnlightenmentFiles(unittest.TestCase):
                 for row in csv.DictReader(handle)
                 if row["strategy"] == "shrink_mean:rule"
             )
-        baseline = segments[0]
+        baseline = segments[1]
         self.assertEqual(baseline["interval"], {"start": months[0] + "-01", "end": "2025-12-31"})
         self.assertEqual(months[0], "2000-01")
         self.assertEqual(months[-1], "2025-12")
@@ -291,7 +317,7 @@ class TestEnlightenmentFiles(unittest.TestCase):
             "strategy",
             "shrink_mean:rule",
         )
-        extension = segments[1]
+        extension = segments[2]
         self.assertEqual(extension["interval"]["start"], heading.group(1) + "-01")
         self.assertEqual(extension["interval"]["end"], heading.group(2))
         self.assertEqual(heading.group(2), "2026-10-21")
@@ -318,7 +344,7 @@ class TestEnlightenmentFiles(unittest.TestCase):
         self.assertEqual(self.performance["public_fields"], writer.PUBLIC_FIELDS)
         for segment in segments:
             self.assertEqual(segment["public_fields"], writer.PUBLIC_FIELDS)
-        crypto = segments[2]
+        crypto = segments[3]
         corrected = _row(
             ROOT / "CryptoFactors" / "reports" / "corrected_cost" / "factor_transfer_corrected.csv",
             "factor",
@@ -362,8 +388,11 @@ class TestEnlightenmentFiles(unittest.TestCase):
         daily = next(item for item in self.progress["milestones"] if item["id"] == "daily-monitor")
         self.assertEqual(daily["status"], "open")
         self.assertEqual(daily["date"], "2026-10-28")
+        em_milestone = next(item for item in self.progress["milestones"] if item["id"] == "em-generation-script")
+        self.assertEqual(em_milestone["status"], "done")
+        self.assertEqual(em_milestone["date"], "2026-12-16")
         done = [item["id"] for item in self.progress["milestones"] if item["status"] == "done"]
-        self.assertEqual(len(done), 9)
+        self.assertEqual(len(done), 10)
 
     def test_writer_does_not_read_the_clock_or_credential_files(self) -> None:
         source = (ROOT / "tools" / "write_enlightenment.py").read_text(encoding="utf-8")

@@ -249,7 +249,7 @@
     },
     "EMFactorTiming": {
       "project": "em-factor-timing",
-      "file_count": 98,
+      "file_count": 103,
       "files": [
         {
           "path": "data/fixtures/sample_em_factors.csv",
@@ -307,9 +307,24 @@
           "sha256": "9d1432c4d009e7e54f738c8d549c4ea953b0c3ab8e7d64ccfbccf328fe868714"
         },
         {
+          "path": "reports/jkp_em/eb_and_long_only_rebuilt.csv",
+          "size_bytes": 2107,
+          "sha256": "1b81c8a0bf1824aa830c8e55397aca9f072d2eaa7a5fe0c57afb3852b4e397fe"
+        },
+        {
           "path": "reports/jkp_em/eb_and_long_only_summary.csv",
           "size_bytes": 1447,
           "sha256": "de6fa5b85fdfeee50365e2e3487938f51bb872e353057d8e9fe1092ce1a71f42"
+        },
+        {
+          "path": "reports/jkp_em/eb_summary_max_abs_diff.csv",
+          "size_bytes": 174,
+          "sha256": "aec47c5f2f606e8e7e93a569a8c0df43b6a57fc1c22369eae0907dbc05470618"
+        },
+        {
+          "path": "reports/jkp_em/eb_summary_reproduction.csv",
+          "size_bytes": 11739,
+          "sha256": "4846c382def9f6a64e16fff6683b7ca082f02b9e5f2cda8af6d054baad2629e1"
         },
         {
           "path": "reports/jkp_em/forecast_slopes.csv",
@@ -345,6 +360,16 @@
           "path": "reports/jkp_em/transfer_by_country_enet.csv",
           "size_bytes": 2194,
           "sha256": "36fe22c02039fcfb631a6a17b9620a4d3b2b527c3bbed47f4a06fb38b57eddbb"
+        },
+        {
+          "path": "reports/jkp_em/walk_forward_monthly.csv",
+          "size_bytes": 88051,
+          "sha256": "5504cfbb12c4666cc0b21bd33ba5542a47637fd892dead97d487943d481b6211"
+        },
+        {
+          "path": "reports/jkp_em/walk_forward_summary.csv",
+          "size_bytes": 3180,
+          "sha256": "974be11bfca2e993bd5e25ec01ed0d0d7d981ef9b30fcbafe60181da605ed3cc"
         },
         {
           "path": "reports/jkp_em_ew/coverage.csv",
