@@ -20,6 +20,9 @@ dependencies = [
   "pandas>=2.1",
   "pyarrow>=15.0",
   "scipy>=1.11",
+  # Root contract tests validate the integrator files with jsonschema.
+  # The monorepo CI job installs this project, then runs those tests.
+  "jsonschema>=4.18",
 ]
 
 [project.optional-dependencies]
