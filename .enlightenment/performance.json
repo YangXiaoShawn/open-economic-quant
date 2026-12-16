@@ -92,6 +92,51 @@
         "benchmark",
         "costs"
       ]
+    },
+    {
+      "strategy_id": "crypto-factors",
+      "kind": "backtest",
+      "label": {
+        "zh": "加密资产资金费率多空，修正后单边 5 bp，2024-06-02 至 2026-05-30",
+        "en": "Crypto funding-rate long-short at the corrected 5 bp per side, 2024-06-02 through 2026-05-30"
+      },
+      "interval": {
+        "start": "2024-06-02",
+        "end": "2026-05-30"
+      },
+      "benchmark": {
+        "symbol": "CASH",
+        "name": {
+          "zh": "现金，无风险利率为 0",
+          "en": "Cash, risk-free rate 0"
+        }
+      },
+      "costs": {
+        "model": "stated_bps",
+        "commission_bps": 5.0,
+        "slippage_bps": 0,
+        "stamp_duty_bps": 0
+      },
+      "metrics": {
+        "annualized_return": 0.4707080638846568,
+        "volatility": 0.4065005990199219,
+        "sharpe": 1.157951710328447,
+        "risk_free_rate": 0.0,
+        "max_drawdown": -0.2912030939974627,
+        "turnover": 138.47939560439562
+      },
+      "nav_ref": "hf://datasets/ShawnChamberlain/open-economic-quant-nav/crypto-factors/backtest/nav.csv",
+      "data_source": "来源 CryptoFactors/reports/corrected_cost/factor_transfer_corrected.csv 的 Funding rate 行。这一行是预先指定的头条因子，不是修正后夏普最高的一行。 This row is the pre-specified headline, not the row with the highest corrected Sharpe. 该文件里修正后夏普最高的是 Low-price range，sharpe=1.5150713673。annualized_return = ann_return，volatility = volatility，sharpe = sharpe，max_drawdown = max_drawdown，都取修正后的列。backtest.metrics 的夏普是几何年化收益除以总体标准差乘以每年期数的平方根，没有减去无风险利率，所以 risk_free_rate = 0。表中 turnover 是两腿成交名义之和的日均值 0.7587912088，不是单边。schema 要年化单边换手，因此 turnover = 0.5 * 该列 * 365。同一行 sharpe_old_cost=1.4173681049，sharpe_published=1.42。commission_bps 取 backtest.py 的 COST_BPS=5。slippage_bps 与 stamp_duty_bps 为 0，因为这次重跑没有分开列示滑点和印花税。区间是该行 first_return_day 2024-06-02 至 last_return_day 2026-05-30，即记账收益日。USDT 保证金的账面按 USD 记录。已锁定的 reports/factor_transfer_summary.csv 保持发表时的数字，不作为本段来源。785 天叠加层、OKX 复现、发布后月份和 funding 计提分解没有用这张修正表重跑。nav_ref 是预定位置 hf://datasets/ShawnChamberlain/open-economic-quant-nav/crypto-factors/backtest/nav.csv。净值尚未上传。 This nav_ref is reserved. The NAV object is not uploaded yet.",
+      "currency": "USD",
+      "public_fields": [
+        "annualized_return",
+        "volatility",
+        "sharpe",
+        "max_drawdown",
+        "turnover",
+        "benchmark",
+        "costs"
+      ]
     }
   ],
   "public_fields": [

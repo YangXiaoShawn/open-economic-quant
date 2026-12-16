@@ -17,6 +17,7 @@ import json
 import math
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 
@@ -60,6 +61,10 @@ HEADING_RE = re.compile(r"\((\d{4}-\d{2}) to (\d{4}-\d{2}-\d{2})\)")
 COST_RE = re.compile(r"portfolios_2026\.csv[\s\S]{0,800}?(\d+(?:\.\d+)?) bp cost")
 CURRENCY_RE = re.compile(r"excess returns in ([A-Z]{3,5})\b")
 ERRATUM_DATE_RE = re.compile(r"Cost erratum \((20\d{2}-\d{2}-\d{2})\)")
+RERUN_DATE_RE = re.compile(r"Cost correction rerun \((20\d{2}-\d{2}-\d{2})\)")
+COST_BPS_RE = re.compile(r"^COST_BPS\s*=\s*(\d+(?:\.\d+)?)", re.M)
+ANN_RE = re.compile(r"^ANN\s*=\s*(\d+)", re.M)
+CRYPTO_HEADLINE = "Funding rate"
 MONTH_LENGTHS = (0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
 CRYPTO_HEADER_GROUPS = (
     ("ann_ret", "ann_return", "annualized"),
@@ -448,6 +453,7 @@ def _segment(
     nav_ref: str,
     data_source: str,
     currency: str,
+    benchmark: dict | None = None,
 ) -> dict:
     if start > end:
         raise SystemExit(f"{strategy_id} interval {start} is after {end}")
@@ -457,15 +463,17 @@ def _segment(
         raise SystemExit(f"{strategy_id} cost model is not stated_bps")
     if max(costs["commission_bps"], costs["slippage_bps"], costs["stamp_duty_bps"]) <= 0:
         raise SystemExit(f"{strategy_id} has no positive stated cost")
+    if benchmark is None:
+        benchmark = {
+            "symbol": "static_ew",
+            "name": _bilingual("静态等权因子组合", "Static equal-weight factor portfolio"),
+        }
     return {
         "strategy_id": strategy_id,
         "kind": kind,
         "label": label,
         "interval": {"start": start, "end": end},
-        "benchmark": {
-            "symbol": "static_ew",
-            "name": _bilingual("静态等权因子组合", "Static equal-weight factor portfolio"),
-        },
+        "benchmark": benchmark,
         "costs": costs,
         "metrics": metrics,
         "nav_ref": nav_ref,
@@ -484,9 +492,9 @@ def _cost_bundle(bps: float) -> dict:
     }
 
 
-def _nav_ref(segment_slug: str) -> str:
+def _nav_ref(segment_slug: str, strategy_id: str = "em-factor-timing") -> str:
     return (
-        f"hf://datasets/{NAV_OWNER}/{NAV_DATASET}/em-factor-timing/{segment_slug}/nav.csv"
+        f"hf://datasets/{NAV_OWNER}/{NAV_DATASET}/{strategy_id}/{segment_slug}/nav.csv"
     )
 
 
@@ -632,6 +640,119 @@ def _extension_segment(root: Path, currency: str, as_of: str) -> dict:
     )
 
 
+def _corrected_factor_table(root: Path) -> Path | None:
+    path = root / "CryptoFactors" / "reports" / "corrected_cost" / "factor_transfer_corrected.csv"
+    return path if path.is_file() else None
+
+
+def _crypto_cost_and_periods(root: Path) -> tuple[float, int]:
+    text = (root / "CryptoFactors" / "src" / "crypto_factors" / "backtest.py").read_text(encoding="utf-8")
+    cost = COST_BPS_RE.search(text)
+    periods = ANN_RE.search(text)
+    if cost is None or periods is None:
+        raise SystemExit("backtest.py does not state COST_BPS and ANN")
+    required = (
+        "(1 + cum) ** (ANN / len(r)) - 1",
+        "r.std() * np.sqrt(ANN)",
+        "sharpe = ann_ret / ann_vol",
+    )
+    if any(snippet not in text for snippet in required):
+        raise SystemExit("backtest.metrics formulas changed; refusing to write the crypto segment")
+    return _finite(cost.group(1), "COST_BPS"), int(periods.group(1))
+
+
+def _factor_rows(path: Path) -> list[dict[str, str]]:
+    with path.open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    if not rows:
+        raise SystemExit(f"{path.name} has no rows")
+    return rows
+
+
+def _crypto_segment(root: Path, currency: str) -> dict | None:
+    """One backtest segment from the corrected funding-rate row.
+
+    The row is the pre-specified headline. It is not chosen by taking the
+    maximum corrected Sharpe in the file.
+    """
+    path = _corrected_factor_table(root)
+    if path is None:
+        return None
+    cost, periods = _crypto_cost_and_periods(root)
+    rows = _factor_rows(path)
+    matches = [row for row in rows if row.get("factor") == CRYPTO_HEADLINE]
+    if len(matches) != 1:
+        raise SystemExit(f"{path.name} has {len(matches)} {CRYPTO_HEADLINE} rows")
+    funding = matches[0]
+    required = (
+        "ann_return",
+        "volatility",
+        "sharpe",
+        "max_drawdown",
+        "turnover",
+        "first_return_day",
+        "last_return_day",
+        "sharpe_old_cost",
+        "sharpe_published",
+    )
+    missing = [name for name in required if name not in funding]
+    if missing:
+        raise SystemExit(f"{path.name} is missing {', '.join(missing)}")
+    best = max(rows, key=lambda row: _finite(row["sharpe"], "sharpe"))
+    start = _require_date(funding["first_return_day"], "funding start")
+    end = _require_date(funding["last_return_day"], "funding end")
+    traded = _finite(funding["turnover"], "turnover")
+    old = _finite(funding["sharpe_old_cost"], "sharpe_old_cost")
+    best_sharpe = _finite(best["sharpe"], "best sharpe")
+    ref = _nav_ref("backtest", "crypto-factors")
+    source = (
+        f"来源 {_rel(root, path)} 的 {CRYPTO_HEADLINE} 行。"
+        "这一行是预先指定的头条因子，不是修正后夏普最高的一行。 "
+        "This row is the pre-specified headline, not the row with the highest corrected Sharpe. "
+        f"该文件里修正后夏普最高的是 {best['factor']}，sharpe={_plain(best_sharpe)}。"
+        "annualized_return = ann_return，volatility = volatility，sharpe = sharpe，"
+        "max_drawdown = max_drawdown，都取修正后的列。"
+        "backtest.metrics 的夏普是几何年化收益除以总体标准差乘以每年期数的平方根，"
+        "没有减去无风险利率，所以 risk_free_rate = 0。"
+        f"表中 turnover 是两腿成交名义之和的日均值 {_plain(traded)}，不是单边。"
+        f"schema 要年化单边换手，因此 turnover = 0.5 * 该列 * {periods}。"
+        f"同一行 sharpe_old_cost={_plain(old)}，sharpe_published={funding['sharpe_published']}。"
+        f"commission_bps 取 backtest.py 的 COST_BPS={_plain(cost)}。"
+        "slippage_bps 与 stamp_duty_bps 为 0，因为这次重跑没有分开列示滑点和印花税。"
+        f"区间是该行 first_return_day {start} 至 last_return_day {end}，即记账收益日。"
+        f"USDT 保证金的账面按 {currency} 记录。"
+        "已锁定的 reports/factor_transfer_summary.csv 保持发表时的数字，不作为本段来源。"
+        "785 天叠加层、OKX 复现、发布后月份和 funding 计提分解没有用这张修正表重跑。"
+        + _pending_nav(ref)
+    )
+    return _segment(
+        "crypto-factors",
+        "backtest",
+        _bilingual(
+            f"加密资产资金费率多空，修正后单边 {_plain(cost)} bp，{start} 至 {end}",
+            f"Crypto funding-rate long-short at the corrected {_plain(cost)} bp per side, {start} through {end}",
+        ),
+        start,
+        end,
+        _cost_bundle(cost),
+        {
+            "annualized_return": _finite(funding["ann_return"], "ann_return"),
+            "volatility": _finite(funding["volatility"], "volatility"),
+            "sharpe": _finite(funding["sharpe"], "sharpe"),
+            "risk_free_rate": 0.0,
+            "max_drawdown": _finite(funding["max_drawdown"], "max_drawdown"),
+            "turnover": 0.5 * traded * periods,
+        },
+        ref,
+        source,
+        currency,
+        benchmark={
+            "symbol": "CASH",
+            "name": _bilingual("现金，无风险利率为 0", "Cash, risk-free rate 0"),
+        },
+    )
+
+
 def _currency(root: Path) -> str:
     readme = (root / "EMFactorTiming" / "README.md").read_text(encoding="utf-8")
     match = CURRENCY_RE.search(readme)
@@ -726,28 +847,31 @@ def _actions(
         f"as_of and data_as_of are the latest data date in the result files, {as_of}, not the generation date. "
         f"stage={STAGE}."
     )
-    if crypto_metrics_complete(root):
-        crypto_zh = (
-            "已有表头同时包含年化收益、波动、夏普、最大回撤和换手，"
-            "但在重跑之前仍不写业绩段，也不改已发表数字。"
-        )
-        crypto_en = (
-            "A committed header now contains annualized return, volatility, Sharpe, max drawdown, and turnover together. "
-            "No performance segment is written until the rerun, and the published numbers stay unchanged."
+    if _corrected_factor_table(root) is not None:
+        crypto_action = _action(
+            "CryptoFactors 发表窗口的多空表已按两腿成交名义上的单边成本重跑。"
+            "业绩段使用修正后的 Funding rate 行，不是修正后夏普最高的一行。"
+            "已锁定的 factor_transfer_summary.csv 保持原样。"
+            "叠加层、OKX、发布后月份和 funding 计提分解没有重跑。",
+            "The CryptoFactors publication-window long-short table has been rerun "
+            "with the per-side cost on the traded notional of both legs. "
+            "The performance segment uses the corrected Funding rate row, not the row with the highest corrected Sharpe. "
+            "The locked factor_transfer_summary.csv is unchanged. "
+            "Overlays, the OKX check, the post-publication months, and the funding-accrual split were not rerun.",
         )
     else:
-        crypto_zh = "已提交的结果里没有同一行同时给出年化收益、波动、夏普、最大回撤和换手，所以不写业绩段，也不补数字。"
+        crypto_zh = "已提交的结果里没有修正后的多空表，所以不写业绩段，也不补数字。成本勘误待重跑。"
         crypto_en = (
-            "No committed row contains annualized return, volatility, Sharpe, max drawdown, and turnover together, "
-            "so no performance segment is written and no figure is filled in."
+            "No corrected long-short table is committed, so no performance segment is written and no figure is filled in. "
+            "The cost erratum is waiting for that rerun."
         )
-    crypto_action = _action(
-        "CryptoFactors 要按修正后的单边成本重跑已发表的多空表和叠加表。已发表数字保持原样。成本勘误待重跑。"
-        + crypto_zh,
-        "Rerun the published CryptoFactors long-short and overlay tables with the corrected per-side cost. "
-        "The published numbers stay as committed. The cost erratum is waiting for that rerun. "
-        + crypto_en,
-    )
+        crypto_action = _action(
+            "CryptoFactors 要按修正后的单边成本重跑已发表的多空表和叠加表。已发表数字保持原样。"
+            + crypto_zh,
+            "Rerun the published CryptoFactors long-short and overlay tables with the corrected per-side cost. "
+            "The published numbers stay as committed. "
+            + crypto_en,
+        )
     manifest = _load_json(root / "EMFactorTiming" / "reports" / "jkp_em" / "run_manifest.json")
     other = _load_json(root / "EMFactorTiming" / "reports" / "jkp_em_kappa240" / "run_manifest.json")
     kappa = _plain(_finite(manifest["kappa"], "kappa"))
@@ -822,19 +946,37 @@ def documents(root: Path) -> tuple[dict, dict]:
         _baseline_segment(root, currency),
         _extension_segment(root, currency, as_of),
     ]
+    crypto_segment = _crypto_segment(root, currency)
+    if crypto_segment is not None:
+        segments.append(crypto_segment)
     status_metrics, milestones, site_counts = _status_metrics(root, projects)
     status = (root / "CryptoFactors" / "STATUS.md").read_text(encoding="utf-8")
     erratum = ERRATUM_DATE_RE.search(status)
-    crypto_milestone = {
-        "id": "crypto-cost-rerun",
-        "title": _bilingual(
-            "加密资产成本勘误待重跑",
-            "Rerun crypto tables after the cost correction",
-        ),
-        "status": "open",
-    }
-    if erratum is not None:
-        crypto_milestone["date"] = _require_date(erratum.group(1), "cost erratum date")
+    rerun = RERUN_DATE_RE.search(status)
+    if crypto_segment is not None:
+        crypto_milestone = {
+            "id": "crypto-cost-rerun",
+            "title": _bilingual(
+                "加密资产多空表已按修正成本重跑",
+                "Crypto long-short tables rerun at the corrected cost",
+            ),
+            "status": "done",
+        }
+        if rerun is not None:
+            crypto_milestone["date"] = _require_date(rerun.group(1), "cost correction rerun date")
+        elif erratum is not None:
+            crypto_milestone["date"] = _require_date(erratum.group(1), "cost erratum date")
+    else:
+        crypto_milestone = {
+            "id": "crypto-cost-rerun",
+            "title": _bilingual(
+                "加密资产成本勘误待重跑",
+                "Rerun crypto tables after the cost correction",
+            ),
+            "status": "open",
+        }
+        if erratum is not None:
+            crypto_milestone["date"] = _require_date(erratum.group(1), "cost erratum date")
     milestones.extend(
         [
             crypto_milestone,
@@ -982,9 +1124,38 @@ def write_documents(root: Path) -> list[str]:
     return written
 
 
-def main() -> None:
-    write_documents(repo_root())
+def check_documents(root: Path) -> int:
+    """Validate the generator output and require the committed files to match it."""
+    progress, performance = documents(root)
+    validate(root, progress, performance)
+    mismatches = []
+    for name, payload in (
+        ("progress.json", progress),
+        ("performance.json", performance),
+    ):
+        path = root / ".enlightenment" / name
+        expected = render(payload)
+        if not path.is_file() or path.read_text(encoding="utf-8") != expected:
+            mismatches.append(name)
+    if mismatches:
+        print("check failed: " + ", ".join(mismatches))
+        return 1
+    print("check passed")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Write the integrator progress and performance files.")
+    parser.add_argument("--check", action="store_true", help="Validate and require the committed files to match.")
+    args = parser.parse_args(argv)
+    root = repo_root()
+    if args.check:
+        return check_documents(root)
+    write_documents(root)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

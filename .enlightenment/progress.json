@@ -253,16 +253,16 @@
         "en": "Equity Microstructure Factors in Crypto: Funding Rates and Positioning"
       },
       "status": "done",
-      "date": "2026-10-28"
+      "date": "2026-12-16"
     },
     {
       "id": "crypto-cost-rerun",
       "title": {
-        "zh": "加密资产成本勘误待重跑",
-        "en": "Rerun crypto tables after the cost correction"
+        "zh": "加密资产多空表已按修正成本重跑",
+        "en": "Crypto long-short tables rerun at the corrected cost"
       },
-      "status": "open",
-      "date": "2026-10-26"
+      "status": "done",
+      "date": "2026-12-16"
     },
     {
       "id": "em-generation-script",
@@ -291,8 +291,8 @@
     },
     {
       "text": {
-        "zh": "CryptoFactors 要按修正后的单边成本重跑已发表的多空表和叠加表。已发表数字保持原样。成本勘误待重跑。已提交的结果里没有同一行同时给出年化收益、波动、夏普、最大回撤和换手，所以不写业绩段，也不补数字。",
-        "en": "Rerun the published CryptoFactors long-short and overlay tables with the corrected per-side cost. The published numbers stay as committed. The cost erratum is waiting for that rerun. No committed row contains annualized return, volatility, Sharpe, max drawdown, and turnover together, so no performance segment is written and no figure is filled in."
+        "zh": "CryptoFactors 发表窗口的多空表已按两腿成交名义上的单边成本重跑。业绩段使用修正后的 Funding rate 行，不是修正后夏普最高的一行。已锁定的 factor_transfer_summary.csv 保持原样。叠加层、OKX、发布后月份和 funding 计提分解没有重跑。",
+        "en": "The CryptoFactors publication-window long-short table has been rerun with the per-side cost on the traded notional of both legs. The performance segment uses the corrected Funding rate row, not the row with the highest corrected Sharpe. The locked factor_transfer_summary.csv is unchanged. Overlays, the OKX check, the post-publication months, and the funding-accrual split were not rerun."
       }
     },
     {

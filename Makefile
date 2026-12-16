@@ -18,6 +18,7 @@ test-factors:
 	$(PY) CryptoFactors/tests/test_published_results.py
 	$(PY) CryptoFactors/tests/test_factor_fixtures.py
 	$(PY) CryptoFactors/tests/test_postpub_windows.py
+	$(PY) CryptoFactors/tests/test_corrected_cost_rerun.py
 
 test-contracts:
 	$(PY) tests/test_monorepo_contracts.py

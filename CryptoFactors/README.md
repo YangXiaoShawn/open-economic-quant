@@ -5,12 +5,14 @@ China A-shares (Kaiyuan Securities, *Market Microstructure Research*, reports 1�
 over to crypto, where minute bars, taker-side order flow and perpetual-futures data are
 free?
 
-**Answer, in one line.** The data wall disappears, but most factors do not travel. The
-signals that held up are the ones A-shares do not have — the perpetual **funding rate**
-and **retail positioning** — plus a low-price **range** factor, and they pay only in a
-market-neutral form (spot long basket, perpetual index short). After publication the
-combination returned +4.6% in June 2026, −6.9% in July and −4.0% in August (−6.5% over
-the three months), so it has not made money out of sample so far.
+**Answer, in one line.** The data wall disappears, but most factors do not travel. After
+charging the stated 5 bp on the traded notional of both legs, low-price **range**
+(Sharpe +1.52), the perpetual **funding rate** (+1.16), and **retail positioning**
+(+1.18 on the series this panel actually reproduces; the printed +1.39 was not recovered)
+stay positive over the publication window. Ideal reversal (+0.25 printed) turns negative
+(−0.15). The published market-neutral composite was not rebuilt on these sleeves. After
+publication that frozen composite returned +4.6% in June 2026, −6.9% in July and −4.0%
+in August (−6.5% over the three months), so it has not made money out of sample so far.
 
 Evidence grade: **backtest and out-of-sample backtest** (association). Nothing here is
 live trading or investment advice.
@@ -25,7 +27,9 @@ live trading or investment advice.
 | Panel | 105 coins × 730 days, 2024-06 to 2026-05 (extended to 873 days, through 2026-10-21, in the updates) |
 
 Raw data are not in this repository; `binance_pipeline.py`, `perp_pipeline.py`,
-`fetch_okx.py` and `update_data.py` download them.
+`fetch_okx.py` and `update_data.py` download them. The corrected-cost rerun reads
+a local snapshot of the Hugging Face dataset
+`ShawnChamberlain/open-economic-quant-crypto-factors`. That snapshot is gitignored.
 
 **Backtest conventions.** Daily cross-sectional quintile long–short, stated cost 5 bp per
 side; about five names per leg in the large-coin pool; 365-day annualization. Positions
@@ -33,37 +37,51 @@ are filled at the same daily close (00:00 UTC) that completes the signal, with n
 execution lag. Robustness checks: two-halves split, parameter sensitivity, rolling
 windows and the OKX cross-exchange replication.
 
-> **Cost erratum (2026-10-26).** Every long–short figure in this README, `README_zh.md`
-> and the dated reports was computed with a formula that charged the *average* of the
-> two legs' turnover instead of their sum, i.e. about **2.5 bp per side, not the stated
-> 5 bp**. The composite overlays in the v2.0 section were also charged nothing for
-> re-weighting. The code now charges 5 bp per side on the traded notional of both legs
-> and of the overlays (`src/crypto_factors/costs.py`, `tests/test_cost_accounting.py`).
-> The factor tables have **not** been regenerated: that needs the raw Binance panels,
-> which are not in this repository or in the public Hugging Face dataset (it holds only
-> the aggregated `data/results/` tables). Until then, read the long–short Sharpe ratios
-> below as upper bounds. Long-only lines and the weekly spot basket of the deliverable
-> composite were charged correctly.
+> **Cost erratum (2026-10-26), rerun on 2026-12-16.** The 2026-06-19 long–short books
+> charged the stated cost on the *average* of the two legs' turnover instead of their
+> sum, i.e. about **2.5 bp per side, not the stated 5 bp**. The code now charges 5 bp
+> per side on the traded notional of both legs and of the overlays
+> (`src/crypto_factors/costs.py`, `tests/test_cost_accounting.py`). The publication
+> window (features through 2026-05-31, last booked return 2026-05-30) has been rebuilt.
+> The generated comparison is
+> [`reports/corrected_cost/factor_transfer_corrected.csv`](reports/corrected_cost/factor_transfer_corrected.csv).
+> Cell-level before/after figures, including the retail numbers this panel does not
+> recover, are in [`STATUS.md`](STATUS.md). `reports/factor_transfer_summary.csv` is the
+> locked published file and is unchanged.
+>
+> Still on the old long–short books, and still upper bounds where they stack overlays
+> on those books: the 785-day composite, the figures, the OKX replication, the
+> funding-accrual split, and the post-publication month tables. The snapshot used for
+> this rerun ends on 2026-08-15, so those later months were not rebuilt. Long-only
+> lines and the weekly spot basket were already charged on traded notional and were
+> not regenerated.
 
-## Results (report of 2026-06-19, data through 2026-05-31; long–short costs under-charged, see erratum)
+## Results (publication window through 2026-05-31, corrected 5 bp on both legs)
 
-| Factor | Type | 730-day Sharpe | Out-of-sample checks | Verdict |
-|---|---|---|---|---|
-| Funding rate | perpetual | +1.42 | both halves positive; parameter-stable; 91% of rolling windows positive; same sign on OKX | strongest |
-| Retail long/short ratio | perpetual | +1.39 | both halves positive; parameter-stable | robust |
-| Low-price range | price | +1.63 | both halves positive; most parameter-stable; same sign on OKX | robust (bear-market defensive) |
-| Large taker buys | order flow | +0.73 | both halves positive, parameter-fragile | low confidence |
-| "Ideal" reversal | price | +0.25 | both halves positive, parameter-fragile | low confidence |
-| Cross-sectional momentum | price | −0.38 | both halves negative | does not transfer |
+Sharpes below are the corrected column, rounded to two decimals. The old-cost rerun
+matches the printed two-decimal Sharpe except where `STATUS.md` says it does not.
+The N/q parameter sweep and the OKX check were not rerun, so those two checks below
+are still the pre-correction findings.
+
+| Factor | Type | Corrected Sharpe | Printed | What the rerun changes |
+|---|---|---:|---:|---|
+| Low-price range | price | +1.52 | +1.63 | highest corrected Sharpe; both halves still positive; second half still dominates |
+| Retail long/short ratio | perpetual | +1.18 | +1.39 | printed +1.39, NAV 1.70, and H2 +1.18 were not recovered; this is the correction applied to the reproduced +1.28 series, and both halves stay positive |
+| Funding rate | perpetual | +1.16 | +1.42 | both halves positive; rolling positive share 91% → 84%; positive on all three pools; not the highest Sharpe |
+| Large taker buys | order flow | +0.36 | +0.73 | first half +0.28 → −0.01; mid pool +0.10 → −0.28 |
+| "Ideal" reversal | price | −0.15 | +0.25 | wide-pool book and both halves turn negative; big and mid pools stay positive |
+| Cross-sectional momentum | price | −0.58 | −0.38 | still negative in both halves; big pool +0.10 → −0.09 |
 
 Other findings recorded in [`reports/REPORT.md`](reports/REPORT.md):
 
 - **Short samples manufacture factors.** The best factors on a 120-day window
   (Sharpe +3.50 and +1.93) turned negative on 730 days.
-- **Each factor has its own best universe breadth**; taker-flow factors are unstable
-  across pools (Sharpe 0.73 / 0.10 / 1.62), funding is strong in all three.
-- **Fade the "top traders".** Following Binance's top-trader long/short ratio loses
-  (Sharpe −1.36).
+- **Each factor has its own best universe breadth.** At the corrected cost, taker flow
+  is 0.36 / −0.28 / 1.12 across the big, mid, and wide pools (printed 0.73 / 0.10 / 1.62).
+  Funding is 1.16 / 2.45 / 2.16 (printed 1.42 / 2.83 / 2.52) and stays positive in all three.
+- **Fade the "top traders".** Following Binance's top-trader long/short ratio still loses.
+  The printed Sharpe is −1.36; the old-cost rerun is −1.37 at two decimals (−1.3658) and
+  the corrected Sharpe is −1.40.
 - **Constrained optimization helps by dropping bad factors, not by fine weighting**:
   with only good factors, 1/N beats mean–variance; with bad ones mixed in, constrained
   max-Sharpe wins by setting them to zero (Sharpe 0.39 → 0.89).
@@ -170,16 +188,17 @@ The repository's own stress test of `inv_vol_funding_gated_voltarget_15pct`
 The script that produced the audit is not committed and its cost convention ("bp per
 trade") is not documented, so it cannot be reproduced from this repository either; at
 5 bp it already sits well below the 1.69 that `reports/latest_oos_2026_10_composite.csv`
-reports for the same 835 days. Recomputing all of the above with the corrected cost
-formula is pending access to the raw panels.
+reports for the same 835 days. The publication-window single-factor books have since been rerun; these overlay and
+audit rows have not.
 
 ## Limitations
 
 - Fills at the same daily close that completes the signal (no execution lag), no market
   impact, equal weights within quintiles, about five names per leg in the large-coin pool.
   The 2026-10 audit reruns the main signals with 1-minute, 12-hour and next-day delays.
-- Published long–short tables under-charge costs (about 2.5 bp instead of 5 bp per
-  side; see the erratum above) and have not yet been regenerated.
+- The publication-window long–short table now uses 5 bp on both legs. See the erratum
+  above for what was not regenerated. The 785-day overlays still sit on the
+  under-charged factor NAVs.
 - The 2024–26 sample is an altcoin bear market; part of the range factor's Sharpe is
   bear-market defence.
 - OKX funding history via `ccxt` reaches back only about three months, so the
@@ -194,6 +213,8 @@ pip install ccxt pandas pyarrow scipy matplotlib
 python binance_pipeline.py      # spot dumps
 python perp_pipeline.py all     # perpetuals, funding, open interest
 python backtest_perp.py         # factor backtests by universe breadth
+python -m crypto_factors.rerun_corrected_costs   # publication window at the corrected cost
+# or, from this directory: make rerun-corrected-costs
 python backtest_real.py         # funding accrual, long-only and decomposition
 python oos_validate.py          # split-sample, parameter and rolling checks
 python oos_okx.py               # OKX cross-exchange check
