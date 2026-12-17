@@ -1,0 +1,2 @@
+strategy,window,n_days,first_return_day,last_return_day,ann_return,volatility,sharpe,max_drawdown,nav,turnover,cost_bps,window_id,published_on
+product_b_hedged,from_publication_date,164,2026-06-19,2026-11-29,-0.16697122540431508,0.15600840026562562,-1.0702707361912804,-0.12449685588945192,0.9211945159711821,0.07469512195121951,15.0,from_publication_date,2026-06-19

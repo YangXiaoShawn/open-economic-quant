@@ -811,7 +811,7 @@
     },
     "CryptoFactors": {
       "project": "crypto-factors",
-      "file_count": 36,
+      "file_count": 45,
       "files": [
         {
           "path": "data/fixtures/sample_perp_panel.csv",
@@ -894,9 +894,54 @@
           "sha256": "226caf3d157ec5acd558bb2d7d2344ed31b4c2ba994d557ee5052412f9ff70e3"
         },
         {
+          "path": "reports/corrected_cost/funding_accrual_corrected.csv",
+          "size_bytes": 1724,
+          "sha256": "3965a888b5abbd249714d9f71a3e885cb8c79ff6e3aa3055660d393ab8a25203"
+        },
+        {
+          "path": "reports/corrected_cost/okx_replication_corrected.csv",
+          "size_bytes": 1326,
+          "sha256": "d1d6c6d10c11f0f668e38df530ac8294d1e84c722aa8bfeeec444de1b6dcf6e7"
+        },
+        {
+          "path": "reports/corrected_cost/overlay_corrected.csv",
+          "size_bytes": 2926,
+          "sha256": "43e2fdab1083f95478048416fa6039d9de98eba510cf909916b9095d06f6f284"
+        },
+        {
+          "path": "reports/corrected_cost/panel_manifest.json",
+          "size_bytes": 997096,
+          "sha256": "42b68d9b0d5d1717b251c8b077a18514c2150f0d6397c8f902ba5196a3e26aca"
+        },
+        {
+          "path": "reports/corrected_cost/param_sweep_corrected.csv",
+          "size_bytes": 2777,
+          "sha256": "aafd0bcc2146f7812db06cd02d4ea10ccb170b8af5d8faa1db7665e47ce2bb92"
+        },
+        {
           "path": "reports/corrected_cost/pool_breadth_corrected.csv",
           "size_bytes": 751,
           "sha256": "37d71c4e86a00a45a1637368aabd6fe54116c5dadf88411e5f4feb1afe288954"
+        },
+        {
+          "path": "reports/corrected_cost/postpub_monthly_corrected.csv",
+          "size_bytes": 13997,
+          "sha256": "87744c7418b2a0086142dd490405444b7679de2504f43258fd7f6e1eeeb041e1"
+        },
+        {
+          "path": "reports/corrected_cost/postpub_segment.csv",
+          "size_bytes": 367,
+          "sha256": "38e8d1f7e890b71c73a92d2b5e331b99e81a6a916a48517953360302c20775ed"
+        },
+        {
+          "path": "reports/corrected_cost/postpub_windows_corrected.csv",
+          "size_bytes": 12990,
+          "sha256": "cdcc34795884460127f8fb034df16fe6acf4c84a2c058a3dcdee1e0248d23322"
+        },
+        {
+          "path": "reports/corrected_cost/weekly_basket_corrected.csv",
+          "size_bytes": 1599,
+          "sha256": "6708ebcaa3f1cd4d8dd1fe75e6e15efa01a1cf760c1195ba303d5cb6add94a4d"
         },
         {
           "path": "reports/factor_transfer_summary.csv",
