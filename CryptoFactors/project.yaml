@@ -1,6 +1,6 @@
 title: "Equity Microstructure Factors in Crypto: Funding Rates and Positioning"
 slug: crypto-factors
-summary: Transfer study testing 32 A-share market-microstructure factors and perpetual-futures positioning signals across 105 crypto assets over 730 days, with OKX replication and four months of frozen post-publication out-of-sample tracking.
+summary: Transfer study testing 32 A-share market-microstructure factors and perpetual-futures positioning signals across 105 crypto assets over 730 days, with an OKX replication and frozen post-publication tracking through 2026-11-29. The publication-date product B hedge over that extension is negative.
 research_question: Do equity market-microstructure factors carry over to crypto where minute bars, taker flow, and perpetual-futures data are freely available, and does a frozen composite hold up after publication?
 why_it_matters: Short 120-day crypto backtests easily manufacture Sharpe > 3 factors that fail over full cycles; testing transfer across 730 days and tracking frozen weights after publication separates structural derivatives signals from sample noise.
 research_fields:
@@ -13,10 +13,10 @@ authors:
   - Repository owner and maintainer
 original_source: CryptoFactors workspace project
 original_sample_period: 2024-06 through 2026-05 (105 coins x 730 days on Binance spot and USDT-margined perpetuals).
-updated_sample_period: Post-publication out-of-sample tracking through 2026-10-28 (880 days total; 92-day June-August 2026 composite window plus live-readiness daily tracking through October 2026).
+updated_sample_period: Corrected-cost panel through 2026-11-30 (manifest data_end_date). Publication-window booked returns still end 2026-05-30. Frozen product B hedge tracked from 2026-06-19 through 2026-11-29 (164 days). The archived live-readiness monitor still ends in October 2026.
 data_sources:
   - Binance public archives (data.binance.vision) for 1-minute spot/perpetual klines, funding rates, open interest, and long/short ratios
-  - OKX public market data via ccxt for cross-exchange replication
+  - OKX public REST (daily candles and funding-rate history, no API key) for the corrected cross-exchange replication. Older ccxt scripts remain in the repo.
 data_license: Raw exchange archives are not redistributed; scripts fetch public dumps directly. Aggregated result tables and figures are published under data/results/ and reports/.
 code_license: MIT
 reproduction_command: make reproduce-sample && make test
@@ -34,7 +34,7 @@ site_url: https://yangxiaoshawn.github.io/projects/crypto-factors/
 dataset_url: https://huggingface.co/datasets/ShawnChamberlain/open-economic-quant-research-data/tree/main/CryptoFactors
 space_url: https://huggingface.co/spaces/ShawnChamberlain/open-economic-quant-research-observatory?project=crypto-factors
 last_updated: 2026-12-16
-limitations: Backtest and post-publication out-of-sample backtest association, not live trading. Fills at the close that completes the signal (no execution lag) and omit market impact. The publication-window long-short books were rerun on 2026-12-16 at the stated 5 bp on both legs (the 2026-06-19 tables had charged about 2.5 bp); ideal reversal's wide-pool Sharpe goes from +0.25 to -0.15, and the printed retail Sharpe of +1.39 was not recovered (reproduced old-cost +1.28, corrected +1.18). The 785-day overlays, OKX check, and post-publication month tables were not rerun and the overlays still sit on the under-charged factor NAVs. About five names per leg in the large-coin pool. The 2024-2026 sample is an altcoin bear market. OKX funding history via ccxt is approximately three months.
+limitations: Backtest and post-publication out-of-sample backtest association, not live trading. Fills at the close that completes the signal (no execution lag) and omit market impact. The publication-window long-short books and the extension tables were rerun on 2026-12-16 at the stated cost on traded notional (the 2026-06-19 long-short tables had charged about 2.5 bp); ideal reversal's wide-pool Sharpe goes from +0.25 to -0.15, and the printed retail Sharpe of +1.39 was not recovered (reproduced old-cost +1.28, corrected +1.18). Corrected sleeves on the 785 dates have arithmetic Sharpe 1.73 / 1.64 / 1.90 / 1.79. The locked equity_perp.csv overlay remains an upper bound. The 2026-10 delay stress test was not rebuilt. June-August product B stays -6.5%; from 2026-06-19 through 2026-11-29 it is -7.9% (Sharpe -1.07). About five names per leg in the large-coin pool. The 2024-2026 sample is an altcoin bear market. OKX funding is two separate runs, and the later run is negative.
 catalog:
   field: crypto-derivatives
   accent: teal
@@ -42,4 +42,4 @@ catalog:
     - Crypto Derivatives
     - Factor Transfer
     - Post-Publication Audit
-  metric: 105 coins · 730d + 92d post-pub OOS
+  metric: 105 coins · 730d; product B through 2026-11-29 is -7.9%

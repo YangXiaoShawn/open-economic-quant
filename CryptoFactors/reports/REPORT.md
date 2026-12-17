@@ -1,6 +1,6 @@
 # 开源微观结构因子的加密货币迁移 — 研究报告
 
-> The publication-window long-short Sharpes in this file were restated on 2026-12-16 at 5 bp on both legs. The exact before/after list is [`../STATUS.md`](../STATUS.md). Post-publication month figures below were not rerun. The one-line conclusion under this note is the 2026-06-19 text.
+> The publication-window long-short Sharpes in this file were restated on 2026-12-16 at 5 bp on both legs. The exact before/after list is [`../STATUS.md`](../STATUS.md). The corrected post-publication months, overlay, OKX replication, weekly baskets, funding split, and parameter grid are in `reports/corrected_cost/`. This file's one-line conclusion under this note is the 2026-06-19 text and is not rewritten. The locked June–August cumulative stays −6.5%. From 2026-06-19 through 2026-11-29 the frozen product B hedge is −7.88% (Sharpe −1.07, 164 days, 15 bp; `postpub_segment.csv`).
 
 > ⚠ **本文定稿于 2026-06-19, 数据止于 2026-05-31。后续复核:
 > [`UPDATE_2026-07.md`](UPDATE_2026-07.md) (至 07-28)、[`UPDATE_2026-08.md`](UPDATE_2026-08.md)
@@ -50,7 +50,7 @@
 **⑤ 回测去水分: 多数 alpha 活在空腿。** 现货不能做空, 空腿走 perp 要计提资金费。三口径检验:
 funding 计提**不毁因子**(对情绪类还加分, 因空腿压在高 funding 拥挤多头上是**收**费); 但**纯现货
 多头**下理想反转/大单资金流报废, 只有**低价位振幅/资金费率/散户多空比**仍正超额。funding 收益
-**83% 是真价格反转, 17% 是 carry** → 是真预测 alpha, 不是单纯薅费。
+**83% 是真价格反转, 17% 是 carry** → 是真预测 alpha, 不是单纯薅费。修正重跑的 carry 占比是发表窗口 17.5%、延长期 20.1% (`funding_accrual_corrected.csv`)。价格分量仍是夏普 1.70 / 净值 2.84。
 
 **⑥ 深挖 funding: 简单最优。** 条件双重排序(funding×超买)夏普 1.29 < 纯单排序 1.73; 时序择时
 仅极端档有效、中段噪声。→ 已验证的强简单因子, 加花哨多半变差。
@@ -59,9 +59,9 @@ funding 计提**不毁因子**(对情绪类还加分, 因空腿压在高 funding
 
 | 因子 | 类型 | 730天夏普 | 样本外检验 | 判定 |
 |---|---|---|---|---|
-| **低价位振幅** | 价格 | +1.52 | both halves positive (printed +1.63; OKX not rerun) | ✅ highest corrected Sharpe |
+| **低价位振幅** | 价格 | +1.52 | both halves positive (printed +1.63; OKX daily range Sharpe +0.00 over 911 days, same sign, magnitude not reproduced) | ✅ highest corrected Sharpe |
 | 散户多空比 | 永续★ | +1.18 | both halves positive on the reproduced series | ✅ printed +1.39 not recovered (old-cost +1.28) |
-| **资金费率 funding** | 永续★ | +1.16 | both halves positive; rolling 84% (printed 91% and +1.42; OKX +5.16 not rerun) | ✅ still positive, not the highest Sharpe |
+| **资金费率 funding** | 永续★ | +1.16 | both halves positive; rolling 84% (printed 91% and +1.42). OKX rerun is two runs, +5.06 then −1.72, not the printed +5.16 | ✅ still positive, not the highest Sharpe |
 | 大额主动买 | T2资金流 | +0.36 | H1 +0.28 → −0.01 (printed +0.73) | ◐ weaker |
 | 理想反转 | 价格 | −0.15 | both halves negative (printed +0.25) | ✗ does not survive 5 bp |
 | 截面动量 | 价格 | −0.58 | both halves negative (printed −0.38) | ✗ 不迁移 |
@@ -78,6 +78,8 @@ funding 计提**不毁因子**(对情绪类还加分, 因空腿压在高 funding
 |---|---|---|---|---|
 | 纯现货多头 (top8·周调) | 0.59 | −0.54 | −56% | 5% |
 | **多头 + perp 空指数对冲 beta (纯 alpha)** | **1.35** | **+1.18** | **−11%** | 5% |
+
+修正成本重跑截止 2026-05-30: 多头净值 0.596 / 夏普 −0.54, 对冲净值 1.346 / 夏普 +1.16 (`weekly_basket_corrected.csv`)。延到 2026-11-29 的对冲夏普是 +0.72。上表是原文, 不改成延长期的数字。
 
 - **纯现货多头逃不过熊市 beta** (本窗 alt 大熊, 基准 −50~−76%), 虽显著跑赢基准但绝对仍亏;
 - **市场中性形态 = 现货多头篮子 + perp 空一个指数** → 纯 alpha 夏普 1.18、回撤仅 −11%、
@@ -100,7 +102,7 @@ funding 计提**不毁因子**(对情绪类还加分, 因空腿压在高 funding
 ## 7. 风险与局限 (诚实声明)
 - **回测仍有理想化**: 次日收盘成交、无冲击成本、分位内等权、大币池每腿仅~5 名;
 - **样本期是 alt 大熊**: 低价位振幅的超高夏普部分是熊市防御属性, 牛市未必复刻;
-- **OKX funding 史经 ccxt 仅可回溯 ~3 月**, 跨所验证窗口短(同号但样本小);
+- **OKX 公共 funding 历史在这次拉取里最早回到 2026-09-15**; 本地面板另有 2026-03-16 起的一段, 2026-06-23 之后有空档。两段分开记账, 后一段为负, 不把跨所 funding 写成同号确认;
 - **funding 因子需做空**: 拿满 alpha 必须 perp 空腿, 涉及强平/保证金/资金费实际计提管理;
 - 本项目为研究/教育用途, **非投资建议**。
 

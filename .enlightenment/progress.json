@@ -292,8 +292,8 @@
     },
     {
       "text": {
-        "zh": "CryptoFactors 发表窗口的多空表已按两腿成交名义上的单边成本重跑。业绩段使用修正后的 Funding rate 行，不是修正后夏普最高的一行。已锁定的 factor_transfer_summary.csv 保持原样。叠加层、OKX、发布后月份和 funding 计提分解没有重跑。",
-        "en": "The CryptoFactors publication-window long-short table has been rerun with the per-side cost on the traded notional of both legs. The performance segment uses the corrected Funding rate row, not the row with the highest corrected Sharpe. The locked factor_transfer_summary.csv is unchanged. Overlays, the OKX check, the post-publication months, and the funding-accrual split were not rerun."
+        "zh": "CryptoFactors 发表窗口的多空表已按两腿成交名义上的单边成本重跑。业绩段使用修正后的 Funding rate 行，不是修正后夏普最高的一行。已锁定的 factor_transfer_summary.csv 保持原样。叠加层、OKX、发布后月份、周度篮子、funding 计提分解和参数网格已用同一修正成本重跑，写在 reports/corrected_cost/。发表后业绩段是产品 B 对冲、从发表日开始的那一行，不是夏普更高的研究窗口。门控和因子仍是样本内选定的。已锁定的 equity_perp.csv 叠加层仍是少计成本的上界。",
+        "en": "The CryptoFactors publication-window long-short table has been rerun with the per-side cost on the traded notional of both legs. The performance segment uses the corrected Funding rate row, not the row with the highest corrected Sharpe. The locked factor_transfer_summary.csv is unchanged. Overlays, the OKX check, the post-publication months, the weekly baskets, the funding-accrual split, and the parameter grid were rerun at the same corrected cost into reports/corrected_cost/. The post-publication performance segment is the product B hedge from the publication date, not the research window with the higher Sharpe. The gate and the factors were still chosen in sample. The locked equity_perp.csv overlay remains an upper bound because its sleeves were under-charged."
       }
     },
     {

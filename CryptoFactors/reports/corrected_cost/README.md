@@ -11,3 +11,23 @@ Columns without an `_old` suffix are the corrected book: 5 bp on the traded noti
 `turnover` is the mean of the two legs' traded notional. It is not one-way turnover. `turnover_old` is the old ratio of name changes to the sum of the two leg sizes. Half-sample columns use `half_split`, the midpoint of the panel's unique days (2025-06-01 on this window). H1 is return days strictly before that date. Sharpe, NAV, drawdown, and volatility use `backtest.metrics`.
 
 The rounded before/after table, including the retail figures that this panel does not recover, is in `CryptoFactors/STATUS.md`.
+
+## Extensions
+
+`python -m crypto_factors.extend_panel` (`make extend-panel`) records public Binance Vision and OKX URLs, checksums, and the panel end date in `panel_manifest.json`. On this run `data_end_date` is 2026-11-30. The raw downloads and the panel parquet files are gitignored and are not in this directory.
+
+`python -m crypto_factors.rerun_corrected_extensions` (`make rerun-corrected-extensions`, or one target per table) writes the files below. Recipes are the published constants. The grid does not pick a new default.
+
+| File | What it is |
+|---|---|
+| `overlay_corrected.csv` | Frozen overlay on corrected sleeves. `sharpe` is `backtest.metrics`. `sharpe_arithmetic` is the published overlay metric (mean over sample standard deviation). Compare the old 1.87 / 2.05 figures to `sharpe_arithmetic` only. |
+| `okx_replication_corrected.csv` | OKX books restarted after a multi-day hole. The funding hole is not filled. |
+| `postpub_monthly_corrected.csv` | Frozen product A and B, and the single-factor books, by month from 2026-06. |
+| `postpub_windows_corrected.csv` | Same books on `from_2026_06_01` and `from_publication_date`. |
+| `postpub_segment.csv` | The one row the performance snapshot may use: `product_b_hedged` and `window_id=from_publication_date`. |
+| `weekly_basket_corrected.csv` | Product A and B, long-only and hedged, at 15 bp. |
+| `funding_accrual_corrected.csv` | Price, carry, and cost-inclusive funding books. Carry share is `carry_share_of_price_plus_carry`. |
+| `param_sweep_corrected.csv` | Smoothing windows and quantiles on the publication cut. `published_default` marks N=5 or q=5. |
+| `equity_postpub_corrected.png` | Corrected product B hedge from 2026-06-01. `reports/figures/` is unchanged. |
+
+The 2026-10 live-readiness stress test is not in this directory. Its script is not in the repository.

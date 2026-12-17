@@ -230,11 +230,17 @@ class TestEnlightenmentFiles(unittest.TestCase):
         segments = self.performance["segments"]
         self.assertEqual(
             [item["strategy_id"] for item in segments],
-            ["em-factor-timing", "em-factor-timing", "em-factor-timing", "crypto-factors"],
+            [
+                "em-factor-timing",
+                "em-factor-timing",
+                "em-factor-timing",
+                "crypto-factors",
+                "crypto-product-b",
+            ],
         )
         self.assertEqual(
             [item["kind"] for item in segments],
-            ["backtest", "backtest", "backtest", "backtest"],
+            ["backtest", "backtest", "backtest", "backtest", "oos_post_publication"],
         )
         walk = _row(
             ROOT / "EMFactorTiming" / "reports" / "jkp_em" / "walk_forward_summary.csv",
@@ -259,7 +265,7 @@ class TestEnlightenmentFiles(unittest.TestCase):
             primary["nav_ref"],
             "hf://datasets/ShawnChamberlain/open-economic-quant-nav/em-factor-timing/walk-forward/nav.csv",
         )
-        self.assertTrue(all("published_on" not in item for item in segments))
+        self.assertTrue(all("published_on" not in item for item in segments[:4]))
         portfolio = _row(
             ROOT / "EMFactorTiming" / "reports" / "jkp_em" / "portfolios.csv",
             "strategy",
@@ -363,6 +369,31 @@ class TestEnlightenmentFiles(unittest.TestCase):
         self.assertEqual(crypto["benchmark"]["symbol"], "CASH")
         self.assertIn("not the row with the highest corrected Sharpe", crypto["data_source"])
         self.assertIn("not uploaded", crypto["data_source"].lower())
+        product = segments[4]
+        postpub = _row(
+            ROOT / "CryptoFactors" / "reports" / "corrected_cost" / "postpub_segment.csv",
+            "window_id",
+            "from_publication_date",
+        )
+        self.assertEqual(postpub["strategy"], "product_b_hedged")
+        self.assertEqual(product["strategy_id"], "crypto-product-b")
+        self.assertEqual(product["kind"], "oos_post_publication")
+        self.assertEqual(product["published_on"], "2026-06-19")
+        self.assertGreaterEqual(product["interval"]["start"], product["published_on"])
+        self.assertEqual(product["interval"]["start"], postpub["first_return_day"])
+        self.assertEqual(product["interval"]["end"], postpub["last_return_day"])
+        product_metrics = product["metrics"]
+        self.assertEqual(product_metrics["annualized_return"], float(postpub["ann_return"]))
+        self.assertEqual(product_metrics["volatility"], float(postpub["volatility"]))
+        self.assertEqual(product_metrics["sharpe"], float(postpub["sharpe"]))
+        self.assertEqual(product_metrics["max_drawdown"], float(postpub["max_drawdown"]))
+        self.assertEqual(product_metrics["turnover"], 0.5 * float(postpub["turnover"]) * 365.0)
+        self.assertEqual(product["costs"]["commission_bps"], 15.0)
+        self.assertEqual(product["benchmark"]["symbol"], "big_pool_ew")
+        self.assertIn("from_publication_date", product["data_source"])
+        self.assertIn("from_2026_06_01", product["data_source"])
+        self.assertIn("not uploaded", product["data_source"].lower())
+        self.assertNotIn("postpub_composite_summary.csv is the source", product["data_source"])
 
     def test_gaps_and_forbidden_fields_are_explicit(self) -> None:
         rendered = writer.render(self.progress) + writer.render(self.performance)

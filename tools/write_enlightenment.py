@@ -456,6 +456,7 @@ def _segment(
     data_source: str,
     currency: str,
     benchmark: dict | None = None,
+    published_on: str | None = None,
 ) -> dict:
     if start > end:
         raise SystemExit(f"{strategy_id} interval {start} is after {end}")
@@ -465,12 +466,16 @@ def _segment(
         raise SystemExit(f"{strategy_id} cost model is not stated_bps")
     if max(costs["commission_bps"], costs["slippage_bps"], costs["stamp_duty_bps"]) <= 0:
         raise SystemExit(f"{strategy_id} has no positive stated cost")
+    if kind == "oos_post_publication" and not published_on:
+        raise SystemExit(f"{strategy_id} is post-publication and has no published_on")
+    if published_on is not None and start < published_on:
+        raise SystemExit(f"{strategy_id} starts on {start}, before published_on {published_on}")
     if benchmark is None:
         benchmark = {
             "symbol": "static_ew",
             "name": _bilingual("静态等权因子组合", "Static equal-weight factor portfolio"),
         }
-    return {
+    payload = {
         "strategy_id": strategy_id,
         "kind": kind,
         "label": label,
@@ -483,6 +488,9 @@ def _segment(
         "currency": currency,
         "public_fields": list(PUBLIC_FIELDS),
     }
+    if published_on is not None:
+        payload["published_on"] = published_on
+    return payload
 
 
 def _cost_bundle(bps: float) -> dict:
@@ -802,7 +810,9 @@ def _crypto_segment(root: Path, currency: str) -> dict | None:
         f"区间是该行 first_return_day {start} 至 last_return_day {end}，即记账收益日。"
         f"USDT 保证金的账面按 {currency} 记录。"
         "已锁定的 reports/factor_transfer_summary.csv 保持发表时的数字，不作为本段来源。"
-        "785 天叠加层、OKX 复现、发布后月份和 funding 计提分解没有用这张修正表重跑。"
+        "这张表只提供本段。叠加层、OKX、发布后月份、周度篮子和 funding 计提分解在同目录的其他修正表。"
+        " This file supplies only this segment. Overlays, OKX, the post-publication months, the weekly baskets, "
+        "and the funding-accrual split are in the other corrected tables in the same directory."
         + _pending_nav(ref)
     )
     return _segment(
@@ -830,6 +840,85 @@ def _crypto_segment(root: Path, currency: str) -> dict | None:
             "symbol": "CASH",
             "name": _bilingual("现金，无风险利率为 0", "Cash, risk-free rate 0"),
         },
+    )
+
+
+def _crypto_postpub_segment(root: Path, currency: str) -> dict | None:
+    """Frozen product B hedge from the publication date.
+
+    The row is selected by ``window_id``, not by which window has the
+    higher Sharpe. Research tables that start on 2026-06-01 stay in the CSV.
+    """
+    path = root / "CryptoFactors" / "reports" / "corrected_cost" / "postpub_segment.csv"
+    if not path.is_file():
+        return None
+    _cost, periods = _crypto_cost_and_periods(root)
+    rows = _factor_rows(path)
+    matches = [
+        row
+        for row in rows
+        if row.get("window_id") == "from_publication_date" and row.get("strategy") == "product_b_hedged"
+    ]
+    if len(matches) != 1:
+        raise SystemExit(f"{path.name} has {len(matches)} product_b_hedged from_publication_date rows")
+    chosen = matches[0]
+    published = _require_date(chosen["published_on"], "published_on")
+    start = _require_date(chosen["first_return_day"], "post-publication start")
+    end = _require_date(chosen["last_return_day"], "post-publication end")
+    traded = _finite(chosen["turnover"], "turnover")
+    cost = _finite(chosen["cost_bps"], "cost_bps")
+    if cost != 15.0:
+        raise SystemExit(f"product B hedge cost is {cost}, not the frozen 15 bp")
+    if start < published:
+        raise SystemExit(f"post-publication segment starts on {start}, before {published}")
+    ref = _nav_ref("oos-post-publication", "crypto-product-b")
+    source = (
+        f"来源 {_rel(root, path)} 里 window_id=from_publication_date 且 strategy=product_b_hedged 的一行。"
+        "选择规则是窗口标识，不是夏普更高的 from_2026_06_01 研究窗口。"
+        " This row is chosen by window_id, not by the higher-Sharpe from_2026_06_01 research window. "
+        "配方是冻结的产品 B：大币池上低价位振幅、资金费率、散户多空比的横截面 z 分数，"
+        "方向都是 -1，每周（每 7 个收益日）调仓，持有得分最高的 8 个等权。"
+        " The recipe is frozen: big-pool z-scores of low-price range, funding, and retail long/short, "
+        "each signed -1, top 8 equal weight, rebalanced every 7 return days. "
+        "收益是多头篮子减去大币池等权，空头指数不计成本。"
+        " The series is the long basket minus the equal-weight big pool, and the short index is not charged. "
+        f"表中 turnover 是多头腿成交名义 sum|dw| 的日均值 {_plain(traded)}。"
+        f"schema 的年化单边换手按买卖各计一次，所以 turnover = 0.5 * 该列 * {periods}。"
+        f" The CSV turnover is the mean long-leg traded notional {_plain(traded)}. "
+        f"Annualized one-way turnover is 0.5 * that column * {periods}, because sum|dw| counts both buys and sells. "
+        f"commission_bps={_plain(cost)}，是周度篮子冻结的 15 bp，不是 backtest.py 的 COST_BPS。"
+        " commission_bps is the frozen weekly-basket 15 bp, not COST_BPS. "
+        f"published_on={published}，区间 {start} 至 {end}，起点不早于发表日。"
+        " 已锁定的 reports/postpub_composite_summary.csv 不作为本段来源。"
+        " The locked reports/postpub_composite_summary.csv is not the source of this segment."
+        + _pending_nav(ref)
+    )
+    return _segment(
+        "crypto-product-b",
+        "oos_post_publication",
+        _bilingual(
+            f"加密资产产品 B 对冲，冻结周调仓 {_plain(cost)} bp，{start} 至 {end}",
+            f"Crypto product B hedge, frozen weekly rebalance at {_plain(cost)} bp, {start} through {end}",
+        ),
+        start,
+        end,
+        _cost_bundle(cost),
+        {
+            "annualized_return": _finite(chosen["ann_return"], "ann_return"),
+            "volatility": _finite(chosen["volatility"], "volatility"),
+            "sharpe": _finite(chosen["sharpe"], "sharpe"),
+            "risk_free_rate": 0.0,
+            "max_drawdown": _finite(chosen["max_drawdown"], "max_drawdown"),
+            "turnover": 0.5 * traded * periods,
+        },
+        ref,
+        source,
+        currency,
+        benchmark={
+            "symbol": "big_pool_ew",
+            "name": _bilingual("大币池等权，空头不计成本", "Equal-weight big pool, short leg uncharged"),
+        },
+        published_on=published,
     )
 
 
@@ -927,7 +1016,29 @@ def _actions(
         f"as_of and data_as_of are the latest data date in the result files, {as_of}, not the generation date. "
         f"stage={STAGE}."
     )
-    if _corrected_factor_table(root) is not None:
+    if _corrected_factor_table(root) is not None and (
+        root / "CryptoFactors" / "reports" / "corrected_cost" / "postpub_segment.csv"
+    ).is_file():
+        crypto_action = _action(
+            "CryptoFactors 发表窗口的多空表已按两腿成交名义上的单边成本重跑。"
+            "业绩段使用修正后的 Funding rate 行，不是修正后夏普最高的一行。"
+            "已锁定的 factor_transfer_summary.csv 保持原样。"
+            "叠加层、OKX、发布后月份、周度篮子、funding 计提分解和参数网格已用同一修正成本重跑，"
+            "写在 reports/corrected_cost/。发表后业绩段是产品 B 对冲、从发表日开始的那一行，不是夏普更高的研究窗口。"
+            "门控和因子仍是样本内选定的。已锁定的 equity_perp.csv 叠加层仍是少计成本的上界。",
+            "The CryptoFactors publication-window long-short table has been rerun "
+            "with the per-side cost on the traded notional of both legs. "
+            "The performance segment uses the corrected Funding rate row, not the row with the highest corrected Sharpe. "
+            "The locked factor_transfer_summary.csv is unchanged. "
+            "Overlays, the OKX check, the post-publication months, the weekly baskets, "
+            "the funding-accrual split, and the parameter grid were rerun at the same corrected cost "
+            "into reports/corrected_cost/. "
+            "The post-publication performance segment is the product B hedge from the publication date, "
+            "not the research window with the higher Sharpe. "
+            "The gate and the factors were still chosen in sample. "
+            "The locked equity_perp.csv overlay remains an upper bound because its sleeves were under-charged.",
+        )
+    elif _corrected_factor_table(root) is not None:
         crypto_action = _action(
             "CryptoFactors 发表窗口的多空表已按两腿成交名义上的单边成本重跑。"
             "业绩段使用修正后的 Funding rate 行，不是修正后夏普最高的一行。"
@@ -1028,6 +1139,9 @@ def documents(root: Path) -> tuple[dict, dict]:
     crypto_segment = _crypto_segment(root, currency)
     if crypto_segment is not None:
         segments.append(crypto_segment)
+    postpub_segment = _crypto_postpub_segment(root, currency)
+    if postpub_segment is not None:
+        segments.append(postpub_segment)
     status_metrics, milestones, site_counts = _status_metrics(root, projects)
     status = (root / "CryptoFactors" / "STATUS.md").read_text(encoding="utf-8")
     erratum = ERRATUM_DATE_RE.search(status)

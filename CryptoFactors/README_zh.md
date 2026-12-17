@@ -12,7 +12,7 @@ A 股复现里卡死的分钟/逐笔/订单簿数据，在 crypto 交易所 API 
 > ⚠ **成本口径勘误 (2026-10-26)**: 本文与各 UPDATE 报告里标注"单边 5bps"的多空回测, 实际按两腿换手的
 > **平均值**而不是两腿之和计提, 只相当于单边约 **2.5bps** (少计一半); 785 天 v2.0 合成层改权重/杠杆也未计成本。
 > 代码已改为按两腿实际成交名义计提单边 5bps (`src/crypto_factors/costs.py`)。
-> The publication-window long-short table was rerun on 2026-12-16 at that corrected cost. The tables below use the corrected two-decimal figures. The cell-level before/after list, including retail numbers this panel does not recover, is [`STATUS.md`](STATUS.md). UPDATE notes, the 785-day overlays, the OKX check, and the figures were not rerun. Long-only lines and the weekly spot basket were already charged on traded notional.
+> The publication-window long-short table was rerun on 2026-12-16 at that corrected cost. The tables below use the corrected two-decimal figures. The cell-level before/after list, including retail numbers this panel does not recover, is [`STATUS.md`](STATUS.md). The overlay, the OKX check, the post-publication months through 2026-11, the weekly baskets, the funding split, and the N/q grid were rerun into `reports/corrected_cost/`. The locked UPDATE notes, `reports/figures/`, and `data/results/equity_perp.csv` were not edited. The 2026-10 delay stress test was not rebuilt. Rows marked "not rerun" below (taker-buy ratio, open-interest change) are still the old books.
 > 成交时点: 按信号当日收盘价 (00:00 UTC) 成交, 无执行延迟; 延迟与成本压力测试见 [`reports/LIVE_READINESS_AUDIT_2026-10.md`](reports/LIVE_READINESS_AUDIT_2026-10.md)。
 
 > 📄 **执行摘要版研究报告见 [`reports/REPORT.md`](reports/REPORT.md)** · 🔬 **实时检测看板**: `python live_monitor.py`
@@ -85,23 +85,23 @@ Corrected-cost half sample (split 2025-06-01). Printed pre-correction figures an
 → **选出的赢家都不是全样本伪象**; 动量两半皆负 (正确排除)。低价位振幅夏普高度集中在 H2 (是**防御/
 熊市因子**, 而非全天候)。
 
-**2. 参数稳健 (防参数挑选):** 变平滑窗 N∈{2,3,5,8,13}、分位 q∈{3,4,5,8,10}:
-- **资金费率 / 低价位振幅 / 散户多空比 = 参数不敏感**(夏普全程稳定为正) —— **恰好就是交付产品的三因子**, 互证。
-- **理想反转 / 大额主动买 = 参数脆弱**(仅 N=5/q≤5 为正, 其余翻负) → 真实但**低置信**, 谨慎用。
+**2. 参数稳健 (防参数挑选):** 变平滑窗 N∈{2,3,5,8,13}、分位 q∈{3,4,5,8,10}。修正成本的网格在 `reports/corrected_cost/param_sweep_corrected.csv`, 只在发表窗口上重算, 默认仍是 N=5 和 q=5, 没有改选。
+- 资金费率、低价位振幅、散户多空比在默认格上仍为正。网格里更高的格子没有采用: 资金费率 q=4 为 +1.48, 低价位振幅 N=13 为 +1.80、q=8 为 +1.73。
+- 理想反转在默认 q=5 为 −0.15, q=4 为 +0.06。大额主动买 q=4 为 +0.52, 高于默认 +0.36。这些都不是新默认。
 
 **3. 滚动稳定 (防靠单段行情):** 120日滚动夏普正窗占比, corrected cost —— **资金费率 84%** (printed 91%),
 大额主动买 73% (printed 79%), 理想反转 65% (printed 79%), 低价位振幅 69% (68.6%), 散户多空比 66%, 动量 38% (37.5%; printed 46%).
 
-**4. 跨交易所 (OKX, 防"币安单所伪象", 最强外部检验):** 在 OKX 独立复算 (ccxt 直连):
+**4. 跨交易所 (OKX):** 下表是 2026-06-19 原文, 保留不改。修正成本重跑见 `reports/corrected_cost/okx_replication_corrected.csv`, 不把下面的 +5.16 当成已经复核。
 | 因子 | OKX 夏普 | Binance 参考 | 判定 |
 |---|---|---|---|
-| **资金费率 funding** | **+5.16** (97天*) | +1.42 | ✅ **同号强复现, 非单所伪象** |
-| 振幅 (日线 H-L 代理) | +0.19 (750天) | +0.10(大币)/+1.63(宽池) | ✅ 同号, 与大币池量级一致 |
-*OKX funding 历史经 ccxt 仅可回溯 ~3 个月(97天), 窗口短但**独立交易所+不同近窗**, 同号即有力佐证。
+| **资金费率 funding** | **+5.16** (97天*) | +1.42 | 原文判定; 重跑不是这一行 |
+| 振幅 (日线 H-L 代理) | +0.19 (750天) | +0.10(大币)/+1.63(宽池) | 原文判定; 重跑的日振幅夏普约 0 |
+*重跑把 funding 拆成两段, 中间的空档不填: 2026-03-17 至 2026-06-23 夏普 +5.06 (99 天), 2026-09-16 至 2026-11-29 夏普 −1.72 (75 天, 与发表窗口反号)。日振幅 911 天夏普 +0.00, 与低价位振幅同号但量级没有复现。
 
 ### OOS 总判定
-- **资金费率 funding = 全维度通过 OOS 的王牌**: 两半皆正、参数不敏感、滚动 91% 正、**跨所(OKX)同号强复现**。
-- **散户多空比 / 低价位振幅 = 稳健**(参数稳、跨所同号), 但低价位振幅偏熊市防御。
+- **资金费率 funding**: 两半皆正、滚动正窗占比修正后 84% (原文 91%)。OKX 第一段同号, 第二段反号, 不再写成跨所强复现。参数网格上 q=4 的夏普高于默认 q=5, 默认没有改。
+- **散户多空比 / 低价位振幅**: 默认参数下仍为正, 低价位振幅偏熊市防御。OKX 没有散户多空比。OKX 日振幅与低价位振幅同号, 但夏普约 0, 量级没有复现。低价位振幅的 N=13 和 q=8 高于默认, 没有改选。
 - **理想反转 / 大额主动买 = 真实但参数脆弱, 降为低置信。**
 - **截面动量 = 一致失败, 确认不迁移。**
 - 交付产品的三因子(低价位振幅+资金费率+散户多空比)正是 OOS 最稳的三个 → **产品没有过拟合到死参数。**
@@ -118,6 +118,8 @@ Corrected-cost half sample (split 2025-06-01). Printed pre-correction figures an
 | 池基准·买入持有 | 0.38 | −50% | −0.71 | −69% | — |
 | 现货多头(top8·周调) | 0.59 | −31% | −0.54 | −56% | 5% |
 | **多头 + perp 对冲 beta (纯 alpha)** | **1.35** | **+24%** | **+1.18** | **−11%** | 5% |
+
+修正成本重跑、截止 2026-05-30 (`weekly_basket_corrected.csv`): 多头净值 0.596 / 夏普 −0.54, 对冲净值 1.346 / 夏普 +1.16 (原文 +1.18 没有在两位小数上对上)。延到 2026-11-29 的同一对冲是夏普 +0.72、净值 1.279。空头指数仍然不计成本。
 
 **收口三条结论**:
 1. **纯现货多头逃不过熊市 beta**: 本窗口是 alt 大熊(基准 −50~−76%), 产品虽**显著跑赢基准**
@@ -224,7 +226,9 @@ Corrected-cost rows are the factors this rerun rebuilt. Rows this rerun did not 
 
 **资金费率因子收益分解** (它的钱来自反转还是吃 carry?): 价格反转分量 净值2.84/夏普1.70 +
 carry 分量 +13%/年(夏普极高但量小, 近无风险)= 合计净值3.20/夏普1.94。**carry 只占 ~17%, 83%
-是真·价格反转** (空拥挤多头→价格回落)。→ funding 因子是**真预测 alpha**, 不是单纯薅资金费。
+是真·价格反转** (空拥挤多头→价格回落)。修正成本重跑的价格分量仍是夏普 1.70 / 净值 2.84,
+carry 占价格加 carry 的 17.5% (发表窗口) 和 20.1% (延到 2026-11-29)。含换手成本的 `ls_real`
+是夏普 1.65 / 净值 2.78, 不替换上面的合计 3.20 / 1.94。→ funding 因子是**真预测 alpha**, 不是单纯薅资金费。
 
 > 仍存的理想化(下一步): 按信号当日收盘价成交 (无执行延迟)、无冲击成本、分位内等权、大币池每腿仅~5 名。
 
