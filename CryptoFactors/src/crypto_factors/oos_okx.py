@@ -9,13 +9,11 @@
 import os, time
 import numpy as np
 import pandas as pd
-import ccxt
 from crypto_factors import backtest
 from crypto_factors.backtest import backtest_factor, metrics
 
 ROOT = os.path.dirname(__file__)
 OKXDIR = os.path.join(ROOT, "data_okx")
-os.makedirs(OKXDIR, exist_ok=True)
 
 COINS = ["BTC","ETH","SOL","XRP","DOGE","ADA","AVAX","LINK","DOT","TRX","LTC","BCH",
          "NEAR","APT","ARB","OP","FIL","ATOM","UNI","AAVE","INJ","ETC","XLM","SUI",
@@ -24,6 +22,7 @@ START = "2024-06-01T00:00:00Z"
 
 
 def fetch_okx(ex):
+    os.makedirs(OKXDIR, exist_ok=True)
     fn = os.path.join(OKXDIR, "okx_panel.parquet")
     if os.path.exists(fn):
         return pd.read_parquet(fn)
@@ -85,6 +84,8 @@ def build(panel):
 
 
 def main():
+    import ccxt
+
     ex = ccxt.okx({"enableRateLimit": True})
     ex.load_markets()
     print(f"拉 OKX {len(COINS)} 币 日线+funding (缓存 data_okx/) ...")
