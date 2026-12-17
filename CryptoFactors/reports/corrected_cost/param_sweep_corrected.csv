@@ -1,0 +1,46 @@
+factor,axis,value,published_default,sharpe,n_days
+Ideal reversal,smoothing_window,2,False,-0.8804519787383382,728
+Ideal reversal,smoothing_window,3,False,-0.39809994859206144,728
+Ideal reversal,smoothing_window,5,True,-0.1527511750933825,728
+Ideal reversal,smoothing_window,8,False,-0.6176272014682029,728
+Ideal reversal,smoothing_window,13,False,-0.9638986080066427,728
+Ideal reversal,quantile,3,False,-0.29947847956766316,728
+Ideal reversal,quantile,4,False,0.061128736806999186,728
+Ideal reversal,quantile,5,True,-0.1527511750933825,728
+Ideal reversal,quantile,8,False,-0.41862069096206794,728
+Ideal reversal,quantile,10,False,-0.5892156144240519,728
+Low-price range,smoothing_window,2,False,1.4608972338826192,728
+Low-price range,smoothing_window,3,False,1.3867631157457259,728
+Low-price range,smoothing_window,5,True,1.51507136726326,728
+Low-price range,smoothing_window,8,False,1.5177059863840192,728
+Low-price range,smoothing_window,13,False,1.8008829247325797,728
+Low-price range,quantile,3,False,1.508641006755252,728
+Low-price range,quantile,4,False,1.3160974416144513,728
+Low-price range,quantile,5,True,1.51507136726326,728
+Low-price range,quantile,8,False,1.7314643795907212,728
+Low-price range,quantile,10,False,1.334536755846292,728
+Cross-sectional momentum,quantile,3,False,-0.2767858999212412,719
+Cross-sectional momentum,quantile,4,False,-0.4490001488873189,719
+Cross-sectional momentum,quantile,5,True,-0.5757275744456698,719
+Cross-sectional momentum,quantile,8,False,-0.31526548164798457,719
+Cross-sectional momentum,quantile,10,False,-0.41299827026916297,719
+Large taker buys,smoothing_window,2,False,-1.18818312601955,728
+Large taker buys,smoothing_window,3,False,-0.648186664368923,728
+Large taker buys,smoothing_window,5,True,0.3623927507893538,728
+Large taker buys,smoothing_window,8,False,-0.2337683777024773,728
+Large taker buys,smoothing_window,13,False,0.07164958525514575,728
+Large taker buys,quantile,3,False,0.17232258170372702,728
+Large taker buys,quantile,4,False,0.5178360861762341,728
+Large taker buys,quantile,5,True,0.3623927507893538,728
+Large taker buys,quantile,8,False,-0.38773801426162957,728
+Large taker buys,quantile,10,False,-0.38773801426162957,728
+Funding rate,quantile,3,False,1.3237291647135327,728
+Funding rate,quantile,4,False,1.476830395093672,728
+Funding rate,quantile,5,True,1.157951710328447,728
+Funding rate,quantile,8,False,0.7680695587521101,728
+Funding rate,quantile,10,False,0.7680695587521101,728
+Retail long/short ratio,quantile,3,False,0.8114831658992777,514
+Retail long/short ratio,quantile,4,False,1.0990723320996219,514
+Retail long/short ratio,quantile,5,True,1.1816082334362041,514
+Retail long/short ratio,quantile,8,False,0.951866119673701,514
+Retail long/short ratio,quantile,10,False,0.951866119673701,514
