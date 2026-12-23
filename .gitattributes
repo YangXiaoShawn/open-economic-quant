@@ -1,2 +1,1 @@
-.enlightenment/*.json text eol=lf
-tests/fixtures/*.json text eol=lf
+* text=auto eol=lf
