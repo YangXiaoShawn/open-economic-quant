@@ -10,7 +10,7 @@
   "visibility": "public",
   "public_alias": "Open Economic Quant",
   "section": "individual_research",
-  "as_of": "2026-10-28",
+  "as_of": "2026-12-22",
   "stage": "validating",
   "counts": {
     "replication": {
@@ -190,7 +190,7 @@
         "en": "CasualLab"
       },
       "status": "done",
-      "date": "2026-08-10"
+      "date": "2026-12-22"
     },
     {
       "id": "macroeconomics",
@@ -199,7 +199,7 @@
         "en": "Macroeconomics"
       },
       "status": "done",
-      "date": "2026-08-10"
+      "date": "2026-12-22"
     },
     {
       "id": "realestate",
@@ -208,7 +208,7 @@
         "en": "Mortgage Rate Lock-In and Housing Market Dynamics"
       },
       "status": "done",
-      "date": "2026-08-14"
+      "date": "2026-12-22"
     },
     {
       "id": "tariff-incidence",
@@ -217,7 +217,7 @@
         "en": "Tariff Incidence, Supply-Chain Reallocation, and Domestic Propagation"
       },
       "status": "done",
-      "date": "2026-08-17"
+      "date": "2026-12-22"
     },
     {
       "id": "microstructure",
@@ -226,7 +226,7 @@
         "en": "Order Flow to Price Impact"
       },
       "status": "done",
-      "date": "2026-08-23"
+      "date": "2026-12-22"
     },
     {
       "id": "em-factor-timing",
@@ -235,7 +235,7 @@
         "en": "Do Factor Premia Travel? Machine-Learning Factor Timing in Emerging-Market Equities"
       },
       "status": "done",
-      "date": "2026-12-16"
+      "date": "2026-12-22"
     },
     {
       "id": "polymarket-factors",
@@ -244,7 +244,7 @@
         "en": "Prediction-Market Factor Research: Polymarket"
       },
       "status": "done",
-      "date": "2026-09-30"
+      "date": "2026-12-22"
     },
     {
       "id": "crypto-factors",
@@ -253,7 +253,7 @@
         "en": "Equity Microstructure Factors in Crypto: Funding Rates and Positioning"
       },
       "status": "done",
-      "date": "2026-12-16"
+      "date": "2026-12-22"
     },
     {
       "id": "crypto-cost-rerun",
@@ -276,18 +276,18 @@
     {
       "id": "daily-monitor",
       "title": {
-        "zh": "每日监控已归档，截至 2026-10-28",
-        "en": "Daily monitor archived as of 2026-10-28"
+        "zh": "每日监控已归档，截至 2026-12-22",
+        "en": "Daily monitor archived as of 2026-12-22"
       },
       "status": "open",
-      "date": "2026-10-28"
+      "date": "2026-12-22"
     }
   ],
   "next_actions": [
     {
       "text": {
-        "zh": "子项目 8 个，来自 Makefile 的 PROJECTS，且目录里有 project.yaml。复现七项计数都是 0：仓库没有复现台账，不把原创研究计为 verified。strategy.total=3，只计 scripts/verify_monorepo.py 里声明为 BACKTEST_ASSOCIATION 的子项目。backtested=3，这些子项目有已提交的正交易成本。oos_validated=1，只计 CryptoFactors 的 postpub_composite_summary.csv 里以 Post-publication 开头的窗口；这是计数，不是业绩段。paper_trading=0。live=0。as_of 与 data_as_of 都是结果文件中的最晚数据日 2026-10-28，不是生成日。stage=validating。",
-        "en": "There are 8 subprojects: Makefile PROJECTS entries that contain project.yaml. All seven replication counts are 0. This repo has no replication ledger, and original research is not counted as verified. strategy.total=3 counts only subprojects declared BACKTEST_ASSOCIATION in scripts/verify_monorepo.py. backtested=3: those subprojects have a committed positive trading cost. oos_validated=1: only a CryptoFactors postpub_composite_summary.csv window whose label starts with Post-publication. That label is a count, not a performance segment. paper_trading=0. live=0. as_of and data_as_of are the latest data date in the result files, 2026-10-28, not the generation date. stage=validating."
+        "zh": "子项目 8 个，来自 Makefile 的 PROJECTS，且目录里有 project.yaml。复现七项计数都是 0：仓库没有复现台账，不把原创研究计为 verified。strategy.total=3，只计 scripts/verify_monorepo.py 里声明为 BACKTEST_ASSOCIATION 的子项目。backtested=3，这些子项目有已提交的正交易成本。oos_validated=1，只计 CryptoFactors 的 postpub_composite_summary.csv 里以 Post-publication 开头的窗口；这是计数，不是业绩段。paper_trading=0。live=0。as_of 与 data_as_of 都是结果文件中的最晚数据日 2026-12-22，不是生成日。stage=validating。",
+        "en": "There are 8 subprojects: Makefile PROJECTS entries that contain project.yaml. All seven replication counts are 0. This repo has no replication ledger, and original research is not counted as verified. strategy.total=3 counts only subprojects declared BACKTEST_ASSOCIATION in scripts/verify_monorepo.py. backtested=3: those subprojects have a committed positive trading cost. oos_validated=1: only a CryptoFactors postpub_composite_summary.csv window whose label starts with Post-publication. That label is a count, not a performance segment. paper_trading=0. live=0. as_of and data_as_of are the latest data date in the result files, 2026-12-22, not the generation date. stage=validating."
       }
     },
     {
@@ -304,8 +304,8 @@
     },
     {
       "text": {
-        "zh": "每日监控已归档，截至 2026-10-28。是否恢复由 Shawn 决定。这不是 live：.enlightenment/signals/ 里没有信号文件。逐日文件没有波动、夏普、回撤和换手，所以不是单独的业绩段。",
-        "en": "The daily monitor is archived as of 2026-10-28. Whether to resume it is Shawn's decision. It is not live: .enlightenment/signals/ has no signal files. The day-by-day file has no volatility, Sharpe, drawdown, or turnover, so it is not its own segment."
+        "zh": "每日监控已归档，截至 2026-12-22。是否恢复由 Shawn 决定。这不是 live：.enlightenment/signals/ 里没有信号文件。逐日文件没有波动、夏普、回撤和换手，所以不是单独的业绩段。",
+        "en": "The daily monitor is archived as of 2026-12-22. Whether to resume it is Shawn's decision. It is not live: .enlightenment/signals/ has no signal files. The day-by-day file has no volatility, Sharpe, drawdown, or turnover, so it is not its own segment."
       }
     },
     {
@@ -317,7 +317,7 @@
   ],
   "health": {
     "ci": "unknown",
-    "last_commit": "40a6780c99e4e8f3324ddf5ec79888ac77871031",
-    "data_as_of": "2026-10-28"
+    "last_commit": "ba1e9660b32eef2a9159d8c55ef80dd59d6219d5",
+    "data_as_of": "2026-12-22"
   }
 }

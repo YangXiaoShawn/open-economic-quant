@@ -1,7 +1,7 @@
 {
   "schema": "enlightenment.performance.v1",
   "project_id": "open-economic-quant",
-  "as_of": "2026-10-28",
+  "as_of": "2026-12-22",
   "segments": [
     {
       "strategy_id": "em-factor-timing",
@@ -97,8 +97,8 @@
       "strategy_id": "em-factor-timing",
       "kind": "backtest",
       "label": {
-        "zh": "新兴市场收缩均值因子择时 2026 年延伸，已归档，截至 2026-10-28",
-        "en": "Emerging-market shrinkage-mean factor timing, 2026 extension, archived as of 2026-10-28"
+        "zh": "新兴市场收缩均值因子择时 2026 年延伸，已归档，截至 2026-12-22",
+        "en": "Emerging-market shrinkage-mean factor timing, 2026 extension, archived as of 2026-12-22"
       },
       "interval": {
         "start": "2026-01-01",
@@ -126,7 +126,7 @@
         "turnover": 0.27076766205266367
       },
       "nav_ref": "hf://datasets/ShawnChamberlain/open-economic-quant-nav/em-factor-timing/oos-2026/nav.csv",
-      "data_source": "来源 EMFactorTiming/reports/post_2025_oos_2026_10/portfolios_2026.csv 的 shrink_mean:rule：annualized_return = mean_ann_pct/100，volatility = vol_ann_pct/100，sharpe = sharpe_net，max_drawdown = mdd_2026_pct/100，turnover = 0.5 * turnover_monthly * 12。mean 与 vol 是 gross，sharpe 是 net。不用 cum_gross_2026_pct 或 cum_net_2026_pct 当作年化收益。risk_free_rate = 0，因为 evaluate.py 的夏普不减无风险利率。区间来自 EMFactorTiming/reports/UPDATE_2026-10.md 的标题 # Out-of-Sample Extension Through Latest Trading Day (2026-01 to 2026-10-21)：起始日是标题月份的 1 日，结束日是标题里的日期，不是该月最后一天，也不是归档日。commission_bps 取该文件里 portfolios_2026.csv 旁边的 20 bp cost，slippage_bps 与 stamp_duty_bps 为 0。README 指向 paper/draft.pdf，论文仍是草稿，kind 因此是 backtest，不是发表后样本外。逐日监控已归档，截至 2026-10-28。EMFactorTiming/reports/live_readiness_2026_10/em_day_by_day_comparison_2026_10_28.csv 只有逐日百分比，没有波动、夏普、回撤和换手，所以不是这六项指标的来源。这些逐日记录不是 live，也不是单独的业绩段。货币来自 README 的 excess returns in USD。nav_ref 是预定位置 hf://datasets/ShawnChamberlain/open-economic-quant-nav/em-factor-timing/oos-2026/nav.csv。净值尚未上传。 This nav_ref is reserved. The NAV object is not uploaded yet.",
+      "data_source": "来源 EMFactorTiming/reports/post_2025_oos_2026_10/portfolios_2026.csv 的 shrink_mean:rule：annualized_return = mean_ann_pct/100，volatility = vol_ann_pct/100，sharpe = sharpe_net，max_drawdown = mdd_2026_pct/100，turnover = 0.5 * turnover_monthly * 12。mean 与 vol 是 gross，sharpe 是 net。不用 cum_gross_2026_pct 或 cum_net_2026_pct 当作年化收益。risk_free_rate = 0，因为 evaluate.py 的夏普不减无风险利率。区间来自 EMFactorTiming/reports/UPDATE_2026-10.md 的标题 # Out-of-Sample Extension Through Latest Trading Day (2026-01 to 2026-10-21)：起始日是标题月份的 1 日，结束日是标题里的日期，不是该月最后一天，也不是归档日。commission_bps 取该文件里 portfolios_2026.csv 旁边的 20 bp cost，slippage_bps 与 stamp_duty_bps 为 0。README 指向 paper/draft.pdf，论文仍是草稿，kind 因此是 backtest，不是发表后样本外。逐日监控已归档，截至 2026-12-22。没有名为 em_day_by_day_comparison_2026_12_22.csv 的逐日文件。逐日记录不是这六项指标的来源。这些逐日记录不是 live，也不是单独的业绩段。货币来自 README 的 excess returns in USD。nav_ref 是预定位置 hf://datasets/ShawnChamberlain/open-economic-quant-nav/em-factor-timing/oos-2026/nav.csv。净值尚未上传。 This nav_ref is reserved. The NAV object is not uploaded yet.",
       "currency": "USD",
       "public_fields": [
         "annualized_return",
@@ -187,12 +187,12 @@
       "strategy_id": "crypto-product-b",
       "kind": "oos_post_publication",
       "label": {
-        "zh": "加密资产产品 B 对冲，冻结周调仓 15 bp，2026-06-19 至 2026-11-29",
-        "en": "Crypto product B hedge, frozen weekly rebalance at 15 bp, 2026-06-19 through 2026-11-29"
+        "zh": "加密资产产品 B 对冲，冻结周调仓 15 bp，2026-06-19 至 2026-11-30",
+        "en": "Crypto product B hedge, frozen weekly rebalance at 15 bp, 2026-06-19 through 2026-11-30"
       },
       "interval": {
         "start": "2026-06-19",
-        "end": "2026-11-29"
+        "end": "2026-11-30"
       },
       "benchmark": {
         "symbol": "big_pool_ew",
@@ -208,15 +208,15 @@
         "stamp_duty_bps": 0
       },
       "metrics": {
-        "annualized_return": -0.16697122540431508,
-        "volatility": 0.15600840026562562,
-        "sharpe": -1.0702707361912804,
+        "annualized_return": -0.16276538757902292,
+        "volatility": 0.15557054231900005,
+        "sharpe": -1.0462481209666912,
         "risk_free_rate": 0.0,
         "max_drawdown": -0.12449685588945192,
-        "turnover": 13.63185975609756
+        "turnover": 13.549242424242426
       },
       "nav_ref": "hf://datasets/ShawnChamberlain/open-economic-quant-nav/crypto-product-b/oos-post-publication/nav.csv",
-      "data_source": "来源 CryptoFactors/reports/corrected_cost/postpub_segment.csv 里 window_id=from_publication_date 且 strategy=product_b_hedged 的一行。选择规则是窗口标识，不是夏普更高的 from_2026_06_01 研究窗口。 This row is chosen by window_id, not by the higher-Sharpe from_2026_06_01 research window. 配方是冻结的产品 B：大币池上低价位振幅、资金费率、散户多空比的横截面 z 分数，方向都是 -1，每周（每 7 个收益日）调仓，持有得分最高的 8 个等权。 The recipe is frozen: big-pool z-scores of low-price range, funding, and retail long/short, each signed -1, top 8 equal weight, rebalanced every 7 return days. 收益是多头篮子减去大币池等权，空头指数不计成本。 The series is the long basket minus the equal-weight big pool, and the short index is not charged. 表中 turnover 是多头腿成交名义 sum|dw| 的日均值 0.074695122。schema 的年化单边换手按买卖各计一次，所以 turnover = 0.5 * 该列 * 365。 The CSV turnover is the mean long-leg traded notional 0.074695122. Annualized one-way turnover is 0.5 * that column * 365, because sum|dw| counts both buys and sells. commission_bps=15，是周度篮子冻结的 15 bp，不是 backtest.py 的 COST_BPS。 commission_bps is the frozen weekly-basket 15 bp, not COST_BPS. published_on=2026-06-19，区间 2026-06-19 至 2026-11-29，起点不早于发表日。 已锁定的 reports/postpub_composite_summary.csv 不作为本段来源。 The locked reports/postpub_composite_summary.csv is not the source of this segment.nav_ref 是预定位置 hf://datasets/ShawnChamberlain/open-economic-quant-nav/crypto-product-b/oos-post-publication/nav.csv。净值尚未上传。 This nav_ref is reserved. The NAV object is not uploaded yet.",
+      "data_source": "来源 CryptoFactors/reports/corrected_cost/postpub_segment.csv 里 window_id=from_publication_date 且 strategy=product_b_hedged 的一行。选择规则是窗口标识，不是夏普更高的 from_2026_06_01 研究窗口。 This row is chosen by window_id, not by the higher-Sharpe from_2026_06_01 research window. 配方是冻结的产品 B：大币池上低价位振幅、资金费率、散户多空比的横截面 z 分数，方向都是 -1，每周（每 7 个收益日）调仓，持有得分最高的 8 个等权。 The recipe is frozen: big-pool z-scores of low-price range, funding, and retail long/short, each signed -1, top 8 equal weight, rebalanced every 7 return days. 收益是多头篮子减去大币池等权，空头指数不计成本。 The series is the long basket minus the equal-weight big pool, and the short index is not charged. 表中 turnover 是多头腿成交名义 sum|dw| 的日均值 0.0742424242。schema 的年化单边换手按买卖各计一次，所以 turnover = 0.5 * 该列 * 365。 The CSV turnover is the mean long-leg traded notional 0.0742424242. Annualized one-way turnover is 0.5 * that column * 365, because sum|dw| counts both buys and sells. commission_bps=15，是周度篮子冻结的 15 bp，不是 backtest.py 的 COST_BPS。 commission_bps is the frozen weekly-basket 15 bp, not COST_BPS. published_on=2026-06-19，区间 2026-06-19 至 2026-11-30，起点不早于发表日。 已锁定的 reports/postpub_composite_summary.csv 不作为本段来源。 The locked reports/postpub_composite_summary.csv is not the source of this segment.nav_ref 是预定位置 hf://datasets/ShawnChamberlain/open-economic-quant-nav/crypto-product-b/oos-post-publication/nav.csv。净值尚未上传。 This nav_ref is reserved. The NAV object is not uploaded yet.",
       "currency": "USD",
       "public_fields": [
         "annualized_return",
