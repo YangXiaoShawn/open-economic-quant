@@ -1,0 +1,7 @@
+order_size_usd,taker_cost_bps,passive_maker_cost_bps,walkforward_gross_5d_spread_pp,walkforward_net_taker_5d_spread_pp,walkforward_net_maker_5d_spread_pp
+50,267.4,20.14,0.279,-1.058,0.178
+100,286.62,21.02,0.279,-1.154,0.174
+200,313.8,22.27,0.279,-1.29,0.167
+500,367.74,24.75,0.279,-1.56,0.155
+1000,428.51,27.55,0.279,-1.864,0.141
+2500,549.11,33.1,0.279,-2.467,0.113

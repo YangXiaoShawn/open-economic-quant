@@ -33,7 +33,7 @@ github_url: https://github.com/YangXiaoShawn/open-economic-quant/tree/main/Polym
 site_url: https://yangxiaoshawn.github.io/projects/polymarket-factors/
 dataset_url: https://huggingface.co/datasets/ShawnChamberlain/open-economic-quant-research-data/tree/main/PolymarketFactors
 space_url: https://huggingface.co/spaces/ShawnChamberlain/open-economic-quant-research-observatory?project=polymarket-factors
-last_updated: 2026-09-30
+last_updated: 2026-12-22
 limitations: Backtest association, not live execution. Capacity is roughly $100-200 per position; daily-close fills omit intraday slippage; the 50/50 combined-strategy weight was chosen in sample and is not validated out of sample.
 catalog:
   field: prediction-markets

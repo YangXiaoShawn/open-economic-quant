@@ -4,7 +4,7 @@
   "projects": {
     "CasualLab": {
       "project": "casuallab",
-      "file_count": 7,
+      "file_count": 8,
       "files": [
         {
           "path": "data/fixtures/chicago_tnp_2022-01-01_300.csv",
@@ -40,12 +40,17 @@
           "path": "data/nyc_sample/panel/zone_time/source=nyc_hvfhv/year=2024/month=1/part-00000.parquet",
           "size_bytes": 158627,
           "sha256": "d22dd86463d95966ed33ee8ac8505f751bf5598131fd65566924b2d00b2fa9cc"
+        },
+        {
+          "path": "reports/eb_shrinkage_and_exposure_audit.json",
+          "size_bytes": 3188,
+          "sha256": "3984cd8a1da2e37c2d17299f0214f51d6f2f87eda9493b2ebc1ec47ffb5267c9"
         }
       ]
     },
     "Macroeconomics": {
       "project": "macroeconomics",
-      "file_count": 4,
+      "file_count": 5,
       "files": [
         {
           "path": "data/fixtures/synthetic_payroll/manifest.json",
@@ -66,12 +71,17 @@
           "path": "data/fixtures/synthetic_payroll/target_release_calendar.parquet",
           "size_bytes": 4982,
           "sha256": "37c9ebf202f1d81f291db53339fcaac1a2c14280d2ab2653102e65ee3001b681"
+        },
+        {
+          "path": "reports/treasury_2026_12_and_conformal_audit.json",
+          "size_bytes": 6593,
+          "sha256": "ee5588d8ade466ed432612fd6665ce146eee5adf290568b7f0126e3485c1f8d4"
         }
       ]
     },
     "RealEstate": {
       "project": "realestate",
-      "file_count": 2,
+      "file_count": 3,
       "files": [
         {
           "path": "data/fixtures/freddie/_dataset.manifest.json",
@@ -82,12 +92,17 @@
           "path": "reports/.lockin_profile.json",
           "size_bytes": 775,
           "sha256": "9580433498d75bc3d76df516709ff7d86d5d1d707ac45838268e96befdaedf7a"
+        },
+        {
+          "path": "reports/pmms_dec2026_and_dispersion_audit.json",
+          "size_bytes": 5962,
+          "sha256": "9836427c8c5bf8493cddb14c68eec3ca8abf630cf201d0a469ad79fd7618ccdb"
         }
       ]
     },
     "TariffIncidence": {
       "project": "tariff-incidence",
-      "file_count": 28,
+      "file_count": 29,
       "files": [
         {
           "path": "data/manifests/industry_tariff_exposure.manifest.json",
@@ -165,6 +180,11 @@
           "sha256": "7c865fd1b9de3ab8d278fee2e30c35fe5522fafeaacd10bdc628cf8c1c7b1d7f"
         },
         {
+          "path": "data/results/honest_pretrend_and_two_tier_bounds.json",
+          "size_bytes": 18576,
+          "sha256": "9a13b292294d34aa4e092519e6e2f05b76ed064bbc0d776054c8cd2fd917109d"
+        },
+        {
           "path": "data/results/identification_checks.json",
           "size_bytes": 32989,
           "sha256": "5df633ea8f43f0432b4796242652700919084667b721d91c22c1352de24d83ec"
@@ -233,7 +253,7 @@
     },
     "Microstructure": {
       "project": "microstructure",
-      "file_count": 2,
+      "file_count": 3,
       "files": [
         {
           "path": "reports/maker_queue_fee_sensitivity.csv",
@@ -244,12 +264,17 @@
           "path": "reports/microstructure_144_scenarios.json",
           "size_bytes": 111788,
           "sha256": "f1ff1f79c6bb355f92d4143f8c6e58c4225b70cc1b64d0072225c22c4c8ef493"
+        },
+        {
+          "path": "reports/public_sample_2026_12_22.json",
+          "size_bytes": 10169,
+          "sha256": "6506522c0a109f93ff8f1cbbdb127ca07299ac3582192bcfb05273d1f48f04f8"
         }
       ]
     },
     "EMFactorTiming": {
       "project": "em-factor-timing",
-      "file_count": 103,
+      "file_count": 110,
       "files": [
         {
           "path": "data/fixtures/sample_em_factors.csv",
@@ -682,6 +707,16 @@
           "sha256": "64b7705b9babf2ac9220437060816b168f4c71cc2411ce50cb7978e90fa95386"
         },
         {
+          "path": "reports/live_readiness_2026_12/em_countries_day_by_day_2026_12_21.csv",
+          "size_bytes": 1784,
+          "sha256": "a8361f62245102be8851f74abea2428045b3845b20f96452c22fadc6ae06f6ff"
+        },
+        {
+          "path": "reports/live_readiness_2026_12/em_day_by_day_comparison_2026_12_21.csv",
+          "size_bytes": 1448,
+          "sha256": "b8185a8f77421baf6eac4cc970b1b0c9aae3fcddfca553252a30dc36973d45dd"
+        },
+        {
           "path": "reports/post_2025_oos_2026_10/direct_factor_etf_daily_2026.csv",
           "size_bytes": 374,
           "sha256": "143c1b41e776624d1d1d756372968edc7db47160ba2a5e401e9d703f7463f607"
@@ -705,6 +740,31 @@
           "path": "reports/post_2025_oos_2026_10/r2_oos_2026.csv",
           "size_bytes": 1906,
           "sha256": "8465d0ddd519b4162d2c6176d22319c71e8b65f3acd7f0bb560de8be2a2a0701"
+        },
+        {
+          "path": "reports/post_2025_oos_2026_12/direct_factor_etf_daily_2026_12.csv",
+          "size_bytes": 1109,
+          "sha256": "da80b264b5d1df8603206ff9d70fe6cb24c8a7ae700de4b5ef26bf56bd9b43f3"
+        },
+        {
+          "path": "reports/post_2025_oos_2026_12/em_countries_2026_12.csv",
+          "size_bytes": 1784,
+          "sha256": "a8361f62245102be8851f74abea2428045b3845b20f96452c22fadc6ae06f6ff"
+        },
+        {
+          "path": "reports/post_2025_oos_2026_12/etf_timing_monthly_2026_12.csv",
+          "size_bytes": 3146,
+          "sha256": "be3002101f26c56d00a32e5addf680044e631d59f132499ede931e6b900df143"
+        },
+        {
+          "path": "reports/post_2025_oos_2026_12/etf_timing_portfolios_2026_12.csv",
+          "size_bytes": 504,
+          "sha256": "bcfd217329b8544ddfd3a0494c83548c76d54aeac670c1af168455f955a06f69"
+        },
+        {
+          "path": "reports/post_2025_oos_2026_12/monthly_factor_matrix_2026_12_pct.csv",
+          "size_bytes": 1110,
+          "sha256": "249cff1c2098a0fbf82e5df504465bed0bacf10338e551b336d3f839296646d7"
         },
         {
           "path": "reports/robustness/breakeven.csv",
@@ -770,17 +830,17 @@
     },
     "PolymarketFactors": {
       "project": "polymarket-factors",
-      "file_count": 7,
+      "file_count": 10,
       "files": [
         {
           "path": "data/fixtures/real_polymarket_panel.csv",
-          "size_bytes": 231480,
-          "sha256": "26f8c3935c16bfc4d17c5bef0515e5920f1f12003478d2e09cd94803f5eccf0e"
+          "size_bytes": 229669,
+          "sha256": "8fbc5e70363031f37abf44bc4583c3d73258bfd78bca982871e48f48e56c9231"
         },
         {
           "path": "data/fixtures/sample_markets.csv",
-          "size_bytes": 7195,
-          "sha256": "406412e7b465a80f22108df5c0780c56f667db90cf3e0a7579d367a2b45030ea"
+          "size_bytes": 7114,
+          "sha256": "72167252f918052821e172eca7c5a97b9549aa93b484ee095d9550e2a8de31d3"
         },
         {
           "path": "reports/artifact_funnel.csv",
@@ -798,6 +858,21 @@
           "sha256": "5d90087ef58c4f6c790f6ee544695749023a1feef5b41e96bd3cc79e84dbf914"
         },
         {
+          "path": "reports/live_clob_2026_12/live_clob_factor_ic_2026_12_22.csv",
+          "size_bytes": 459,
+          "sha256": "fb35b49e5f79104ffec308861d1be334172d66ad5cf4cbb92ad2be3c47a377a4"
+        },
+        {
+          "path": "reports/live_clob_2026_12/live_panel_manifest_2026_12_22.json",
+          "size_bytes": 516,
+          "sha256": "4140e1799af723bbf5fe3317f0b9d35a64077de6ad2f1e4a7386bf05b7e36319"
+        },
+        {
+          "path": "reports/live_clob_2026_12/live_walkforward_capacity_2026_12_22.csv",
+          "size_bytes": 366,
+          "sha256": "66f0fa6d57e6815b7deac23e1fe2a1cb3289d6f9800ac8f72e1e93dbdc941d66"
+        },
+        {
           "path": "reports/real_clob_factor_ic.csv",
           "size_bytes": 990,
           "sha256": "3bf84267b2a4f2504b247703fb8aff81bd9f3760fc450cd06c9047c615b775a8"
@@ -811,12 +886,12 @@
     },
     "CryptoFactors": {
       "project": "crypto-factors",
-      "file_count": 45,
+      "file_count": 47,
       "files": [
         {
           "path": "data/fixtures/sample_perp_panel.csv",
-          "size_bytes": 6951,
-          "sha256": "5a4c1ee9c45879e24a3c2233070ebb0b36bc9fb116c9e38c8dfc41423212ca50"
+          "size_bytes": 6850,
+          "sha256": "8f714dfadeb1f8c8dc9aa5dbb02d61b02fed52b7477565a4b8eb6f41aec22d4f"
         },
         {
           "path": "data/results/crypto_latest_2026_10_meta.json",
@@ -825,18 +900,18 @@
         },
         {
           "path": "data/results/equity_binance.csv",
-          "size_bytes": 488473,
-          "sha256": "703aae826f09c468bd9b87997ad2bd269113e6a9eff3af7e834208ba7ebfdebe"
+          "size_bytes": 477555,
+          "sha256": "3e0a4e289e297479221b416238e00d82b2308c76fc01b85091034b54428499a6"
         },
         {
           "path": "data/results/equity_curves.csv",
-          "size_bytes": 57355,
-          "sha256": "2c18a013785257d1341fc63a1df06d1dcefb966a8dc0af91172820c0eaea196c"
+          "size_bytes": 56045,
+          "sha256": "5ffe29dacecd9db528130d9eb694b6abbbe03c8ae5ff922117b2a5d80774ffcd"
         },
         {
           "path": "data/results/equity_perp.csv",
-          "size_bytes": 132872,
-          "sha256": "738e0c65394e21b34fec7f4b74d907f786823a16cf8eb5c9234244051052063c"
+          "size_bytes": 132085,
+          "sha256": "cf185cd8702d16dda4d3aed3c9a202e9004f74701d00b485b83775d2ca4f2803"
         },
         {
           "path": "data/results/equity_perp_2026-10.csv",
@@ -845,18 +920,18 @@
         },
         {
           "path": "data/results/equity_portfolio.csv",
-          "size_bytes": 62591,
-          "sha256": "ba0595debe96438815bad86208bd183bcd89a4ea5878c459b4d8d8a4edcb825d"
+          "size_bytes": 61871,
+          "sha256": "713f66017deb322acbd90329b739494b18f066122a2061c4b8b1df808b343b30"
         },
         {
           "path": "data/results/funding_proxy_validation.csv",
-          "size_bytes": 219486,
-          "sha256": "79bb1cb2fe3f5b7a618a7b59e0437be60f9b0c242c8e2049bf7ad3d0784197a6"
+          "size_bytes": 216492,
+          "sha256": "5a5e64214e9c6f86113a1aead0d92d30ec07a0311b55232ca634621e4465e20e"
         },
         {
           "path": "data/results/funding_timing.csv",
-          "size_bytes": 75471,
-          "sha256": "e43d25fc792268f0dbabde40f37e1b239fd01ee700b8db1748fe43dfef611c2f"
+          "size_bytes": 74742,
+          "sha256": "5db5fd0549355e6f1727cd525b97bd1f7d0efd79f3ee7b59b4932883593901e7"
         },
         {
           "path": "data/results/report_postpub.csv",
@@ -880,13 +955,18 @@
         },
         {
           "path": "data/results/report_update.csv",
-          "size_bytes": 13970,
-          "sha256": "31b03ac1bed10ffdb69cb3bd8e540ea5bab7370b0ab77ab6de8fedb8cd67eb83"
+          "size_bytes": 13935,
+          "sha256": "85ac9c6fbb6db0d159fcabec6383c0d3936bd974ba1bb8e47ad990312af29c7c"
         },
         {
           "path": "data/results/report_windows.csv",
-          "size_bytes": 12814,
-          "sha256": "42869f11d0fe208bc5878424baa07ff3e67c379a545d23d5c4d83c4369494d14"
+          "size_bytes": 12779,
+          "sha256": "a10896c501a6d6060c2bf18032f915c438cf988f8732e5ff636d3858eff9cb29"
+        },
+        {
+          "path": "reports/corrected_cost/december_2026_mtd_corrected.csv",
+          "size_bytes": 2084,
+          "sha256": "bd740bc4c408a63e4bc6958ab9e3cadf31533a27c0dd54bd184a9ca0dfb6366b"
         },
         {
           "path": "reports/corrected_cost/factor_transfer_corrected.csv",
@@ -895,23 +975,23 @@
         },
         {
           "path": "reports/corrected_cost/funding_accrual_corrected.csv",
-          "size_bytes": 1724,
-          "sha256": "3965a888b5abbd249714d9f71a3e885cb8c79ff6e3aa3055660d393ab8a25203"
+          "size_bytes": 1718,
+          "sha256": "69ba913b09f3fd5496e3d8c75f3abe13be783ea69ddb5e991ce6966257d33504"
         },
         {
           "path": "reports/corrected_cost/okx_replication_corrected.csv",
-          "size_bytes": 1326,
-          "sha256": "d1d6c6d10c11f0f668e38df530ac8294d1e84c722aa8bfeeec444de1b6dcf6e7"
+          "size_bytes": 1324,
+          "sha256": "140c0018b26f419cc79cae025e9b191bf75e563fcf78771060a4e81a6f98da9b"
         },
         {
           "path": "reports/corrected_cost/overlay_corrected.csv",
-          "size_bytes": 2926,
-          "sha256": "43e2fdab1083f95478048416fa6039d9de98eba510cf909916b9095d06f6f284"
+          "size_bytes": 2929,
+          "sha256": "33cb504538da0b7765d430df900851d38d31d234a22864aa4d1338e3e18865bd"
         },
         {
           "path": "reports/corrected_cost/panel_manifest.json",
-          "size_bytes": 997096,
-          "sha256": "42b68d9b0d5d1717b251c8b077a18514c2150f0d6397c8f902ba5196a3e26aca"
+          "size_bytes": 1699579,
+          "sha256": "0f693b21f10e2d7864ea02acbe58a06e7f50990de02dec293a4a593bfa73c876"
         },
         {
           "path": "reports/corrected_cost/param_sweep_corrected.csv",
@@ -925,23 +1005,23 @@
         },
         {
           "path": "reports/corrected_cost/postpub_monthly_corrected.csv",
-          "size_bytes": 13997,
-          "sha256": "87744c7418b2a0086142dd490405444b7679de2504f43258fd7f6e1eeeb041e1"
+          "size_bytes": 13993,
+          "sha256": "04a8c13328d04a8216b6a3935759be049b53b18b05a45801e240b33db84a8e67"
         },
         {
           "path": "reports/corrected_cost/postpub_segment.csv",
           "size_bytes": 367,
-          "sha256": "38e8d1f7e890b71c73a92d2b5e331b99e81a6a916a48517953360302c20775ed"
+          "sha256": "dce7dbbcd7d3dd36f29c501ff1e32e108e35e609b87bfc9c56dc516173c1ac32"
         },
         {
           "path": "reports/corrected_cost/postpub_windows_corrected.csv",
-          "size_bytes": 12990,
-          "sha256": "cdcc34795884460127f8fb034df16fe6acf4c84a2c058a3dcdee1e0248d23322"
+          "size_bytes": 12982,
+          "sha256": "93395b57776bedeca0ff1ea39a00744b10ef238297d8f3549c255bb649c05290"
         },
         {
           "path": "reports/corrected_cost/weekly_basket_corrected.csv",
-          "size_bytes": 1599,
-          "sha256": "6708ebcaa3f1cd4d8dd1fe75e6e15efa01a1cf760c1195ba303d5cb6add94a4d"
+          "size_bytes": 1597,
+          "sha256": "39b2d46c75e77620100502d4c62d7b24be2f34a47f8540dc1a603db48f6d8458"
         },
         {
           "path": "reports/factor_transfer_summary.csv",
@@ -1022,6 +1102,11 @@
           "path": "reports/live_readiness_2026_10/v2_composite_delay_cost_stress.csv",
           "size_bytes": 1694,
           "sha256": "e05101a3cfe8982caf8564c09f19db0f5ced7f4d7ad2bcb4bb0169cb32f04590"
+        },
+        {
+          "path": "reports/live_readiness_2026_12/crypto_day_by_day_comparison_2026_12_22.csv",
+          "size_bytes": 2258,
+          "sha256": "be92c590d213124828daa98adfb5a355d24a9236789fe32f32265095c7f54eb4"
         },
         {
           "path": "reports/postpub_composite_summary.csv",
