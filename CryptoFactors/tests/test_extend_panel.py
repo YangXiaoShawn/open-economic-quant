@@ -14,7 +14,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from crypto_factors.extend_panel import (  # noqa: E402
+    daily_kline_url,
     latest_complete_month,
+    latest_daily_archive,
     months_covering,
     parse_checksum,
     write_manifest,
@@ -43,6 +45,11 @@ class TestExtendPanel(unittest.TestCase):
     def test_latest_complete_month_stops_before_a_missing_archive(self) -> None:
         client = StubClient({"2026-08", "2026-09", "2026-10", "2026-11"})
         self.assertEqual(latest_complete_month(client, date(2026, 8, 15)), date(2026, 11, 30))
+
+    def test_latest_daily_archive_advances_day_by_day(self) -> None:
+        client = StubClient({"2026-12-01", "2026-12-02"})
+        self.assertEqual(latest_daily_archive(client, date(2026, 11, 30)), date(2026, 12, 2))
+        self.assertIn("/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-12-02.zip", daily_kline_url("BTCUSDT", date(2026, 12, 2)))
 
     def test_manifest_rejects_a_local_path_and_writes_relative_names(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

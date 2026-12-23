@@ -35,7 +35,7 @@ github_url: https://github.com/YangXiaoShawn/open-economic-quant/tree/main/Tarif
 site_url: https://yangxiaoshawn.github.io/projects/tariff-incidence/
 dataset_url: https://huggingface.co/datasets/ShawnChamberlain/open-economic-quant-research-data/tree/main/TariffIncidence
 space_url: https://huggingface.co/spaces/ShawnChamberlain/open-economic-quant-research-observatory
-last_updated: 2026-08-17
+last_updated: 2026-12-22
 limitations: Quantity estimates fail the date placebo and require a qualified reading; product exclusions are intention-to-treat because exclusion grants are finer than published import statistics; the structural model covers foreign sourcing only and produces no welfare estimate.
 catalog:
   field: trade

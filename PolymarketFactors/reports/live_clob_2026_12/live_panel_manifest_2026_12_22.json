@@ -1,0 +1,18 @@
+{
+  "panel_first_day": "2025-06-24",
+  "panel_last_day": "2026-12-22",
+  "markets_in_panel": 365,
+  "active_markets": 249,
+  "resolved_markets": 116,
+  "evaluation_periods": 98,
+  "first_eval_date": "2025-08-18",
+  "last_eval_date": "2026-12-16",
+  "total_market_period_obs": 5198,
+  "walkforward_oos_periods": 86,
+  "walkforward_oos_ic": 0.0825,
+  "walkforward_oos_nw_t": 4.18,
+  "static_oos_ic": 0.0426,
+  "static_oos_nw_t": 2.65,
+  "walkforward_gross_5d_spread_pp": 0.279,
+  "static_gross_5d_spread_pp": -0.029
+}

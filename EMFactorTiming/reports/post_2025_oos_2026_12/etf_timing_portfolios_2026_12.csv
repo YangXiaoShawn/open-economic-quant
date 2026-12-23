@@ -1,0 +1,4 @@
+strategy,months,window_start,window_end,cum_gross_2026_pct,cum_net_2026_pct,mean_ann_pct,vol_ann_pct,sharpe_gross,sharpe_net_20bp,nw_t_net,turnover_monthly,mdd_2026_pct,win_months,cost_bps
+shrink_tilt_frozen,12,2026-01,2026-12,8.1959,8.14,8.0535,5.7446,1.4019,1.3931,2.95,0.0217,-2.2532,7,20.0
+walkforward_ir_tilt,12,2026-01,2026-12,5.7659,4.8149,6.0089,9.2268,0.6512,0.5546,0.64,0.3791,-7.6764,7,20.0
+static_ew_7fac,12,2026-01,2026-12,5.7943,5.7355,5.7192,4.0199,1.4227,1.4088,2.69,0.0233,-1.643,7,20.0

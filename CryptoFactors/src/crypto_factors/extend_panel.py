@@ -103,6 +103,11 @@ def kline_url(symbol: str, year: int, month: int) -> str:
     return f"{base}/monthly/klines/{symbol}/1m/{symbol}-1m-{year:04d}-{month:02d}.zip"
 
 
+def daily_kline_url(symbol: str, day: date) -> str:
+    base = SPOT if symbol in SPOT_SET else FUTURES
+    return f"{base}/daily/klines/{symbol}/1m/{symbol}-1m-{day:%Y-%m-%d}.zip"
+
+
 def funding_url(symbol: str, year: int, month: int) -> str:
     return (
         f"{FUTURES}/monthly/fundingRate/{symbol}/"
@@ -352,6 +357,21 @@ def latest_complete_month(client: PublicClient, not_before: date) -> date:
     return month_end(*found)
 
 
+def latest_daily_archive(client: PublicClient, after_month_end: date, max_days: int = 35) -> date:
+    """Newest day after ``after_month_end`` with spot+futures BTCUSDT daily kline and metrics dumps."""
+    found = after_month_end
+    probe_day = after_month_end + timedelta(days=1)
+    for _ in range(max_days):
+        spot_ok = client.exists(f"{SPOT}/daily/klines/{PANEL_END_PROBE}/1m/{PANEL_END_PROBE}-1m-{probe_day:%Y-%m-%d}.zip")
+        fut_ok = client.exists(f"{FUTURES}/daily/klines/{PANEL_END_PROBE}/1m/{PANEL_END_PROBE}-1m-{probe_day:%Y-%m-%d}.zip")
+        met_ok = client.exists(metrics_url(PANEL_END_PROBE, probe_day))
+        if not (spot_ok and fut_ok and met_ok):
+            break
+        found = probe_day
+        probe_day += timedelta(days=1)
+    return found
+
+
 def close_on(payload: bytes, day: date) -> float | None:
     frame = parse_klines(payload)
     frame["day"] = frame["dt"].dt.floor("D")
@@ -412,14 +432,27 @@ def extend_klines(
             return []
         found: list[dict[str, object]] = []
         rows: list[dict[str, object]] = []
-        for year, month in months_covering(previous + timedelta(days=1), end):
+        start_day = previous + timedelta(days=1)
+        for year, month in months_covering(start_day, end):
+            m_first = date(year, month, 1)
+            m_last = month_end(year, month)
             url = kline_url(symbol, year, month)
-            fetched = fetch_verified(client, raw_root, url)
-            if fetched is None:
+            fetched = fetch_verified(client, raw_root, url) if m_last <= end else None
+            if fetched is not None:
+                payload, digest = fetched
+                found.append(record(url, digest, len(payload), "binance_kline"))
+                rows.extend(kline_rows(payload, symbol, start_day, end))
                 continue
-            payload, digest = fetched
-            found.append(record(url, digest, len(payload), "binance_kline"))
-            rows.extend(kline_rows(payload, symbol, previous + timedelta(days=1), end))
+            day_cursor = max(m_first, start_day)
+            day_stop = min(m_last, end)
+            while day_cursor <= day_stop:
+                d_url = daily_kline_url(symbol, day_cursor)
+                d_fetched = fetch_verified(client, raw_root, d_url)
+                if d_fetched is not None:
+                    d_payload, d_digest = d_fetched
+                    found.append(record(d_url, d_digest, len(d_payload), "binance_kline_daily"))
+                    rows.extend(kline_rows(d_payload, symbol, day_cursor, day_cursor))
+                day_cursor += timedelta(days=1)
         added = append_frame(path, pd.DataFrame(rows))
         print(f"kline {symbol} +{added}d -> {last_day(path)}")
         return found
@@ -665,6 +698,14 @@ def write_manifest(
     notes: list[str],
 ) -> None:
     unique: dict[str, dict[str, object]] = {}
+    if path.is_file():
+        try:
+            prior = json.loads(path.read_text(encoding="utf-8"))
+            for item in prior.get("sources", []):
+                if isinstance(item, dict) and "url" in item:
+                    unique[str(item["url"])] = item
+        except Exception:
+            pass
     for item in files:
         unique[str(item["url"])] = item
     payload = {
@@ -691,6 +732,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--manifest", type=Path, default=default_manifest())
     parser.add_argument("--min-interval", type=float, default=0.12)
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--include-daily", action="store_true", help="Extend beyond the latest complete month using verified daily archives and confirmed OKX UTC bars.")
     parser.add_argument("--check-only", action="store_true")
     args = parser.parse_args(argv)
     panel_root = args.panel_root
@@ -703,16 +745,23 @@ def main(argv: list[str] | None = None) -> int:
     cached_end = last_day(panel_root / "data_binance" / "BTCUSDT.parquet")
     if cached_end is None:
         raise SystemExit("BTCUSDT kline cache has no days")
-    end = latest_complete_month(client, cached_end)
-    print(f"public panel end date {end.isoformat()}")
+    monthly_end = latest_complete_month(client, min(cached_end, date(cached_end.year, cached_end.month, 1)))
+    end = latest_daily_archive(client, monthly_end) if args.include_daily else monthly_end
+    okx_end = (end + timedelta(days=1)) if args.include_daily else end
+    print(f"public panel end date {end.isoformat()} (monthly_end={monthly_end.isoformat()}, okx_end={okx_end.isoformat()})")
     if args.check_only:
         return 0
     files: list[dict[str, object]] = []
     files.extend(extend_klines(client, args.raw_root, panel_root, end, args.workers))
-    files.extend(extend_funding(client, args.raw_root, panel_root, end, args.workers))
+    files.extend(extend_funding(client, args.raw_root, panel_root, monthly_end, args.workers))
     files.extend(extend_open_interest(client, args.raw_root, panel_root, end, args.workers))
-    okx_files, notes = extend_okx(client, args.raw_root, panel_root, end)
+    okx_files, notes = extend_okx(client, args.raw_root, panel_root, okx_end)
     files.extend(okx_files)
+    if args.include_daily and end > monthly_end:
+        notes.append(
+            f"Binance Vision daily klines and OI metrics extended through {end.isoformat()}; "
+            f"Binance Vision fundingRate is monthly-only and ends {monthly_end.isoformat()} (never imputed)."
+        )
     notes.insert(
         0,
         "Binance Vision monthly klines and funding, and daily metrics, plus OKX public candle and funding-rate history. No API key.",

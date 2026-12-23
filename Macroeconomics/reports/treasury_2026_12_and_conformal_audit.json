@@ -1,0 +1,211 @@
+{
+  "project": "macroeconomics",
+  "official_treasury_2026_refresh": {
+    "provenance": "official_agency_archive",
+    "source": "US_TREASURY_DAILY_PAR_YIELD_CURVE",
+    "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+    "sha256": "cb07093bf4dca7cc79920f6a29bdb2d11d9e2fb8c794ec92f35f96f9c0d33fab",
+    "bytes": 19874,
+    "availability_rule": "source_date_23_59_59_999999_America_New_York; observation history, not revision vintages",
+    "first_observation_date_2026": "2026-01-02",
+    "latest_observation_date_2026": "2026-12-22",
+    "total_2026_observations": 244,
+    "new_observations_since_2026_08_07": 93,
+    "latest_snapshot": {
+      "observation_date": "2026-12-22",
+      "availability_utc": "2026-12-23T04:59:59.999999+00:00",
+      "cmt_3m": 4.45,
+      "cmt_2y": 4.85,
+      "cmt_10y": 5.02,
+      "cmt_30y": 5.41,
+      "spread_10y_minus_3m": 0.57,
+      "spread_10y_minus_2y": 0.17
+    },
+    "monthly_2026_summary": [
+      {
+        "month": "2026-01",
+        "trading_days": 20,
+        "cmt_10y_close": 4.26,
+        "cmt_2y_close": 3.52,
+        "cmt_3m_close": 3.67,
+        "spread_10y_3m_close": 0.59,
+        "spread_10y_2y_close": 0.74
+      },
+      {
+        "month": "2026-02",
+        "trading_days": 19,
+        "cmt_10y_close": 3.97,
+        "cmt_2y_close": 3.38,
+        "cmt_3m_close": 3.67,
+        "spread_10y_3m_close": 0.3,
+        "spread_10y_2y_close": 0.59
+      },
+      {
+        "month": "2026-03",
+        "trading_days": 22,
+        "cmt_10y_close": 4.3,
+        "cmt_2y_close": 3.79,
+        "cmt_3m_close": 3.7,
+        "spread_10y_3m_close": 0.6,
+        "spread_10y_2y_close": 0.51
+      },
+      {
+        "month": "2026-04",
+        "trading_days": 22,
+        "cmt_10y_close": 4.4,
+        "cmt_2y_close": 3.88,
+        "cmt_3m_close": 3.68,
+        "spread_10y_3m_close": 0.72,
+        "spread_10y_2y_close": 0.52
+      },
+      {
+        "month": "2026-05",
+        "trading_days": 20,
+        "cmt_10y_close": 4.45,
+        "cmt_2y_close": 3.98,
+        "cmt_3m_close": 3.69,
+        "spread_10y_3m_close": 0.76,
+        "spread_10y_2y_close": 0.47
+      },
+      {
+        "month": "2026-06",
+        "trading_days": 21,
+        "cmt_10y_close": 4.44,
+        "cmt_2y_close": 4.14,
+        "cmt_3m_close": 3.87,
+        "spread_10y_3m_close": 0.57,
+        "spread_10y_2y_close": 0.3
+      },
+      {
+        "month": "2026-07",
+        "trading_days": 22,
+        "cmt_10y_close": 4.75,
+        "cmt_2y_close": 4.28,
+        "cmt_3m_close": 3.83,
+        "spread_10y_3m_close": 0.92,
+        "spread_10y_2y_close": 0.47
+      },
+      {
+        "month": "2026-08",
+        "trading_days": 21,
+        "cmt_10y_close": 4.75,
+        "cmt_2y_close": 4.34,
+        "cmt_3m_close": 3.91,
+        "spread_10y_3m_close": 0.84,
+        "spread_10y_2y_close": 0.41
+      },
+      {
+        "month": "2026-09",
+        "trading_days": 21,
+        "cmt_10y_close": 5.29,
+        "cmt_2y_close": 4.88,
+        "cmt_3m_close": 4.2,
+        "spread_10y_3m_close": 1.09,
+        "spread_10y_2y_close": 0.41
+      },
+      {
+        "month": "2026-10",
+        "trading_days": 21,
+        "cmt_10y_close": 4.94,
+        "cmt_2y_close": 4.56,
+        "cmt_3m_close": 4.16,
+        "spread_10y_3m_close": 0.78,
+        "spread_10y_2y_close": 0.38
+      },
+      {
+        "month": "2026-11",
+        "trading_days": 19,
+        "cmt_10y_close": 4.93,
+        "cmt_2y_close": 4.74,
+        "cmt_3m_close": 4.32,
+        "spread_10y_3m_close": 0.61,
+        "spread_10y_2y_close": 0.19
+      },
+      {
+        "month": "2026-12",
+        "trading_days": 16,
+        "cmt_10y_close": 5.02,
+        "cmt_2y_close": 4.85,
+        "cmt_3m_close": 4.45,
+        "spread_10y_3m_close": 0.57,
+        "spread_10y_2y_close": 0.17
+      }
+    ]
+  },
+  "multihorizon_conformal_calibration": {
+    "strict_timing_violations": 0,
+    "horizons_evaluated": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "provenance_note": "Multi-horizon conformal benchmark runs on the committed synthetic_payroll fixture (demonstrating zero-leakage software & interval calibration behavior, not U.S. economic claims).",
+    "results": [
+      {
+        "horizon_months_ahead": 0,
+        "horizon_label": "target_release_nowcast",
+        "provenance": "synthetic_fixture",
+        "target": "PAYEMS_change_mom_thousands",
+        "nominal_coverage": 0.9,
+        "oos_forecasts": 80,
+        "rmse": 24.284,
+        "mae": 19.729,
+        "conformal_empirical_coverage": 0.925,
+        "conformal_mean_width": 100.754,
+        "conformal_winkler_score": 113.036,
+        "gaussian_in_sample_empirical_coverage": 0.7375,
+        "gaussian_mean_width": 60.219,
+        "gaussian_winkler_score": 106.588
+      },
+      {
+        "horizon_months_ahead": 1,
+        "horizon_label": "1_month_ahead",
+        "provenance": "synthetic_fixture",
+        "target": "PAYEMS_change_mom_thousands",
+        "nominal_coverage": 0.9,
+        "oos_forecasts": 78,
+        "rmse": 31.218,
+        "mae": 25.463,
+        "conformal_empirical_coverage": 0.9487,
+        "conformal_mean_width": 128.629,
+        "conformal_winkler_score": 134.022,
+        "gaussian_in_sample_empirical_coverage": 0.7051,
+        "gaussian_mean_width": 73.003,
+        "gaussian_winkler_score": 152.885
+      },
+      {
+        "horizon_months_ahead": 2,
+        "horizon_label": "2_month_ahead",
+        "provenance": "synthetic_fixture",
+        "target": "PAYEMS_change_mom_thousands",
+        "nominal_coverage": 0.9,
+        "oos_forecasts": 76,
+        "rmse": 39.211,
+        "mae": 32.605,
+        "conformal_empirical_coverage": 0.9211,
+        "conformal_mean_width": 149.495,
+        "conformal_winkler_score": 166.911,
+        "gaussian_in_sample_empirical_coverage": 0.6842,
+        "gaussian_mean_width": 86.545,
+        "gaussian_winkler_score": 193.291
+      },
+      {
+        "horizon_months_ahead": 3,
+        "horizon_label": "3_month_ahead",
+        "provenance": "synthetic_fixture",
+        "target": "PAYEMS_change_mom_thousands",
+        "nominal_coverage": 0.9,
+        "oos_forecasts": 74,
+        "rmse": 42.235,
+        "mae": 32.941,
+        "conformal_empirical_coverage": 0.9054,
+        "conformal_mean_width": 174.459,
+        "conformal_winkler_score": 207.871,
+        "gaussian_in_sample_empirical_coverage": 0.7162,
+        "gaussian_mean_width": 92.232,
+        "gaussian_winkler_score": 226.953
+      }
+    ]
+  }
+}

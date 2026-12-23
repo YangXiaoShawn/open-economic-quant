@@ -35,7 +35,7 @@ github_url: https://github.com/YangXiaoShawn/open-economic-quant/tree/main/EMFac
 site_url: https://yangxiaoshawn.github.io/projects/em-factor-timing/
 dataset_url: https://huggingface.co/datasets/ShawnChamberlain/open-economic-quant-research-data/tree/main/EMFactorTiming
 space_url: https://huggingface.co/spaces/ShawnChamberlain/open-economic-quant-research-observatory?project=em-factor-timing
-last_updated: 2026-12-16
+last_updated: 2026-12-22
 limitations: Evidence is out-of-sample predictive comparison, not causal identification. Factor returns are gross of their own stock-level rebalancing costs and signed by the original studies, so Sharpe levels must be read comparatively. Results depend on factor weighting (equal-weighted factors show positive R2_OS vs shrinkage mean, whereas capped value-weighted factors do not). The 312-month summary's kappa=240 rank and 75/25 blend were selected on that same sample; the walk-forward path is in reports/jkp_em/walk_forward_summary.csv. The adaptive-kappa row in that summary was not reproduced.
 catalog:
   field: emerging-markets

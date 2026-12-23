@@ -43,7 +43,8 @@ from polymarket_factors.config import (
 logger = logging.getLogger(__name__)
 
 GAMMA_MARKETS_URL = f"{POLYMARKET_GAMMA_API}/markets"
-CLOB_HISTORY_URL  = f"{POLYMARKET_CLOB_API}/prices-history"
+CLOB_HISTORY_URL  = "https://data-api.polymarket.com/v2/prices-history"
+LEGACY_CLOB_HISTORY_URL = f"{POLYMARKET_CLOB_API}/prices-history"
 REQUEST_TIMEOUT   = 15
 MAX_WORKERS       = 40      # parallel HTTP workers
 CACHE_TTL_HOURS   = 4       # reuse cached data for up to 4 hours
@@ -158,7 +159,7 @@ def fetch_active_markets(limit: int = 500) -> List[Dict]:
                     "closed":    "false",
                     "limit":     batch_size,
                     "offset":    offset,
-                    "order":     "volume",
+                    "order":     "volumeNum",
                     "ascending": "false",
                 },
                 timeout=REQUEST_TIMEOUT,
@@ -195,7 +196,7 @@ def fetch_recently_closed_markets(limit: int = 1000, closed_within_days: int = 1
                     "closed":    "true",
                     "limit":     batch_size,
                     "offset":    offset,
-                    "order":     "volume",
+                    "order":     "volumeNum",
                     "ascending": "false",
                 },
                 timeout=REQUEST_TIMEOUT,
@@ -311,12 +312,16 @@ def fetch_daily_prices(
     try:
         resp = _session.get(
             CLOB_HISTORY_URL,
-            params={"market": token_id, "interval": "max", "fidelity": 1440},
+            params={"token_id": token_id, "interval": "max", "bucket_seconds": 43200},
             timeout=REQUEST_TIMEOUT,
         )
         resp.raise_for_status()
         payload = resp.json()
-        history = payload.get("history", [])
+        raw_pts = payload.get("data") if "data" in payload else payload.get("history", [])
+        history = [
+            {"t": pt["timestamp"], "p": pt["price"]} if "timestamp" in pt else pt
+            for pt in (raw_pts or [])
+        ]
     except Exception as exc:
         logger.debug("CLOB history failed for token %s: %s", token_id[:20], exc)
         return None

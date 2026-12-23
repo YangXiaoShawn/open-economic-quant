@@ -1,0 +1,227 @@
+{
+  "run_id": "binance-public-sample-2026-12-22",
+  "status": "complete",
+  "evidence_tier": "PUBLIC_SAMPLE_PARTIAL",
+  "data": {
+    "all_requested_ranges_complete": false,
+    "availability_basis": "exchange_event_time_proxy",
+    "configured_requested_evidence_tier": "PUBLIC_SAMPLE_PARTIAL",
+    "local_receipt_time_available": false,
+    "mode": "binance_rest_trade_only",
+    "observed_end_ts_ns": 1797948899542000000,
+    "observed_end_utc": "2026-12-22T14:14:59.542000000Z",
+    "observed_start_ts_ns": 1797948000344000000,
+    "observed_start_utc": "2026-12-22T14:00:00.344000000Z",
+    "reader_effective_evidence_tier": "PUBLIC_SAMPLE_PARTIAL",
+    "row_bound": 24000,
+    "rows": 22462,
+    "source": "binance_spot_rest",
+    "symbol_coverage": [
+      {
+        "complete_range": false,
+        "observed_end_inclusive_utc": "2026-12-22T14:09:40.149000000Z",
+        "observed_start_utc": "2026-12-22T14:00:00.536000000Z",
+        "rows": 12000,
+        "symbol": "BTCUSDT"
+      },
+      {
+        "complete_range": true,
+        "observed_end_inclusive_utc": "2026-12-22T14:14:59.542000000Z",
+        "observed_start_utc": "2026-12-22T14:00:00.344000000Z",
+        "rows": 10462,
+        "symbol": "ETHUSDT"
+      }
+    ],
+    "symbols": [
+      "BTCUSDT",
+      "ETHUSDT"
+    ]
+  },
+  "research": {
+    "bootstrap_contract": {
+      "block_policy": "fixed_contiguous_2x_label_horizon",
+      "block_width_trades": 40,
+      "samples": 500,
+      "seeded": true,
+      "status": "dependence diagnostic, not confirmatory significance"
+    },
+    "descriptive_analysis": {
+      "descriptive_only": true,
+      "economic_claim_authorized": false,
+      "manifest": "analysis/manifest.json"
+    },
+    "evaluation_contract": "separate per-symbol expanding purged walk-forward",
+    "hypothesis_evaluation": {
+      "artifact": "metrics/hypothesis_evaluation.json",
+      "baseline": "historical_prior",
+      "caveat": "Exploratory paired percentile interval on a bounded retrospective sample; it is a dependence diagnostic, not a p-value, confirmatory significance test, or basis for rejecting H0.",
+      "cross_instrument_conclusion": "No pooled or cross-instrument conclusion is inferred: BTCUSDT and ETHUSDT are separate sample-specific diagnostics. They cannot support a persistent-alpha claim, regardless of their point-estimate directions.",
+      "cross_instrument_pooling": false,
+      "delta_definition": "selected_model_minus_historical_prior",
+      "exploratory": true,
+      "hypotheses": [
+        "H0",
+        "H1_exploratory"
+      ],
+      "metric": "log_loss",
+      "paired_on": [
+        "row_id",
+        "bootstrap_block"
+      ],
+      "per_symbol_only": true,
+      "persistent_alpha_claim_authorized": false,
+      "significance_claim_authorized": false
+    },
+    "label_horizon_trades": 20,
+    "question": "whether recent observable aggregate-trade direction and size contain out-of-time information about future trade-price direction",
+    "selection_contract": "validation folds only; final test never used for selection",
+    "symbols": {
+      "BTCUSDT": {
+        "comparison": "models/btcusdt/comparison.parquet",
+        "evaluation_frame": "research/btcusdt/evaluation_frame.parquet",
+        "feature_columns": [
+          "log_trade_return_1",
+          "signed_trade_volume_w5",
+          "trade_volume_w5",
+          "trade_imbalance_w5",
+          "signed_trade_volume_w20",
+          "trade_volume_w20",
+          "trade_imbalance_w20",
+          "signed_trade_volume_w100",
+          "trade_volume_w100",
+          "trade_imbalance_w100",
+          "trade_count_w50",
+          "trade_intensity_w50",
+          "realized_volatility_w100"
+        ],
+        "folds": "research/btcusdt/folds.json",
+        "paired_hypothesis_evaluation": {
+          "baseline": "historical_prior",
+          "block_column": "bootstrap_block",
+          "block_policy": "fixed_contiguous_2x_label_horizon",
+          "block_width_trades": 40,
+          "caveat": "Exploratory paired percentile interval on a bounded retrospective sample; it is a dependence diagnostic, not a p-value, confirmatory significance test, or basis for rejecting H0.",
+          "ci_high": -0.2664991341057252,
+          "ci_level": 0.95,
+          "ci_low": -0.47750907054205727,
+          "cross_instrument_conclusion": "No pooled or cross-instrument conclusion is inferred: BTCUSDT and ETHUSDT are separate sample-specific diagnostics. They cannot support a persistent-alpha claim, regardless of their point-estimate directions.",
+          "delta_definition": "selected_model_minus_historical_prior",
+          "exploratory": true,
+          "favorable_direction": "negative_selected_minus_prior_is_favorable",
+          "h0_rejection_authorized": false,
+          "interval_relation_to_zero": "entirely_favorable",
+          "metric": "log_loss",
+          "n_blocks": 33,
+          "n_obs": 1298,
+          "paired_blocks_identical": true,
+          "paired_row_ids_identical": true,
+          "point_assessment": "favorable_point_only",
+          "point_delta": -0.3865738237398646,
+          "point_favorable": true,
+          "samples": 500,
+          "seed": 20281222,
+          "selected_model": "tree_depth_2",
+          "significance_claim_authorized": false,
+          "status": "ok",
+          "symbol": "BTCUSDT"
+        },
+        "predictions": "models/btcusdt/predictions.parquet",
+        "research_frame": "research/btcusdt/research_frame.parquet",
+        "selected_model": "tree_depth_2",
+        "selected_test_predictions": "models/btcusdt/selected_test_predictions.parquet",
+        "selection_metric": "log_loss",
+        "selection_source": "validation folds only",
+        "temporal_audit": {
+          "continuity_segments": 1,
+          "labeled_rows": 11980,
+          "right_censored_rows": 20,
+          "rows": 12000
+        },
+        "test_end_utc": "2026-12-22T14:09:40.149000000Z",
+        "test_start_utc": "2026-12-22T14:08:32.530000000Z",
+        "test_used_for_selection": false
+      },
+      "ETHUSDT": {
+        "comparison": "models/ethusdt/comparison.parquet",
+        "evaluation_frame": "research/ethusdt/evaluation_frame.parquet",
+        "feature_columns": [
+          "log_trade_return_1",
+          "signed_trade_volume_w5",
+          "trade_volume_w5",
+          "trade_imbalance_w5",
+          "signed_trade_volume_w20",
+          "trade_volume_w20",
+          "trade_imbalance_w20",
+          "signed_trade_volume_w100",
+          "trade_volume_w100",
+          "trade_imbalance_w100",
+          "trade_count_w50",
+          "trade_intensity_w50",
+          "realized_volatility_w100"
+        ],
+        "folds": "research/ethusdt/folds.json",
+        "paired_hypothesis_evaluation": {
+          "baseline": "historical_prior",
+          "block_column": "bootstrap_block",
+          "block_policy": "fixed_contiguous_2x_label_horizon",
+          "block_width_trades": 40,
+          "caveat": "Exploratory paired percentile interval on a bounded retrospective sample; it is a dependence diagnostic, not a p-value, confirmatory significance test, or basis for rejecting H0.",
+          "ci_high": -0.012134511245599083,
+          "ci_level": 0.95,
+          "ci_low": -0.2850438257285387,
+          "cross_instrument_conclusion": "No pooled or cross-instrument conclusion is inferred: BTCUSDT and ETHUSDT are separate sample-specific diagnostics. They cannot support a persistent-alpha claim, regardless of their point-estimate directions.",
+          "delta_definition": "selected_model_minus_historical_prior",
+          "exploratory": true,
+          "favorable_direction": "negative_selected_minus_prior_is_favorable",
+          "h0_rejection_authorized": false,
+          "interval_relation_to_zero": "entirely_favorable",
+          "metric": "log_loss",
+          "n_blocks": 17,
+          "n_obs": 653,
+          "paired_blocks_identical": true,
+          "paired_row_ids_identical": true,
+          "point_assessment": "favorable_point_only",
+          "point_delta": -0.16269530609939475,
+          "point_favorable": true,
+          "samples": 500,
+          "seed": 20381222,
+          "selected_model": "tree_depth_2",
+          "significance_claim_authorized": false,
+          "status": "ok",
+          "symbol": "ETHUSDT"
+        },
+        "predictions": "models/ethusdt/predictions.parquet",
+        "research_frame": "research/ethusdt/research_frame.parquet",
+        "selected_model": "tree_depth_2",
+        "selected_test_predictions": "models/ethusdt/selected_test_predictions.parquet",
+        "selection_metric": "log_loss",
+        "selection_source": "validation folds only",
+        "temporal_audit": {
+          "continuity_segments": 1,
+          "labeled_rows": 10442,
+          "right_censored_rows": 20,
+          "rows": 10462
+        },
+        "test_end_utc": "2026-12-22T14:14:59.542000000Z",
+        "test_start_utc": "2026-12-22T14:13:10.859000000Z",
+        "test_used_for_selection": false
+      }
+    },
+    "target": "future_trade_up"
+  },
+  "execution_assumptions": {
+    "capacity_calculated": false,
+    "fills_calculated": false,
+    "pnl_calculated": false,
+    "profitability_claim_authorized": false,
+    "reason": "Not run: aggregate-trade history has no contemporaneous quotes, depth, queue state, or local receipt clock, so execution, fees-to-alpha conversion, P&L, fills, and capacity would be unsupported claims.",
+    "status": "NOT_RUN"
+  },
+  "warnings": [
+    "PUBLIC_SAMPLE_PARTIAL: results are bounded, retrospective, and sample-specific.",
+    "Exchange event time is an availability proxy and not local receipt evidence.",
+    "Not run: aggregate-trade history has no contemporaneous quotes, depth, queue state, or local receipt clock, so execution, fees-to-alpha conversion, P&L, fills, and capacity would be unsupported claims.",
+    "Bootstrap intervals are dependence diagnostics and not significance claims.",
+    "No pooled or cross-instrument conclusion is inferred: BTCUSDT and ETHUSDT are separate sample-specific diagnostics. They cannot support a persistent-alpha claim, regardless of their point-estimate directions."
+  ]
+}
