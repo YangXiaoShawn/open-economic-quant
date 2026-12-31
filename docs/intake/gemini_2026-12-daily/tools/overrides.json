@@ -1,0 +1,117 @@
+{
+  "_comment": "Manual intake decisions keyed by PDF SHA-256 (never by row number). Each entry documents scope_fit, abstract-grounded scope_reason, and any explicit metadata override with its reason.",
+  "b9c86c3c8f16afa202703f423451c8a2b5dba32f2340859146c05c8dd0eee721": {
+    "scope_fit": "in_scope",
+    "scope_reason": "Proves minimax sample-complexity reductions for bounded-rate AMM optimal execution using completed execution-and-recovery price tapes under exponential-mixture recovery laws, fitting Microstructure and crypto execution modeling."
+  },
+  "001d909492ac6b4b437b1dac3b6e60362ac5fb9b967213abe19422409dd15000": {
+    "scope_fit": "in_scope",
+    "scope_reason": "Audits whether LightGBM and Kairos-64 predictive rankings hold after 3 bps trading costs and action-mapping rules on 90 days of two-asset, two-venue crypto limit-order-book data, directly matching Microstructure and CryptoFactors post-cost auditing."
+  },
+  "45530d97077d88d9250a69b608e55ed423167cb8cb9d453b0366a3c8d8e420c0": {
+    "scope_fit": "in_scope",
+    "scope_reason": "Constructs a four-year millisecond-aligned Web3 news and user-interaction benchmark pairing recommendation rankings with controlled crypto trading backtests under execution constraints, fitting CryptoFactors empirical evaluation.",
+    "note": "Staged PDF is 1,269,513 bytes (32 pages) vs larger arXiv PDF noted by routing; page 1 title, all 10 authors, and abstract match arXiv:2612.23017 verbatim."
+  },
+  "6e3f29a9e80f31607d9c884c2e6a7778dd8beb3ccbe91e01e8001265bb0a5da9": {
+    "scope_fit": "in_scope",
+    "scope_reason": "Extends discrete-time prediction-market theory to continuous time with intra-period bet adjustments and proves price convergence to conditional expected payoffs under strategy survival, providing a theoretical benchmark for PolymarketFactors.",
+    "authors_override": "Dmitry Shatilovich; Aleksandra Tokaeva",
+    "override_reason": "PDF page 1 displays Dmitry Shatilovich (affiliation 1,3, left) before Aleksandra Tokaeva (affiliation 2,3, right) with stamp arXiv:2612.23296v1; arXiv/OpenAlex metadata lists Aleksandra Tokaeva first, with identical author name spellings."
+  },
+  "bb6c1f539a6b57af40552840847b0df1437ebd710dcc22d36892270bf5da53a6": {
+    "scope_fit": "in_scope",
+    "scope_reason": "Trains a 3.54M-parameter continuous-time state-space model with fused Triton scans on raw asynchronous trade streams to forecast 5s-to-15m order-flow imbalance, volatility, and returns across BTC/ETH five-venue transfers and 60-day SUIUSDT futures, directly fitting Microstructure and CryptoFactors."
+  },
+  "c11ff91f206c26f3f108f8e2c14656a58b60cdea7947cf066165ae91cb9f750f": {
+    "scope_fit": "in_scope",
+    "scope_reason": "Develops a doubly robust network causal tree with AIPW under approximate neighborhood interference to estimate heterogeneous direct and cross-cluster spillover effects on observational networks, directly fitting CasualLab interference and HTE research."
+  },
+  "c4dcf376362d321c05ee81eb50da48855f2b9976b6a3a573ce80b7b98c8afe5f": {
+    "scope_fit": "in_scope",
+    "scope_reason": "Analyzes 1.05 million Ethereum relay-delivered blocks and 327.3 million MEV-Boost bid submissions to characterize stratified oligopoly concentration and repricing across block-building payment regimes, fitting Microstructure and empirical crypto market-structure research."
+  },
+  "191e0c34db57a38e7d13d6f8aa323d621de7a6373caa293b1f703a8057b9df1a": {
+    "scope_fit": "off_topic",
+    "scope_reason": "Fine-tunes five open-weight LLMs on Intent2Tx to implant and defend against hidden backdoors (steering, sabotage, rescaling) and measures unprompted stablecoin preferences; this is LLM/agent security (cs.AI/cs.CR) outside open-economic-quant's empirical economics and quant-finance charter, which also forbids autonomous live execution."
+  },
+  "337f65b4f72b6efc60dd634de7de4277ca5e2d58eed94906c22e4e1c54e22cfc": {
+    "scope_fit": "in_scope",
+    "scope_reason": "Derives partial-identification interval certificates for HHI, Gini, and Shannon entropy concentration metrics under omitted small holdings and controller attribution uncertainty, applied to Bitcoin and Ethereum distributions, fitting applied econometrics (econ.EM) and crypto measurement."
+  },
+  "5bf3272362231bc1a32657e3fb051e22741a5435ec2e67e9bbed3e44a85dd898": {
+    "scope_fit": "in_scope",
+    "scope_reason": "Uses on-chain Solana Kamino and Loopscale lending data and dated terms for 17 tokenised RWA funds to simulate risk-adjusted yield, exit liquidity, and looped-leverage unwinds across nine simulated market conditions, fitting quantitative crypto-finance risk modeling."
+  },
+  "82e01f8a583fe954e419afe8d8e33220290c560659d6b30d0f815983aa388a00": {
+    "scope_fit": "in_scope",
+    "scope_reason": "Proposes a regime-normalized, tail-robust, direction-aware training loss (RNAD) tested under chronological splits across four deep time-series backbones and nine financial assets including US500 and USDJPY, fitting ML financial forecasting in EMFactorTiming and Macroeconomics.",
+    "kind_override": "paper",
+    "venue_override": "International Journal of Complexity in Applied Science and Technology; arXiv (cs.LG)",
+    "override_reason": "Crossref confirms published journal-article DOI 10.1504/ijcast.2026.10081325 in International Journal of Complexity in Applied Science and Technology (2026); staged PDF is the arXiv:2612.31595v1 preprint."
+  },
+  "f86bed1470745f82e1d60af1f45c22bb68c586c9db832585f20f388cefe11e63": {
+    "scope_fit": "in_scope",
+    "scope_reason": "Introduces a wavelet-transform procedure calibrated via LPPLS to choose embedding delay and window size for persistent-homology early-warning detection on the 2008 S&P 500 and 2018 Bitcoin crashes, fitting quantitative market-instability modeling."
+  },
+  "21e5174b47317b74f7ce2eaca07cf08bf13283956a67c56bbde2f1cdc42e906f": {
+    "scope_fit": "in_scope",
+    "scope_reason": "Applies VAR-based connectedness across daily 2015-2026 returns and higher-power transformations for six developed and emerging equity indices (Nifty 50, S&P 500, DAX, FTSE 100, Nikkei 225, Hang Seng), fitting EMFactorTiming and empirical international finance."
+  },
+  "ca9c6db64ad6794689e64035703ffb9e0b792913b1097e5f114366c5d0fdc90b": {
+    "scope_fit": "in_scope",
+    "scope_reason": "Examines 7.36 million on-chain yen, euro, and gold perpetual-contract trades against external reference quotes during open and closed sessions to quantify weekend premium divergence and reopening price discovery, directly fitting CryptoFactors and Microstructure."
+  },
+  "afe5aba9333b7d858a4a5b31611fc1f7f5cff7e289874c0706d4449d4732f93d": {
+    "scope_fit": "in_scope",
+    "scope_reason": "Derives the semiparametric efficiency bound for rank-weighted average treatment effects (Qini, AUTOC) and introduces denoised IPW covariate adjustment validated in a randomized field experiment, directly fitting CasualLab targeting policy evaluation."
+  },
+  "179b95875bcce0e286d7bf1a4024560abdd903919cd2b756df936cda34bf3e0c": {
+    "scope_fit": "in_scope",
+    "scope_reason": "Formalizes cointegration breakdown and re-emergence in pairs trading as minimax-optimal online change-point detection with known or estimated hedge ratios and validates pause/resume signals empirically, fitting quantitative trading and econometrics."
+  },
+  "8d7c7008a371b3c7c34b6df078088de98a7d3216931b00eaccd208c0b56f3c26": {
+    "scope_fit": "in_scope",
+    "scope_reason": "Combines Brownian first-passage probabilities with rolling-quantile boundary calibration to forecast and rank drift-crossing risk across 150 stock, FX, cryptocurrency, and indicator series, fitting quantitative risk and monitoring research."
+  },
+  "96766d819348e90abcf3b99ae369c18f05f6e683e9629c7825b3c6aa2f48a35b": {
+    "scope_fit": "in_scope",
+    "scope_reason": "Expresses loss-versus-rebalancing for constant-function and proprietary AMMs via Brownian local time against depth measures, deriving Bachelier-strangle adverse-selection charges and Ethereum builder-ordering zero-LVR conditions, fitting Microstructure and crypto market design."
+  },
+  "1b2851f3179953c97c5db906c59e85efd9957ca8425a2f616f71791a45439a97": {
+    "scope_fit": "in_scope",
+    "scope_reason": "Fits GLMMs and two-part survival models to 2020-2024 transfer flows across 1,000 highly active Ethereum wallets, finding 76.3% of stablecoin inflows exit within 24 hours and surge during Terra-Luna, FTX, and SVB stress, fitting empirical crypto-economics."
+  },
+  "7d48cb0696fb16d78914b1a2410b43fc42109f2d61d6d03d96c954f52f007e95": {
+    "scope_fit": "in_scope",
+    "scope_reason": "Formulates risk-constrained minimum-variance auto-deleveraging via convex optimization and audits it on 39,482 reconstructed short positions in 18 Hyperliquid perpetual markets, where $544M of shorts were forcibly closed on 10 October 2025, directly fitting CryptoFactors and Microstructure."
+  },
+  "143167c3ecb1d767bc201cd1a941e3603dfb64681393aba1e0ad6e2926ec7d35": {
+    "scope_fit": "in_scope",
+    "scope_reason": "Fits address-level latent-class models of swap direction given the lagged market state on Uniswap v3 swaps, with a pre-specified held-out log-score test passed in three of four overlapping replication pools, directly fitting Microstructure and crypto order-flow forecasting."
+  },
+  "5562ca058d3c7a6cd43483f319d160958c415cd561665835905310d3acc4464b": {
+    "scope_fit": "in_scope",
+    "scope_reason": "Uses Tardis five-level order-book data on Binance perpetual futures (BTCUSDT, ETHUSDT, SOLUSDT, BNBUSDT, XRPUSDT, DOGEUSDT) to show queue-aware fill models, volume-matched controls, and time-shifted placebos overturn naive market-making profits, directly matching Microstructure and CryptoFactors."
+  },
+  "50e1aac346d05cf7024447f08aa4d0715cac4b38afc88f39c2e2b8b07e5d883e": {
+    "scope_fit": "in_scope",
+    "scope_reason": "Proves SNR upper bounds for cost-adjusted backtest comparisons of indirect network links and validates them across equities, industries, crypto perpetuals, hourly data, and volatility, directly fitting open-economic-quant backtest-power and factor methodology."
+  },
+  "004b02d3120f817a1785435da8bd887389f363fba0bca7d979d6f1c5f6b0bfbc": {
+    "scope_fit": "off_topic",
+    "scope_reason": "Conducts a Bitcoin full-node census, live mainnet sweeping experiment, and auditor for signature-free Taproot script-path reuse vulnerabilities; this is blockchain cryptographic/protocol security auditing rather than empirical economics, econometrics, or quantitative trading research."
+  },
+  "7056936cfda26f5de57b3f0c0df2f1fc564fb354a87766f7c8c95b4289709bfe": {
+    "scope_fit": "unsure",
+    "scope_reason": "Systematizes organizational-economics and mechanism-design theory on dispersed knowledge, delegation, and control-right concentration across blockchain order flow, data markets, and decentralized AI; conceptually adjacent to crypto market structure, but a pure theory survey without empirical data or econometric estimation."
+  },
+  "80fc9e6db393da4ee585022e2e2c1d3d6ad3f3036d236e1b1dd17cfd4b46a231": {
+    "scope_fit": "in_scope",
+    "scope_reason": "Evaluates DeepSeek-R1 and LLaMA 3 8B news-sentiment signals for 1-to-24-hour Bitcoin direction and Chronos price forecasting, reporting near-chance F1 (50-51%) and insignificant Diebold-Mariano tests, fitting CryptoFactors and negative-result empirical discipline."
+  },
+  "3f39c0dfbe5ec1e0d91e5b08aa170030b8d5508dde2bf8f6c79f3945ae980562": {
+    "scope_fit": "in_scope",
+    "scope_reason": "Trains a macroeconomic-conditioned GAN market simulator and distributional Bayesian-robust RL trading policies (mean and CVaR rules) evaluated on nine commodity, FX, and equity ETFs including COVID-19 regimes, fitting quantitative trading and macro-finance research."
+  }
+}
