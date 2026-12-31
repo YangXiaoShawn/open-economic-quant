@@ -41,7 +41,7 @@
   },
   "5bf3272362231bc1a32657e3fb051e22741a5435ec2e67e9bbed3e44a85dd898": {
     "scope_fit": "in_scope",
-    "scope_reason": "Uses on-chain Solana Kamino and Loopscale lending data and dated terms for 17 tokenised RWA funds to simulate risk-adjusted yield, exit liquidity, and looped-leverage unwinds across nine stress regimes, fitting quantitative crypto-finance risk modeling."
+    "scope_reason": "Uses on-chain Solana Kamino and Loopscale lending data and dated terms for 17 tokenised RWA funds to simulate risk-adjusted yield, exit liquidity, and looped-leverage unwinds across nine simulated market conditions, fitting quantitative crypto-finance risk modeling."
   },
   "82e01f8a583fe954e419afe8d8e33220290c560659d6b30d0f815983aa388a00": {
     "scope_fit": "in_scope",
@@ -84,11 +84,11 @@
   },
   "7d48cb0696fb16d78914b1a2410b43fc42109f2d61d6d03d96c954f52f007e95": {
     "scope_fit": "in_scope",
-    "scope_reason": "Formulates risk-constrained minimum-variance auto-deleveraging via convex optimization and audits 39,482 forcibly closed short positions ($544M) across 18 Hyperliquid perpetual markets during the October 2025 crash, directly fitting CryptoFactors and Microstructure."
+    "scope_reason": "Formulates risk-constrained minimum-variance auto-deleveraging via convex optimization and audits it on 39,482 reconstructed short positions in 18 Hyperliquid perpetual markets, where $544M of shorts were forcibly closed on 10 October 2025, directly fitting CryptoFactors and Microstructure."
   },
   "143167c3ecb1d767bc201cd1a941e3603dfb64681393aba1e0ad6e2926ec7d35": {
     "scope_fit": "in_scope",
-    "scope_reason": "Fits address-level latent-class state-conditional models of buy/sell responses to CEX-DEX price gaps across four Uniswap v3 pools with pre-registered out-of-sample log-score tests, directly fitting Microstructure and crypto order-flow forecasting."
+    "scope_reason": "Fits address-level latent-class models of swap direction given the lagged market state on Uniswap v3 swaps, with a pre-specified held-out log-score test passed in three of four overlapping replication pools, directly fitting Microstructure and crypto order-flow forecasting."
   },
   "5562ca058d3c7a6cd43483f319d160958c415cd561665835905310d3acc4464b": {
     "scope_fit": "in_scope",
