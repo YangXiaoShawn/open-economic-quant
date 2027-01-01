@@ -1,0 +1,233 @@
+{
+  "f514561d0e63f00e9adf75269363d9f2f932055fb25e45eceacfda401b4323d7": {
+    "rights_note": "Held for owner; PDF p.1: © 2026 IEEE. Personal use of this material is permitted. Permission from IEEE must be obtained for all other uses, including reprinting/republishing this material for advertising or promotional purposes, creating new collective works for resale or redistribution to servers or lists, or reuse of any copyrighted components of this work in other works.",
+    "why": "清单未列许可，按原件登记。 对照 arXiv 作者表，按 PDF 首页署名的缩写和顺序录入。 首页 IEEE 声明要求其他用途事先取得许可，交负责人判断。",
+    "authors": "S. Sachan; D. Fickett; R. Buchinger; T. Miller",
+    "hf_path": ""
+  },
+  "4c36f96ab108445f18d2ade69a0b3dd40e47d2ccbdf125cc0a81520fb26a92d7": {
+    "title": "Exposure of Virtual Asset Service Providers to Quantum Cryptanalysis: A Comparative Analysis with the Banking System and Public Blockchains in Brazil and the United States",
+    "rights_note": "Copied unchanged from source; no licence stated; full text stays on owner's Drive",
+    "why": "清单未列许可，按原件登记。arXiv API 题名在末尾截断为 United，按 PDF 首页补全末尾词 States。"
+  },
+  "28224d30127d34c7c4154ec0031556e98c4c85571f5eed3ea6d04a1cc6a6e8da": {
+    "rights_note": "Copied unchanged from source; no licence stated; full text stays on owner's Drive",
+    "why": "清单未列许可，按原件登记。 首页无明确稿件日期，年份采用所附 arXiv API 首次提交日期 2026-02-09。",
+    "identity_source": "arXiv API record 2602.08429 (year from submission); PDF p.1 (title and authors)"
+  },
+  "cc0a4545a287927577df6b08f319ec72dd12fd5be0c0ecbecb06cf057e22fd28": {
+    "rights_note": "Copied unchanged from source; no licence stated; full text stays on owner's Drive",
+    "why": "清单未列许可，按原件登记。 首页无明确稿件日期，年份采用所附 arXiv API 首次提交日期 2026-03-02。",
+    "identity_source": "arXiv API record 2603.01803 (year from submission); PDF p.1 (title and authors)"
+  },
+  "79e414152e0dc956870e8271a8ea8839d81a5d253a02da758cebe341e83628e8": {
+    "rights_note": "Copied unchanged from source; no licence stated; full text stays on owner's Drive",
+    "why": "清单未列许可，按原件登记。 首页无明确稿件日期，年份采用所附 arXiv API 首次提交日期 2026-05-04。",
+    "identity_source": "arXiv API record 2605.02354 (year from submission); PDF p.1 (title and authors)"
+  },
+  "4d66d578aae53ee12e6baa3dad196c84115879424230d896cfca5b39c7c4a3f2": {
+    "rights_note": "Copied unchanged from source; no licence stated; full text stays on owner's Drive",
+    "why": "清单未列许可，按原件登记。 首页无明确稿件日期，年份采用所附 arXiv API 首次提交日期 2026-01-28。",
+    "identity_source": "arXiv API record 2602.00138 (year from submission); PDF p.1 (title and authors)"
+  },
+  "b674ca58da9b59a3534f8a06808d53ed229710868f2682c5a462f77cff45aa26": {
+    "rights_note": "Copied unchanged from source; no licence stated; full text stays on owner's Drive",
+    "why": "清单未列许可，按原件登记。"
+  },
+  "2e5e2bb3b7f440703bc74ec0bd5f5235bca05972f284bee3fc24b23a54665468": {
+    "rights_note": "Copied unchanged from source; no licence stated; full text stays on owner's Drive",
+    "why": "清单未列许可，按原件登记。 首页无明确稿件日期，年份采用所附 arXiv API 首次提交日期 2026-01-09。",
+    "identity_source": "arXiv API record 2601.14272 (year from submission); PDF p.1 (title and authors)"
+  },
+  "2dcc49b3e09c2ea7943c59d1035f100b09dda49f26a4a3a65fa023ee0ce9e29c": {
+    "rights_note": "Copied unchanged from source; no licence stated; full text stays on owner's Drive",
+    "venue_or_series": "A version of this paper was published in Risk, 26 January 2018 (https://www.risk.net/comment/5388551/forecasting-crypto-crashes-with-bubble-analysis); arXiv (q-fin.RM)",
+    "why": "清单未列许可，按原件登记。 首页稿件日期为 24th February 2018，按所存版本计年。补录 arXiv 记录中的 journal_ref。",
+    "year": "2018"
+  },
+  "43b1d541074b78a8707de1d2f6a803f2a6ecc0e4964f93d49dc740f767b59707": {
+    "year": "2025",
+    "why": "首页稿件日期为 December 2025，按所存版本计年。"
+  },
+  "a21c5b3752dafeb60a072bd46520ef60db80c7752e2ecee78e7f26ddd2e02d5e": {
+    "year": "2025",
+    "why": "首页稿件日期为 December 2025，按所存版本计年。"
+  },
+  "03cad11df329fb9dc9823e0e0068818649c699e5c4e96eccd8249d6912a28aa8": {
+    "year": "2024",
+    "venue_or_series": "Quantitative Finance 26(2), 213-233 (2025); arXiv (q-fin.GN)",
+    "why": "首页稿件日期为 Sep 2024，按所存版本计年。补录 arXiv 记录中的 journal_ref。"
+  },
+  "1842e244d6057755c58c9b0a8d6e9db0b2b34b9c3f113b3c315d0691d55c4375": {
+    "year": "2025",
+    "why": "首页稿件日期为 Sep 17, 2025，按所存版本计年。"
+  },
+  "dfd1b0ace7ddee99ed3b4dbd2d2e4f885cbdde3844aced29805620990b74260a": {
+    "year": "2025",
+    "why": "首页稿件日期为 July 2025，按所存版本计年。"
+  },
+  "41c8487779b5cf38ab38f078e17550eb10eff67227abbb2480e22b35d5a345fc": {
+    "authors": "Daniel J. Aronoff; Kristian Praizner; Armin Sabouri",
+    "why": "对照 arXiv 作者表，按 PDF 首页署名的缩写和顺序录入。"
+  },
+  "7bab25c320b114d91192e47a3dcb1f1464862c84c98258fd6cbd426db5075ea9": {
+    "authors": "Griffin M. Kearney",
+    "why": "对照 arXiv 作者表，按 PDF 首页署名的缩写和顺序录入。"
+  },
+  "017f08ffbf7f7192ac67912d3c4f47be40a7f371669861903452d1879a991360": {
+    "authors": "Daniel J. Aronoff; F. Christopher Calabia; Anders Brownworth; Ashwanth Samuel; Neha Narula",
+    "why": "对照 arXiv 作者表，按 PDF 首页署名的缩写和顺序录入。"
+  },
+  "7e8785c52821584b68e98d6aa995af72b9eb02e046fc34a798933056114c21e3": {
+    "authors": "Ruixue Jing; Luis E. C. Rocha",
+    "why": "对照 arXiv 作者表，按 PDF 首页署名的缩写和顺序录入。"
+  },
+  "eb6a128aaff7a7a8b77a22c5572ca1938ff60c20188c91f4a80cfaf26f0b19b9": {
+    "authors": "I. J. Vera Marun",
+    "why": "对照 arXiv 作者表，按 PDF 首页署名的缩写和顺序录入。"
+  },
+  "78374f92ff2627961c74c8cfbc7ff290fa2df3be1dc6367460a10d5192edf16b": {
+    "authors": "R. Sadykhov; G. Goodell; P. Treleaven",
+    "why": "对照 arXiv 作者表，按 PDF 首页署名的缩写和顺序录入。 补入首页主标题下、作者栏前的副标题。",
+    "title": "Impacts of Economic Policies on Wealth Distribution in Token Economies — How do endogenous and exogenous economic policies impact wealth distribution in token economies?"
+  },
+  "22f5c6ce00bb2c3d4a94db2bc330c5ceaadd4b7eb0990246c2876384dd16efdb": {
+    "authors": "Pietro Saggese; Michael Sigmund; Burkhard Raunig; Esther Segalla; Bernhard Haslhofer; Christos A. Makridis",
+    "why": "对照 arXiv 作者表，按 PDF 首页署名的缩写和顺序录入。"
+  },
+  "c0899a0a6442654dd7a231c739fbe5a4a3fc9a64e06bbbf2e881e895f500950d": {
+    "authors": "R. Sadykhov; G. Goodell; P. Treleaven",
+    "why": "对照 arXiv 作者表，按 PDF 首页署名的缩写和顺序录入。 补入首页主标题下、作者栏前的副标题。",
+    "title": "Methodology for Modelling Token Economies and Performing Event Impact Analysis with DeTEcT — Methodology for modelling token economies using the DeTEcT framework and analysing the significance of event’s impacts on the token economy"
+  },
+  "709612d0bebb25a0d0cb34b694bbe89c76d6919d8060283b9830f842305058cb": {
+    "title": "ASRI: An Aggregated Systemic Risk Index for Cryptocurrency Markets — An Interpretable Crypto-Native Stress Composite for Retrospective Systemic-Risk Discrimination",
+    "why": "补入首页主标题下、作者栏前的副标题。"
+  },
+  "35f18b1cf4b251a1ed14d683e6a4d1796318a91ef4691f559143bd660d5b1517": {
+    "title": "Revisiting Sustainability by Design in AI Protocol Governance: An Empirical Review of Comparative Open and Corporate-Led Standards for the SDGs",
+    "identity_status": "verified",
+    "why": "首页 arXiv 编号及全部作者与 API 一致，保留首页题名。API 题名为 Revisiting Sustainability by Design in AI Protocol Governance: An Empirical Review of Comparative DAO and Corporate-Led Standards for the SDGs 首页脚注列出 DOI。",
+    "doi": "10.70314/is.2026.ai4sdg.1"
+  },
+  "b567dcab7eef2c5468849cbc623dd20eaa04a3e7568b879c3f58a048b0694af4": {
+    "title": "DeXposure-FM: A Time-series, Graph Foundation Model for Credit Exposures and Stability on Decentralised Financial Networks",
+    "identity_status": "verified",
+    "why": "首页 arXiv 编号及全部作者与 API 一致，保留首页题名。API 题名为 DeXposure-FM: A Time-series, Graph Foundation Model for Credit Exposures and Stability on Decentralized Financial Networks"
+  },
+  "0109ffd6cd65442726cd1cd41dfc20bd49c378e912e66a7ebc3745a180a75a03": {
+    "title": "Do Green Reserve Assets Impact Stablecoin Stability?",
+    "identity_status": "verified",
+    "why": "首页 arXiv 编号及全部作者与 API 一致，保留首页题名。API 题名为 GENIUS Effects on the Stablecoin Economy"
+  },
+  "94c0dea6b6606bed79be53fdb2991e67651d7cde6850c4d2ef38bf4caef2d394": {
+    "title": "Blockchain-Enabled Secure Logging for Fiscal Electronic Mechanisms: Evaluation of the Greek “eSEND” and myDATA Tax Systems",
+    "why": "首页题名中 eSEND 带引号。保留 arXiv 许可记录，并因首页 IEEE 声明要求其他用途事先取得许可交负责人判断。",
+    "rights_note": "arXiv non-exclusive licence; Held for owner; PDF p.1: © 2026 IEEE. Personal use of this material is permitted. Permission from IEEE must be obtained for all other uses, in any current or future media, including reprinting/republishing this material for advertising or promotional purposes, creating new collective works, for resale or redistribution to servers or lists, or reuse of any copyrighted component of this work in other works.",
+    "hf_path": ""
+  },
+  "f7e00d923e9828111a60e1cc473a99fd6fa69756b1173dcc41f85b0cfd6221b8": {
+    "doi": "10.1145/3858063.3858690",
+    "why": "首页脚注列出 DOI。"
+  },
+  "4728704d37fdbe6ee74c65f29a818f8ad65312d9d5545023c7fe015c72160089": {
+    "rights_note": "http://creativecommons.org/licenses/by/4.0/; PDF p.1: “an earlier contamination-only attribution is withdrawn.”",
+    "why": "首页摘要更正此前的结论。"
+  },
+  "2ed772044d7e3e063a2e873ad6939eea25696c1ddbd829a35e92b7c9df3e2a59": {
+    "rights_note": "http://creativecommons.org/licenses/by/4.0/; PDF p.1: “a self-correction of the author’s earlier significance claim.”; PDF p.2 fn.1: corrects and supersedes the p < 0.001 significance claim of Research Square preprint 10.21203/rs.3.rs-8323026 and its first-moment companion preprint.",
+    "why": "首页摘要及第2页脚注说明更正并取代此前预印本的显著性结论。"
+  },
+  "0068c3a1754f6209c4ce9a954ad9839a42e7221f76547e94c4965718e8205bf6": {
+    "rights_note": "http://creativecommons.org/licenses/by/4.0/; Authors describe or evaluate their own system or method: AdaptiveTrend",
+    "why": "首页机构署名及文中介绍的自研系统或方法。"
+  },
+  "55d2ed8560ee49180918f6a405e1168aa358a3c079fab20fd9ac105f196282a0": {
+    "rights_note": "http://creativecommons.org/licenses/by-nc-sa/4.0/; Authors describe or evaluate their own system or method: MLV (VLUE patent applications disclosed)",
+    "why": "首页机构署名及文中介绍的自研系统或方法。"
+  },
+  "960f102c85d2a3d7ca6f7c95e7cb338bfbc9fe4faf6cb7db86314b05f5dc0652": {
+    "rights_note": "arXiv non-exclusive licence; full text stays on owner's Drive; Authors describe or evaluate their own system or method: Quantum Futures Interactive",
+    "why": "首页机构署名及文中介绍的自研系统或方法。"
+  },
+  "9542ed4a5f8444c0600e3324fd5803f99a8ecccbbf8364b168d9d7ab73dfc8a4": {
+    "rights_note": "arXiv non-exclusive licence; full text stays on owner's Drive; Authors describe or evaluate their own system or method: ChainIT Transaction Truth",
+    "why": "首页机构署名及文中介绍的自研系统或方法。"
+  },
+  "f7db987b92a32d21ca4f497e22900e0156d6152463e61ba5e7b2cacb55ee52fc": {
+    "rights_note": "http://creativecommons.org/licenses/by/4.0/; Authors describe or evaluate their own system or method: Arbitrum One (Offchain)",
+    "why": "首页机构署名及文中介绍的自研系统或方法。"
+  },
+  "4ddb52760f301a1bcb93b93a69cf5dc534aa76a475c1aa820eadd66a0a778c53": {
+    "rights_note": "arXiv non-exclusive licence; full text stays on owner's Drive; Authors describe or evaluate their own system or method: ZAPs",
+    "why": "首页机构署名及文中介绍的自研系统或方法。"
+  },
+  "92725cee54860a3a40cfc31b13a6089bd5917aaa3777e88d6b9ae0aea907d047": {
+    "rights_note": "http://creativecommons.org/publicdomain/zero/1.0/; Authors describe or evaluate their own system or method: zLend",
+    "why": "首页机构署名及文中介绍的自研系统或方法。"
+  },
+  "e1739a7977f7037645ee804dff95b6ea36a7006b79977e59fa627d73b94f5700": {
+    "authors": "Gabriel Santana; Jemirsón Ramirez",
+    "why": "首页署名为 Gabriel Santana; Jemirsón Ramirez，按印刷姓名保留简称、变音符号或首字母间距。"
+  },
+  "fcf829a5723f4e1f8e2bab242bdd1f2564a4ba7e7ca2d3fe3c54671ef0612c84": {
+    "authors": "Matt Brigida",
+    "why": "首页署名为 Matt Brigida，按印刷姓名保留简称、变音符号或首字母间距。"
+  },
+  "35c455fae7e63d94209a1e98a7622ddf236a3782eb26065958380e63564a950b": {
+    "authors": "Matt Brigida",
+    "why": "首页署名为 Matt Brigida，按印刷姓名保留简称、变音符号或首字母间距。"
+  },
+  "45971d39b052d023ca14929ec71d5601f730f5de6ba4434af09dc7416c88e25d": {
+    "authors": "Gülşah Bıçkı; Taylan Akdoğan",
+    "why": "首页署名为 Gülşah Bıçkı; Taylan Akdoğan，按印刷姓名保留简称、变音符号或首字母间距。"
+  },
+  "a28f95d55fcbac06d0454d571b89bd5b31e8103b840622f7ab7962ec188dcd62": {
+    "authors": "Cathy W.S. Chen; Takaaki Koike; Aaron E. P. Lin",
+    "why": "首页署名为 Cathy W.S. Chen; Takaaki Koike; Aaron E. P. Lin，按印刷姓名保留简称、变音符号或首字母间距。"
+  },
+  "81ad8f79a9acbbd6ded9530b4c5345e0b340b4eb2dcd10e96bc492296bc9d3ff": {
+    "rights_note": "http://creativecommons.org/licenses/by/4.0/; PDF p.5: supersedes earlier version The Extremity Premium (arXiv:2602.07018), removes the agent-based model and withdraws the 81.6%/18.4% uncertainty decomposition and the earlier Abdi–Ranaldo regime row (+0.048, p = .003; “it must not be cited as replication.”)",
+    "why": "PDF 第5页注明取代旧版并撤回旧结果，限制仅针对旧结果引用，未禁止传阅本文。"
+  },
+  "f26b5b11d54b516f6a3b2586e822e8e101114711a6cc409e70bebabb4516517a": {
+    "rights_note": "http://creativecommons.org/licenses/by/4.0/; PDF p.8: “The flow data are licensed and are not redistributed.”",
+    "why": "PDF 第8页，作者声明期权流数据受许可限制，登记对象仅为论文。"
+  },
+  "23c0d18703015944f8b7429139f96df4bfa7e4cf0e8e8b7758dcbf6c7774944d": {
+    "rights_note": "http://creativecommons.org/licenses/by/4.0/; Mysten Labs co-author evaluates Sui execution on mainnet data",
+    "why": "首页列有企业研究人员及其研究对象。"
+  },
+  "f8bcd6d84046091ed47115b12d824a99d621f6219a5da73587d0059b124e55f4": {
+    "rights_note": "http://creativecommons.org/licenses/by-nc-nd/4.0/; Jasper Research authors evaluate their own volatility-surface predictor",
+    "why": "首页列有企业研究人员及其研究对象。"
+  },
+  "b7f468d13f6d9d34ad7bf61f5af9c01bb5ad1463c5339a65f987010894e669fc": {
+    "venue_or_series": "FinTech 2026, 5, 62; arXiv (cs.CE)",
+    "why": "按 arXiv API 记录补录 journal_ref。"
+  },
+  "90547ab31057321f218f92f31f85ceaf18c9dfa07d78b8a73a86ef6530283bef": {
+    "venue_or_series": "Proceedings of the 7th ACM International Conference on AI in Finance (ICAIF '26), 2026; arXiv (cs.CE)",
+    "why": "按 arXiv API 记录补录 journal_ref。"
+  },
+  "55e4fe08a048d0e9026921ebad990a17986a7a2ac7cb290ebc81a57021a47be5": {
+    "venue_or_series": "Chaos, Solitons & Fractals 213, 119238 (2026); arXiv (physics.soc-ph)",
+    "why": "按 arXiv API 记录补录 journal_ref。"
+  },
+  "e7d0841a8a6706606f867a4400744fcd1bd5aaa0b9028ce922aee5d159e7f6d4": {
+    "venue_or_series": "Fractal Fractional. 2026, 10(7), 442; arXiv (q-fin.CP)",
+    "why": "按 arXiv API 记录补录 journal_ref。"
+  },
+  "bb6abe3808b65c419fc7bd40aa72b2081cb8e2eda13b6d74084fd0f0ddec5722": {
+    "venue_or_series": "2026 IEEE International Conference on Blockchain and Cryptocurrency (ICBC), Brisbane, Australia, 2026, pp. 1-21; arXiv (q-fin.GN)",
+    "why": "按 arXiv API 记录补录 journal_ref。"
+  },
+  "160c67ce8961681673826c26b2da5dceaa7c14b218834b22d5339004fa58dafa": {
+    "venue_or_series": "In 7th ACM International Conference on AI in Finance (ICAIF '26), November 14-17, 2026, Milan, Italy. ACM, New York, NY, USA, 9 pages; arXiv (q-fin.PR)",
+    "why": "按 arXiv API 记录补录 journal_ref。"
+  },
+  "631983fa31016e1c9ae8244765348016c0b85c63ea3abc4a6d4bb03a93249043": {
+    "venue_or_series": "Entropy 2026, 28(7), 804; arXiv (q-fin.TR)",
+    "why": "按 arXiv API 记录补录 journal_ref。"
+  }
+}
