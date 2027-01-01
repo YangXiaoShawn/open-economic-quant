@@ -6,8 +6,9 @@
     "hf_path": ""
   },
   "4c36f96ab108445f18d2ade69a0b3dd40e47d2ccbdf125cc0a81520fb26a92d7": {
+    "title": "Exposure of Virtual Asset Service Providers to Quantum Cryptanalysis: A Comparative Analysis with the Banking System and Public Blockchains in Brazil and the United States",
     "rights_note": "Copied unchanged from source; no licence stated; full text stays on owner's Drive",
-    "why": "清单未列许可，按原件登记。"
+    "why": "清单未列许可，按原件登记。arXiv API 题名在末尾截断为 United，按 PDF 首页补全末尾词 States。"
   },
   "28224d30127d34c7c4154ec0031556e98c4c85571f5eed3ea6d04a1cc6a6e8da": {
     "rights_note": "Copied unchanged from source; no licence stated; full text stays on owner's Drive",
@@ -40,7 +41,8 @@
   },
   "2dcc49b3e09c2ea7943c59d1035f100b09dda49f26a4a3a65fa023ee0ce9e29c": {
     "rights_note": "Copied unchanged from source; no licence stated; full text stays on owner's Drive",
-    "why": "清单未列许可，按原件登记。 首页稿件日期为 24th February 2018，按所存版本计年。",
+    "venue_or_series": "A version of this paper was published in Risk, 26 January 2018 (https://www.risk.net/comment/5388551/forecasting-crypto-crashes-with-bubble-analysis); arXiv (q-fin.RM)",
+    "why": "清单未列许可，按原件登记。 首页稿件日期为 24th February 2018，按所存版本计年。补录 arXiv 记录中的 journal_ref。",
     "year": "2018"
   },
   "43b1d541074b78a8707de1d2f6a803f2a6ecc0e4964f93d49dc740f767b59707": {
@@ -53,7 +55,8 @@
   },
   "03cad11df329fb9dc9823e0e0068818649c699e5c4e96eccd8249d6912a28aa8": {
     "year": "2024",
-    "why": "首页稿件日期为 Sep 2024，按所存版本计年。"
+    "venue_or_series": "Quantitative Finance 26(2), 213-233 (2025); arXiv (q-fin.GN)",
+    "why": "首页稿件日期为 Sep 2024，按所存版本计年。补录 arXiv 记录中的 journal_ref。"
   },
   "1842e244d6057755c58c9b0a8d6e9db0b2b34b9c3f113b3c315d0691d55c4375": {
     "year": "2025",
@@ -119,8 +122,8 @@
   },
   "94c0dea6b6606bed79be53fdb2991e67651d7cde6850c4d2ef38bf4caef2d394": {
     "title": "Blockchain-Enabled Secure Logging for Fiscal Electronic Mechanisms: Evaluation of the Greek “eSEND” and myDATA Tax Systems",
-    "why": "首页题名中 eSEND 带引号。 首页 IEEE 声明要求其他用途事先取得许可，交负责人判断。",
-    "rights_note": "Held for owner; PDF p.1: © 2026 IEEE. Personal use of this material is permitted. Permission from IEEE must be obtained for all other uses, in any current or future media, including reprinting/republishing this material for advertising or promotional purposes, creating new collective works, for resale or redistribution to servers or lists, or reuse of any copyrighted component of this work in other works.",
+    "why": "首页题名中 eSEND 带引号。保留 arXiv 许可记录，并因首页 IEEE 声明要求其他用途事先取得许可交负责人判断。",
+    "rights_note": "arXiv non-exclusive licence; Held for owner; PDF p.1: © 2026 IEEE. Personal use of this material is permitted. Permission from IEEE must be obtained for all other uses, in any current or future media, including reprinting/republishing this material for advertising or promotional purposes, creating new collective works, for resale or redistribution to servers or lists, or reuse of any copyrighted component of this work in other works.",
     "hf_path": ""
   },
   "f7e00d923e9828111a60e1cc473a99fd6fa69756b1173dcc41f85b0cfd6221b8": {
@@ -132,8 +135,8 @@
     "why": "首页摘要更正此前的结论。"
   },
   "2ed772044d7e3e063a2e873ad6939eea25696c1ddbd829a35e92b7c9df3e2a59": {
-    "rights_note": "http://creativecommons.org/licenses/by/4.0/; PDF p.1: “a self-correction of the author’s earlier significance claim.”",
-    "why": "首页摘要更正此前的结论。"
+    "rights_note": "http://creativecommons.org/licenses/by/4.0/; PDF p.1: “a self-correction of the author’s earlier significance claim.”; PDF p.2 fn.1: corrects and supersedes the p < 0.001 significance claim of Research Square preprint 10.21203/rs.3.rs-8323026 and its first-moment companion preprint.",
+    "why": "首页摘要及第2页脚注说明更正并取代此前预印本的显著性结论。"
   },
   "0068c3a1754f6209c4ce9a954ad9839a42e7221f76547e94c4965718e8205bf6": {
     "rights_note": "http://creativecommons.org/licenses/by/4.0/; Authors describe or evaluate their own system or method: AdaptiveTrend",
@@ -184,8 +187,8 @@
     "why": "首页署名为 Cathy W.S. Chen; Takaaki Koike; Aaron E. P. Lin，按印刷姓名保留简称、变音符号或首字母间距。"
   },
   "81ad8f79a9acbbd6ded9530b4c5345e0b340b4eb2dcd10e96bc492296bc9d3ff": {
-    "rights_note": "http://creativecommons.org/licenses/by/4.0/; PDF p.5: “The earlier Abdi–Ranaldo regime row, coefficient +0.048 with p = .003, is withdrawn because it was contradicted by the committed analysis; it must not be cited as replication.”",
-    "why": "PDF 第5页，更正限制针对旧结果，未禁止传阅本文。"
+    "rights_note": "http://creativecommons.org/licenses/by/4.0/; PDF p.5: supersedes earlier version The Extremity Premium (arXiv:2602.07018), removes the agent-based model and withdraws the 81.6%/18.4% uncertainty decomposition and the earlier Abdi–Ranaldo regime row (+0.048, p = .003; “it must not be cited as replication.”)",
+    "why": "PDF 第5页注明取代旧版并撤回旧结果，限制仅针对旧结果引用，未禁止传阅本文。"
   },
   "f26b5b11d54b516f6a3b2586e822e8e101114711a6cc409e70bebabb4516517a": {
     "rights_note": "http://creativecommons.org/licenses/by/4.0/; PDF p.8: “The flow data are licensed and are not redistributed.”",
@@ -198,5 +201,33 @@
   "f8bcd6d84046091ed47115b12d824a99d621f6219a5da73587d0059b124e55f4": {
     "rights_note": "http://creativecommons.org/licenses/by-nc-nd/4.0/; Jasper Research authors evaluate their own volatility-surface predictor",
     "why": "首页列有企业研究人员及其研究对象。"
+  },
+  "b7f468d13f6d9d34ad7bf61f5af9c01bb5ad1463c5339a65f987010894e669fc": {
+    "venue_or_series": "FinTech 2026, 5, 62; arXiv (cs.CE)",
+    "why": "按 arXiv API 记录补录 journal_ref。"
+  },
+  "90547ab31057321f218f92f31f85ceaf18c9dfa07d78b8a73a86ef6530283bef": {
+    "venue_or_series": "Proceedings of the 7th ACM International Conference on AI in Finance (ICAIF '26), 2026; arXiv (cs.CE)",
+    "why": "按 arXiv API 记录补录 journal_ref。"
+  },
+  "55e4fe08a048d0e9026921ebad990a17986a7a2ac7cb290ebc81a57021a47be5": {
+    "venue_or_series": "Chaos, Solitons & Fractals 213, 119238 (2026); arXiv (physics.soc-ph)",
+    "why": "按 arXiv API 记录补录 journal_ref。"
+  },
+  "e7d0841a8a6706606f867a4400744fcd1bd5aaa0b9028ce922aee5d159e7f6d4": {
+    "venue_or_series": "Fractal Fractional. 2026, 10(7), 442; arXiv (q-fin.CP)",
+    "why": "按 arXiv API 记录补录 journal_ref。"
+  },
+  "bb6abe3808b65c419fc7bd40aa72b2081cb8e2eda13b6d74084fd0f0ddec5722": {
+    "venue_or_series": "2026 IEEE International Conference on Blockchain and Cryptocurrency (ICBC), Brisbane, Australia, 2026, pp. 1-21; arXiv (q-fin.GN)",
+    "why": "按 arXiv API 记录补录 journal_ref。"
+  },
+  "160c67ce8961681673826c26b2da5dceaa7c14b218834b22d5339004fa58dafa": {
+    "venue_or_series": "In 7th ACM International Conference on AI in Finance (ICAIF '26), November 14-17, 2026, Milan, Italy. ACM, New York, NY, USA, 9 pages; arXiv (q-fin.PR)",
+    "why": "按 arXiv API 记录补录 journal_ref。"
+  },
+  "631983fa31016e1c9ae8244765348016c0b85c63ea3abc4a6d4bb03a93249043": {
+    "venue_or_series": "Entropy 2026, 28(7), 804; arXiv (q-fin.TR)",
+    "why": "按 arXiv API 记录补录 journal_ref。"
   }
 }
