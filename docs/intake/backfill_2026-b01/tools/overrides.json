@@ -11,19 +11,23 @@
   },
   "28224d30127d34c7c4154ec0031556e98c4c85571f5eed3ea6d04a1cc6a6e8da": {
     "rights_note": "Copied unchanged from source; no licence stated; full text stays on owner's Drive",
-    "why": "清单未列许可，按原件登记。"
+    "why": "清单未列许可，按原件登记。 首页无明确稿件日期，年份采用所附 arXiv API 首次提交日期 2026-02-09。",
+    "identity_source": "arXiv API record 2602.08429 (year from submission); PDF p.1 (title and authors)"
   },
   "cc0a4545a287927577df6b08f319ec72dd12fd5be0c0ecbecb06cf057e22fd28": {
     "rights_note": "Copied unchanged from source; no licence stated; full text stays on owner's Drive",
-    "why": "清单未列许可，按原件登记。"
+    "why": "清单未列许可，按原件登记。 首页无明确稿件日期，年份采用所附 arXiv API 首次提交日期 2026-03-02。",
+    "identity_source": "arXiv API record 2603.01803 (year from submission); PDF p.1 (title and authors)"
   },
   "79e414152e0dc956870e8271a8ea8839d81a5d253a02da758cebe341e83628e8": {
     "rights_note": "Copied unchanged from source; no licence stated; full text stays on owner's Drive",
-    "why": "清单未列许可，按原件登记。"
+    "why": "清单未列许可，按原件登记。 首页无明确稿件日期，年份采用所附 arXiv API 首次提交日期 2026-05-04。",
+    "identity_source": "arXiv API record 2605.02354 (year from submission); PDF p.1 (title and authors)"
   },
   "4d66d578aae53ee12e6baa3dad196c84115879424230d896cfca5b39c7c4a3f2": {
     "rights_note": "Copied unchanged from source; no licence stated; full text stays on owner's Drive",
-    "why": "清单未列许可，按原件登记。"
+    "why": "清单未列许可，按原件登记。 首页无明确稿件日期，年份采用所附 arXiv API 首次提交日期 2026-01-28。",
+    "identity_source": "arXiv API record 2602.00138 (year from submission); PDF p.1 (title and authors)"
   },
   "b674ca58da9b59a3534f8a06808d53ed229710868f2682c5a462f77cff45aa26": {
     "rights_note": "Copied unchanged from source; no licence stated; full text stays on owner's Drive",
@@ -31,7 +35,8 @@
   },
   "2e5e2bb3b7f440703bc74ec0bd5f5235bca05972f284bee3fc24b23a54665468": {
     "rights_note": "Copied unchanged from source; no licence stated; full text stays on owner's Drive",
-    "why": "清单未列许可，按原件登记。"
+    "why": "清单未列许可，按原件登记。 首页无明确稿件日期，年份采用所附 arXiv API 首次提交日期 2026-01-09。",
+    "identity_source": "arXiv API record 2601.14272 (year from submission); PDF p.1 (title and authors)"
   },
   "2dcc49b3e09c2ea7943c59d1035f100b09dda49f26a4a3a65fa023ee0ce9e29c": {
     "rights_note": "Copied unchanged from source; no licence stated; full text stays on owner's Drive",
@@ -157,5 +162,41 @@
   "92725cee54860a3a40cfc31b13a6089bd5917aaa3777e88d6b9ae0aea907d047": {
     "rights_note": "http://creativecommons.org/publicdomain/zero/1.0/; Authors describe or evaluate their own system or method: zLend",
     "why": "首页机构署名及文中介绍的自研系统或方法。"
+  },
+  "e1739a7977f7037645ee804dff95b6ea36a7006b79977e59fa627d73b94f5700": {
+    "authors": "Gabriel Santana; Jemirsón Ramirez",
+    "why": "首页署名为 Gabriel Santana; Jemirsón Ramirez，按印刷姓名保留简称、变音符号或首字母间距。"
+  },
+  "fcf829a5723f4e1f8e2bab242bdd1f2564a4ba7e7ca2d3fe3c54671ef0612c84": {
+    "authors": "Matt Brigida",
+    "why": "首页署名为 Matt Brigida，按印刷姓名保留简称、变音符号或首字母间距。"
+  },
+  "35c455fae7e63d94209a1e98a7622ddf236a3782eb26065958380e63564a950b": {
+    "authors": "Matt Brigida",
+    "why": "首页署名为 Matt Brigida，按印刷姓名保留简称、变音符号或首字母间距。"
+  },
+  "45971d39b052d023ca14929ec71d5601f730f5de6ba4434af09dc7416c88e25d": {
+    "authors": "Gülşah Bıçkı; Taylan Akdoğan",
+    "why": "首页署名为 Gülşah Bıçkı; Taylan Akdoğan，按印刷姓名保留简称、变音符号或首字母间距。"
+  },
+  "a28f95d55fcbac06d0454d571b89bd5b31e8103b840622f7ab7962ec188dcd62": {
+    "authors": "Cathy W.S. Chen; Takaaki Koike; Aaron E. P. Lin",
+    "why": "首页署名为 Cathy W.S. Chen; Takaaki Koike; Aaron E. P. Lin，按印刷姓名保留简称、变音符号或首字母间距。"
+  },
+  "81ad8f79a9acbbd6ded9530b4c5345e0b340b4eb2dcd10e96bc492296bc9d3ff": {
+    "rights_note": "http://creativecommons.org/licenses/by/4.0/; PDF p.5: “The earlier Abdi–Ranaldo regime row, coefficient +0.048 with p = .003, is withdrawn because it was contradicted by the committed analysis; it must not be cited as replication.”",
+    "why": "PDF 第5页，更正限制针对旧结果，未禁止传阅本文。"
+  },
+  "f26b5b11d54b516f6a3b2586e822e8e101114711a6cc409e70bebabb4516517a": {
+    "rights_note": "http://creativecommons.org/licenses/by/4.0/; PDF p.8: “The flow data are licensed and are not redistributed.”",
+    "why": "PDF 第8页，作者声明期权流数据受许可限制，登记对象仅为论文。"
+  },
+  "23c0d18703015944f8b7429139f96df4bfa7e4cf0e8e8b7758dcbf6c7774944d": {
+    "rights_note": "http://creativecommons.org/licenses/by/4.0/; Mysten Labs co-author evaluates Sui execution on mainnet data",
+    "why": "首页列有企业研究人员及其研究对象。"
+  },
+  "f8bcd6d84046091ed47115b12d824a99d621f6219a5da73587d0059b124e55f4": {
+    "rights_note": "http://creativecommons.org/licenses/by-nc-nd/4.0/; Jasper Research authors evaluate their own volatility-surface predictor",
+    "why": "首页列有企业研究人员及其研究对象。"
   }
 }
