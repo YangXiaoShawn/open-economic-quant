@@ -40,6 +40,7 @@ for x in lst:
     else: why.append("no arXiv record: read the title page and the publisher's record")
     lic = x["licence"]
     row["rights_note"] = ("arXiv non-exclusive licence; private mirror only" if "nonexclusive" in lic else lic) or "all rights reserved; private mirror only"
+    if not x["hf_path"]: row["rights_note"] = row["rights_note"].replace("private mirror only", "full text stays on owner's Drive")  # this library has no mirror
     if x["owner_note"]: row["rights_note"] = "not uploaded, listed for the owner: " + x["owner_note"]
     if x["hf_path"]: row["hf_dataset"], row["hf_path"] = "ShawnChamberlain/" + repo, x["hf_path"]
     o = dict(over.get(x["sha256"], {}))
